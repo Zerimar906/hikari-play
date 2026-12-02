@@ -22,7 +22,7 @@
   <button type="button" class="btn-top-banner" onclick="document.getElementById('bannerFile').click()">
     <i class="fas fa-image"></i> Fondo
   </button>
-  <input type="file" id="bannerFile" accept="image/*" style="display:none">
+  <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none">
 
   <div id="editBanner" class="card-banner"></div>
 
@@ -33,7 +33,7 @@
         <label for="avatarFile" class="avatar-cam-badge" title="Cambiar foto">
           <i class="fas fa-camera"></i>
         </label>
-        <input type="file" id="avatarFile" accept="image/*" style="display:none">
+        <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none">
       </div>
       <span style="font-size: 0.82rem; color: #7d8597; font-weight: bold;">Configuración de Cuenta</span>
     </div>
@@ -197,10 +197,41 @@ const availableTags = [
 ];
 
 const badWords = ["groseria", "obsceno", "nsfw", "puto", "puta", "mierda"];
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/avif"];
+const GIF_BLOCK_MSG = "⚠️ Los GIF estarán disponibles para suscripción próximamente. Por ahora solo se permiten imágenes (JPG, PNG, WEBP).";
 
 let selectedTags = JSON.parse(localStorage.getItem("hikariLikes") || "[]");
 let base64Avatar = localStorage.getItem("hikariAvatar") || "";
 let base64Banner = localStorage.getItem("hikariBanner") || "";
+
+function isGifFile(file) {
+  if (!file) return false;
+  const type = (file.type || "").toLowerCase();
+  const name = (file.name || "").toLowerCase();
+  return type === "image/gif" || name.endsWith(".gif");
+}
+
+function isAllowedStaticImage(file) {
+  if (!file || isGifFile(file)) return false;
+  const type = (file.type || "").toLowerCase();
+  if (ALLOWED_IMAGE_TYPES.includes(type)) return true;
+  const name = (file.name || "").toLowerCase();
+  return /\.(jpe?g|png|webp|avif)$/.test(name);
+}
+
+function showMediaNotice(message) {
+  const errEl = document.getElementById("avatarError");
+  if (!errEl) return;
+  errEl.textContent = message;
+  errEl.style.display = "block";
+}
+
+function clearMediaNotice() {
+  const errEl = document.getElementById("avatarError");
+  if (!errEl) return;
+  errEl.textContent = "⚠️ Imagen no válida. No se permiten desnudos explícitos ni partes íntimas.";
+  errEl.style.display = "none";
+}
 
 function ensureSessionOnReload() {
   if (localStorage.getItem("hikariUserLoggedIn") === "true") {
@@ -240,8 +271,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("bio").value = localStorage.getItem("hikariBio") || "";
   updateBioCounter();
 
-  if (base64Avatar) document.getElementById("avatarPreview").src = base64Avatar;
-  if (base64Banner) document.getElementById("editBanner").style.backgroundImage = `url(${base64Banner})`;
+  if (base64Avatar && !base64Avatar.startsWith("data:image/gif")) {
+    document.getElementById("avatarPreview").src = base64Avatar;
+  }
+  if (base64Banner && !base64Banner.startsWith("data:image/gif")) {
+    document.getElementById("editBanner").style.backgroundImage = `url(${base64Banner})`;
+  }
 
   renderDropdown();
   renderPills();
@@ -446,7 +481,6 @@ function renderPills() {
   const cancelBtn = document.getElementById("cancelCropBtn");
   const applyBtn = document.getElementById("applyCropBtn");
   const avatarPreview = document.getElementById("avatarPreview");
-  const avatarError = document.getElementById("avatarError");
 
   if (!fileInput || !modal || !viewport || !cropImg) return;
 
@@ -492,6 +526,20 @@ function renderPills() {
   fileInput.addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
+
+    if (isGifFile(file)) {
+      fileInput.value = "";
+      showMediaNotice(GIF_BLOCK_MSG);
+      return;
+    }
+
+    if (!isAllowedStaticImage(file)) {
+      fileInput.value = "";
+      showMediaNotice("⚠️ Formato no admitido. Usa JPG, PNG o WEBP.");
+      return;
+    }
+
+    clearMediaNotice();
 
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -565,9 +613,7 @@ function renderPills() {
     if (avatarPreview) {
       avatarPreview.src = croppedDataUrl;
     }
-    if (avatarError) {
-      avatarError.style.display = "none";
-    }
+    clearMediaNotice();
 
     modal.style.display = "none";
     fileInput.value = "";
@@ -575,15 +621,28 @@ function renderPills() {
 })();
 
 document.getElementById("bannerFile").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      base64Banner = ev.target.result;
-      document.getElementById("editBanner").style.backgroundImage = `url(${base64Banner})`;
-    };
-    reader.readAsDataURL(file);
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  if (isGifFile(file)) {
+    e.target.value = "";
+    showMediaNotice(GIF_BLOCK_MSG);
+    return;
   }
+
+  if (!isAllowedStaticImage(file)) {
+    e.target.value = "";
+    showMediaNotice("⚠️ Formato no admitido para el fondo. Usa JPG, PNG o WEBP.");
+    return;
+  }
+
+  clearMediaNotice();
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    base64Banner = ev.target.result;
+    document.getElementById("editBanner").style.backgroundImage = `url(${base64Banner})`;
+  };
+  reader.readAsDataURL(file);
 });
 
 document.getElementById("profileForm").addEventListener("submit", (e) => {
@@ -631,8 +690,12 @@ document.getElementById("profileForm").addEventListener("submit", (e) => {
   localStorage.setItem("hikariHideAge", document.getElementById("hideAge").checked);
   localStorage.setItem("hikariBio", bioText);
   localStorage.setItem("hikariLikes", JSON.stringify(selectedTags));
-  if (base64Avatar) localStorage.setItem("hikariAvatar", base64Avatar);
-  if (base64Banner) localStorage.setItem("hikariBanner", base64Banner);
+  if (base64Avatar && !base64Avatar.startsWith("data:image/gif")) {
+    localStorage.setItem("hikariAvatar", base64Avatar);
+  }
+  if (base64Banner && !base64Banner.startsWith("data:image/gif")) {
+    localStorage.setItem("hikariBanner", base64Banner);
+  }
 
   let usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
   for (let emailKey in usersDb) {
