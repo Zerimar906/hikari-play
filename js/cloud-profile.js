@@ -1,7 +1,7 @@
 // js/cloud-profile.js
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDCOtNveH9gx600h43eh_qqCulXdp_5-v0",
@@ -21,7 +21,7 @@ try {
     getAnalytics(app);
   }
 } catch (_) {
-  // Analytics puede omitirse si el navegador bloquea cookies o medición
+  // Se omite si el navegador bloquea Analytics
 }
 
 window.HikariCloud = {

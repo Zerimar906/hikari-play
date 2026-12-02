@@ -115,7 +115,7 @@
   </div>
 </div>
 
-<script src="./js/cloud-profile.js"></script>
+<script type="module" src="./js/cloud-profile.js"></script>
 <script>
 const GITHUB_REDIRECT_URI = "https://zerimar906.github.io/hikari-play/login.html";
 const DEFAULT_AVATAR = "img/Logo.png";
@@ -154,6 +154,20 @@ const OAUTH_CONFIG = {
 // Inicia en modo Registro por defecto
 let isRegistering = true;
 
+async function waitForHikariCloud(timeoutMs = 2500) {
+  if (window.HikariCloud && typeof window.HikariCloud.loadProfile === "function") {
+    return window.HikariCloud;
+  }
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 50));
+    if (window.HikariCloud && typeof window.HikariCloud.loadProfile === "function") {
+      return window.HikariCloud;
+    }
+  }
+  return null;
+}
+
 function applyProfileToLocalStorage(email, profile) {
   if (!profile) return;
   localStorage.setItem("hikariUserLoggedIn", "true");
@@ -177,11 +191,12 @@ function applyProfileToLocalStorage(email, profile) {
 }
 
 async function safeLoadCloudProfile(email) {
-  if (!window.HikariCloud || typeof window.HikariCloud.loadProfile !== "function") {
+  const cloud = await waitForHikariCloud();
+  if (!cloud || typeof cloud.loadProfile !== "function") {
     return null;
   }
   try {
-    return await window.HikariCloud.loadProfile(email);
+    return await cloud.loadProfile(email);
   } catch (err) {
     console.warn("No se pudo consultar perfil en la nube:", err);
     return null;
@@ -189,11 +204,12 @@ async function safeLoadCloudProfile(email) {
 }
 
 async function safeSaveCloudProfile(email, data) {
-  if (!window.HikariCloud || typeof window.HikariCloud.saveProfile !== "function") {
+  const cloud = await waitForHikariCloud();
+  if (!cloud || typeof cloud.saveProfile !== "function") {
     return;
   }
   try {
-    await window.HikariCloud.saveProfile(email, data);
+    await cloud.saveProfile(email, data);
   } catch (err) {
     console.warn("No se pudo guardar perfil en la nube:", err);
   }
@@ -278,7 +294,7 @@ async function handleForgotPassword(e) {
   }
 }
 
-document.getElementById("resetPasswordForm").addEventListener("submit", function(e) {
+document.getElementById("resetPasswordForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   clearErrors();
 
@@ -305,7 +321,7 @@ document.getElementById("resetPasswordForm").addEventListener("submit", function
   usersDb[emailVal].password = newPass;
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
   localStorage.removeItem("hikariPendingReset_" + emailVal);
-  safeSaveCloudProfile(emailVal, { password: newPass });
+  await safeSaveCloudProfile(emailVal, { password: newPass });
 
   exitResetView();
   if (isRegistering) toggleMode();
@@ -456,7 +472,6 @@ window.addEventListener("DOMContentLoaded", async () => {
     const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
     const usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
 
-    // 1. Revisamos primero si el correo ya existe en la nube (para otro dispositivo)
     const cloudProfile = await safeLoadCloudProfile(realEmail);
     const existingAccount = cloudProfile || usersDb[realEmail] || null;
 
