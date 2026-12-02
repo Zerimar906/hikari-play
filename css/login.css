@@ -9,9 +9,16 @@
 
 html,
 body {
-  touch-action: pan-x pan-y;
-  -ms-touch-action: pan-x pan-y;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   overscroll-behavior: none;
+  touch-action: none;
+  position: fixed;
+  inset: 0;
+  -ms-touch-action: none;
 }
 
 body {
@@ -21,8 +28,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  margin: 0;
+  min-height: 100dvh;
   padding: 20px;
   -webkit-font-smoothing: antialiased;
 }
@@ -30,6 +36,11 @@ body {
 .login-card {
   width: 100%;
   max-width: 400px;
+  max-height: 94dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   background: #15171e;
   padding: 30px;
   border-radius: 16px;
