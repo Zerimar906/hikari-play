@@ -22,8 +22,8 @@
 
 html, body {
   touch-action: pan-x pan-y;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
+  -ms-touch-action: pan-x pan-y;
+  overscroll-behavior: none;
 }
 
 body#mainCont,
@@ -64,6 +64,7 @@ img {
 a {
   text-decoration: none;
   color: inherit;
+  touch-action: manipulation;
 }
 
 /* Cabecera fija */
@@ -163,6 +164,7 @@ header#header.header {
   justify-content: center;
   cursor: pointer;
   color: var(--text-main) !important;
+  touch-action: manipulation;
   transition: background 0.15s ease;
 }
 
@@ -208,6 +210,7 @@ svg .line {
   max-height: 100dvh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   transition: transform 0.24s ease, visibility 0.24s ease;
 }
 
@@ -260,6 +263,7 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06) !important;
   color: #cbd5e1 !important;
+  touch-action: manipulation;
 }
 
 .mnH .c::before {
@@ -289,6 +293,7 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   font-size: 0.85rem;
   font-weight: 700;
   color: #cbd5e1 !important;
+  touch-action: manipulation;
 }
 
 .mNav svg {
@@ -330,6 +335,7 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   background: transparent !important;
   color: #dbe2f1 !important;
   border-radius: 10px;
+  touch-action: manipulation;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -368,6 +374,7 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   align-items: center;
   justify-content: space-between;
   padding: 4px 2px;
+  touch-action: manipulation;
 }
 
 .poster h4.alignleft {
@@ -413,6 +420,7 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   overflow-y: hidden;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   background: transparent;
 }
 
@@ -429,6 +437,7 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   flex: 0 0 124px;
   display: block;
   padding: 0;
+  touch-action: manipulation;
 }
 
 .scrollmenu .xplus {

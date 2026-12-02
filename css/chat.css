@@ -10,6 +10,8 @@
 html, body {
   overflow: hidden !important;
   touch-action: pan-x pan-y;
+  -ms-touch-action: pan-x pan-y;
+  overscroll-behavior: none;
   height: 100%;
   margin: 0 !important;
   padding: 0 !important;
@@ -26,6 +28,7 @@ html, body {
 a {
   text-decoration: none;
   color: inherit;
+  touch-action: manipulation;
 }
 
 ul, ol {
@@ -36,6 +39,7 @@ ul, ol {
 
 button, input {
   font-family: inherit;
+  touch-action: manipulation;
 }
 
 /* Evitar que cualquier SVG sin width/height se haga gigante */
@@ -108,6 +112,7 @@ header#header,
   justify-content: center;
   cursor: pointer;
   color: #eef1f7 !important;
+  touch-action: manipulation;
   transition: background 0.15s ease;
 }
 
@@ -146,6 +151,7 @@ svg .line {
   max-height: 100dvh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   transform: translateX(-100%);
   visibility: hidden;
   pointer-events: none;
@@ -195,6 +201,7 @@ svg .line {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06) !important;
   color: #cbd5e1 !important;
+  touch-action: manipulation;
 }
 
 .mnH .c::before {
@@ -319,6 +326,7 @@ svg .line {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -357,6 +365,7 @@ svg .line {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  touch-action: manipulation;
 }
 
 /* Cinta sencilla desplazándose suavemente */
@@ -410,6 +419,7 @@ svg .line {
   overflow-x: auto;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
+  touch-action: pan-x;
 }
 
 .friends-bar::-webkit-scrollbar {
@@ -429,6 +439,7 @@ svg .line {
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
+  touch-action: manipulation;
   transition: all 0.15s ease;
 }
 
@@ -488,6 +499,7 @@ svg .line {
   border: 1px solid #4079ff;
   cursor: pointer;
   flex-shrink: 0;
+  touch-action: manipulation;
 }
 
 .msg-bubble {
@@ -517,6 +529,7 @@ svg .line {
   font-weight: 700;
   color: #6ea0ff;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .msg-row.own .msg-author {
@@ -602,6 +615,7 @@ svg .line {
   justify-content: center;
   gap: 5px;
   border-bottom: 2px solid transparent;
+  touch-action: manipulation;
 }
 
 .wa-tab-btn.active {
@@ -617,6 +631,7 @@ svg .line {
   gap: 6px;
   max-height: 175px;
   overflow-y: auto;
+  touch-action: pan-y;
 }
 
 .wa-picker-grid.gifs-mode {
@@ -632,6 +647,7 @@ svg .line {
   font-size: 1.25rem;
   cursor: pointer;
   line-height: 1.2;
+  touch-action: manipulation;
   transition: background 0.15s ease;
 }
 
@@ -655,6 +671,7 @@ svg .line {
   flex-direction: column;
   align-items: center;
   gap: 3px;
+  touch-action: manipulation;
 }
 
 .wa-gif-btn:hover {
@@ -710,6 +727,7 @@ svg .line {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  touch-action: manipulation;
   transition: all 0.15s ease;
 }
 
@@ -737,6 +755,7 @@ svg .line {
   color: #fff;
   font-size: 16px;
   outline: none;
+  touch-action: manipulation;
 }
 
 .chat-input-bar input:disabled,
@@ -759,6 +778,7 @@ svg .line {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  touch-action: manipulation;
 }
 
 /* Ventanita Flotante Resumen de Perfil */
@@ -829,6 +849,7 @@ svg .line {
   align-items: center;
   gap: 5px;
   z-index: 3;
+  touch-action: manipulation;
   transition: background 0.2s, border-color 0.2s;
 }
 
@@ -853,6 +874,7 @@ svg .line {
   align-items: center;
   justify-content: center;
   z-index: 3;
+  touch-action: manipulation;
 }
 
 .mini-content {
@@ -928,6 +950,7 @@ svg .line {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  touch-action: manipulation;
   transition: all 0.15s ease;
 }
 
