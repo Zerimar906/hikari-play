@@ -115,6 +115,7 @@
   </div>
 </div>
 
+<script src="./js/cloud-profile.js"></script>
 <script>
 const GITHUB_REDIRECT_URI = "https://zerimar906.github.io/hikari-play/login.html";
 const DEFAULT_AVATAR = "img/Logo.png";
@@ -152,6 +153,51 @@ const OAUTH_CONFIG = {
 
 // Inicia en modo Registro por defecto
 let isRegistering = true;
+
+function applyProfileToLocalStorage(email, profile) {
+  if (!profile) return;
+  localStorage.setItem("hikariUserLoggedIn", "true");
+  localStorage.setItem("hikariCurrentEmail", email);
+  if (profile.username) localStorage.setItem("hikariUsername", profile.username);
+  if (profile.fullname) localStorage.setItem("hikariFullname", profile.fullname);
+  localStorage.setItem("hikariAvatar", profile.avatar || DEFAULT_AVATAR);
+  if (profile.banner) localStorage.setItem("hikariBanner", profile.banner);
+  if (profile.bio) localStorage.setItem("hikariBio", profile.bio);
+  if (profile.age) localStorage.setItem("hikariAge", profile.age);
+  if (profile.joinDate) localStorage.setItem("hikariJoinDate", profile.joinDate);
+  if (profile.likes) localStorage.setItem("hikariLikes", JSON.stringify(profile.likes));
+
+  const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+  usersDb[email] = {
+    ...(usersDb[email] || {}),
+    ...profile,
+    email
+  };
+  localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+}
+
+async function safeLoadCloudProfile(email) {
+  if (!window.HikariCloud || typeof window.HikariCloud.loadProfile !== "function") {
+    return null;
+  }
+  try {
+    return await window.HikariCloud.loadProfile(email);
+  } catch (err) {
+    console.warn("No se pudo consultar perfil en la nube:", err);
+    return null;
+  }
+}
+
+async function safeSaveCloudProfile(email, data) {
+  if (!window.HikariCloud || typeof window.HikariCloud.saveProfile !== "function") {
+    return;
+  }
+  try {
+    await window.HikariCloud.saveProfile(email, data);
+  } catch (err) {
+    console.warn("No se pudo guardar perfil en la nube:", err);
+  }
+}
 
 function togglePasswordVisibility(inputId, iconId) {
   const passInput = document.getElementById(inputId);
@@ -259,6 +305,7 @@ document.getElementById("resetPasswordForm").addEventListener("submit", function
   usersDb[emailVal].password = newPass;
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
   localStorage.removeItem("hikariPendingReset_" + emailVal);
+  safeSaveCloudProfile(emailVal, { password: newPass });
 
   exitResetView();
   if (isRegistering) toggleMode();
@@ -322,7 +369,6 @@ window.addEventListener("DOMContentLoaded", async () => {
   const search = window.location.search;
   const urlParams = new URLSearchParams(search);
 
-  // Si llega ?mode=login en la URL, cambia automáticamente a iniciar sesión
   if (urlParams.get("mode") === "login" && isRegistering) {
     toggleMode();
   }
@@ -410,19 +456,22 @@ window.addEventListener("DOMContentLoaded", async () => {
     const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
     const usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
 
-    localStorage.setItem("hikariUserLoggedIn", "true");
-    localStorage.setItem("hikariAuthProvider", pendingProvider);
-    localStorage.setItem("hikariCurrentEmail", realEmail);
+    // 1. Revisamos primero si el correo ya existe en la nube (para otro dispositivo)
+    const cloudProfile = await safeLoadCloudProfile(realEmail);
+    const existingAccount = cloudProfile || usersDb[realEmail] || null;
 
-    if (usersDb[realEmail]) {
-      const existing = usersDb[realEmail];
-      localStorage.setItem("hikariUsername", existing.username);
-      localStorage.setItem("hikariFullname", existing.fullname || realFullname);
-      localStorage.setItem("hikariAvatar", existing.avatar || realAvatar || DEFAULT_AVATAR);
-      if (existing.banner) localStorage.setItem("hikariBanner", existing.banner);
-      if (existing.bio) localStorage.setItem("hikariBio", existing.bio);
-      if (existing.age) localStorage.setItem("hikariAge", existing.age);
-      if (existing.likes) localStorage.setItem("hikariLikes", JSON.stringify(existing.likes));
+    localStorage.setItem("hikariAuthProvider", pendingProvider);
+
+    if (existingAccount) {
+      const mergedProfile = {
+        ...existingAccount,
+        email: realEmail,
+        username: existingAccount.username || realUsername,
+        fullname: existingAccount.fullname || realFullname,
+        avatar: existingAccount.avatar || realAvatar || DEFAULT_AVATAR
+      };
+      applyProfileToLocalStorage(realEmail, mergedProfile);
+      await safeSaveCloudProfile(realEmail, mergedProfile);
 
       alert(`Bienvenido de nuevo. Sesión iniciada con ${pendingProvider}.`);
       window.location.href = "perfil.html";
@@ -432,7 +481,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       }
 
       const joinDate = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      usersDb[realEmail] = {
+      const newProfile = {
         email: realEmail,
         username: realUsername,
         fullname: realFullname,
@@ -442,13 +491,9 @@ window.addEventListener("DOMContentLoaded", async () => {
       };
 
       usernamesList.push(realUsername);
-      localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
       localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
-
-      localStorage.setItem("hikariUsername", realUsername);
-      localStorage.setItem("hikariFullname", realFullname);
-      localStorage.setItem("hikariAvatar", realAvatar);
-      localStorage.setItem("hikariJoinDate", joinDate);
+      applyProfileToLocalStorage(realEmail, newProfile);
+      await safeSaveCloudProfile(realEmail, newProfile);
 
       alert(`Cuenta vinculada con ${pendingProvider}. Completa tu perfil para terminar.`);
       window.location.href = "editar-perfil.html";
@@ -456,7 +501,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
-document.getElementById("authForm").addEventListener("submit", function(e) {
+document.getElementById("authForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   clearErrors();
 
@@ -467,8 +512,9 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
 
   if (isRegistering) {
     const usernameInput = document.getElementById("regUsername").value.trim().toLowerCase().replace(/^@+/, "");
+    const cloudExisting = await safeLoadCloudProfile(emailInput);
 
-    if (usersDb[emailInput]) {
+    if (usersDb[emailInput] || cloudExisting) {
       document.getElementById("emailExistsError").style.display = "block";
       return;
     }
@@ -479,7 +525,7 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
     }
 
     const joinDate = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-    usersDb[emailInput] = {
+    const newUser = {
       email: emailInput,
       username: usernameInput,
       fullname: usernameInput,
@@ -488,40 +534,27 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
       joinDate: joinDate
     };
 
-    localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
     usernamesList.push(usernameInput);
     localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
-
-    localStorage.setItem("hikariUserLoggedIn", "true");
-    localStorage.setItem("hikariCurrentEmail", emailInput);
-    localStorage.setItem("hikariUsername", usernameInput);
-    localStorage.setItem("hikariFullname", usernameInput);
-    localStorage.setItem("hikariAvatar", DEFAULT_AVATAR);
-    localStorage.setItem("hikariJoinDate", joinDate);
+    applyProfileToLocalStorage(emailInput, newUser);
+    await safeSaveCloudProfile(emailInput, newUser);
 
     window.location.href = "editar-perfil.html";
   } else {
-    if (!usersDb[emailInput]) {
+    const cloudUser = await safeLoadCloudProfile(emailInput);
+    const userData = cloudUser || usersDb[emailInput];
+
+    if (!userData) {
       document.getElementById("emailError").style.display = "block";
       return;
     }
 
-    const userData = usersDb[emailInput];
     if (userData.password && userData.password !== passwordInput) {
       alert("Contraseña incorrecta. Revisa tus datos o usa '¿Olvidaste tu contraseña?'.");
       return;
     }
 
-    localStorage.setItem("hikariUserLoggedIn", "true");
-    localStorage.setItem("hikariCurrentEmail", emailInput);
-    localStorage.setItem("hikariUsername", userData.username);
-    localStorage.setItem("hikariFullname", userData.fullname || "Usuario");
-    localStorage.setItem("hikariAvatar", userData.avatar || DEFAULT_AVATAR);
-    if (userData.banner) localStorage.setItem("hikariBanner", userData.banner);
-    if (userData.bio) localStorage.setItem("hikariBio", userData.bio);
-    if (userData.age) localStorage.setItem("hikariAge", userData.age);
-    if (userData.likes) localStorage.setItem("hikariLikes", JSON.stringify(userData.likes));
-
+    applyProfileToLocalStorage(emailInput, userData);
     window.location.href = "perfil.html";
   }
 });
@@ -541,6 +574,5 @@ document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { 
     });
   }
 </script>
-<script src="./js/cloud-profile.js"></script>
 </body>
 </html>

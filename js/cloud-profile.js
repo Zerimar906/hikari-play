@@ -1,11 +1,8 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+// js/cloud-profile.js
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyDCOtNveH9gx600h43eh_qqCulXdp_5-v0",
   authDomain: "hikari-play-be5ae.firebaseapp.com",
@@ -16,6 +13,38 @@ const firebaseConfig = {
   measurementId: "G-WTQFWYD288"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
+try {
+  if (typeof window !== "undefined") {
+    getAnalytics(app);
+  }
+} catch (_) {
+  // Analytics puede omitirse si el navegador bloquea cookies o medición
+}
+
+window.HikariCloud = {
+  async saveProfile(email, data = {}) {
+    const cleanEmail = (email || "").trim().toLowerCase();
+    if (!cleanEmail) return;
+
+    await setDoc(
+      doc(db, "hikari_users", cleanEmail),
+      {
+        ...data,
+        email: cleanEmail,
+        updatedAt: new Date().toISOString()
+      },
+      { merge: true }
+    );
+  },
+
+  async loadProfile(email) {
+    const cleanEmail = (email || "").trim().toLowerCase();
+    if (!cleanEmail) return null;
+
+    const snap = await getDoc(doc(db, "hikari_users", cleanEmail));
+    return snap.exists() ? snap.data() : null;
+  }
+};
