@@ -144,7 +144,7 @@
         </div>
       </div>
 
-      <button type="submit" class="btn-save">Guardar Cambios</button>
+      <button type="submit" id="saveProfileBtn" class="btn-save">Guardar Cambios</button>
       <button type="button" class="btn-delete-account" onclick="openDeleteModal()">
         <i class="fas fa-trash-alt"></i> Eliminar cuenta
       </button>
@@ -189,6 +189,7 @@
   </div>
 </div>
 
+<script type="module" src="./js/cloud-profile.js"></script>
 <script>
 const availableTags = [
   "Anime", "Dramas", "Música", "Arte",
@@ -203,6 +204,32 @@ const GIF_BLOCK_MSG = "⚠️ Los GIF estarán disponibles para suscripción pr�
 let selectedTags = JSON.parse(localStorage.getItem("hikariLikes") || "[]");
 let base64Avatar = localStorage.getItem("hikariAvatar") || "";
 let base64Banner = localStorage.getItem("hikariBanner") || "";
+
+async function waitForHikariCloud(timeoutMs = 2000) {
+  if (window.HikariCloud && typeof window.HikariCloud.saveProfile === "function") {
+    return window.HikariCloud;
+  }
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 50));
+    if (window.HikariCloud && typeof window.HikariCloud.saveProfile === "function") {
+      return window.HikariCloud;
+    }
+  }
+  return null;
+}
+
+async function syncToCloudSafe(email, data) {
+  const cleanEmail = (email || "").trim().toLowerCase();
+  if (!cleanEmail) return;
+  const cloud = await waitForHikariCloud();
+  if (!cloud) return;
+  try {
+    await cloud.saveProfile(cleanEmail, data);
+  } catch (err) {
+    console.warn("No se pudo sincronizar perfil con la nube:", err);
+  }
+}
 
 function isGifFile(file) {
   if (!file) return false;
@@ -321,10 +348,10 @@ function findCurrentUserEmailKey(usersDb) {
       return emailKey;
     }
   }
-  return "";
+  return currentEmail || "";
 }
 
-function handleChangeEmail() {
+async function handleChangeEmail() {
   const input = document.getElementById("newEmailInput");
   const errEl = document.getElementById("newEmailError");
   const okEl = document.getElementById("newEmailSuccess");
@@ -347,9 +374,10 @@ function handleChangeEmail() {
     return;
   }
 
-  const existingRecord = oldEmailKey ? usersDb[oldEmailKey] : {
+  const existingRecord = oldEmailKey && usersDb[oldEmailKey] ? usersDb[oldEmailKey] : {
     username: (localStorage.getItem("hikariUsername") || "usuario").toLowerCase(),
     fullname: localStorage.getItem("hikariFullname") || "Usuario",
+    avatar: localStorage.getItem("hikariAvatar") || "img/Logo2.png",
     joinDate: localStorage.getItem("hikariJoinDate") || new Date().toLocaleDateString("es-ES", { month: "long", year: "numeric" })
   };
 
@@ -361,11 +389,13 @@ function handleChangeEmail() {
 
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
   localStorage.setItem("hikariCurrentEmail", newEmail);
+  await syncToCloudSafe(newEmail, existingRecord);
+
   input.value = "";
   okEl.style.display = "block";
 }
 
-function handleChangePassword() {
+async function handleChangePassword() {
   const currentPass = document.getElementById("currentPasswordInput").value;
   const pass1 = document.getElementById("newPasswordInput").value;
   const pass2 = document.getElementById("confirmPasswordInput").value;
@@ -418,6 +448,7 @@ function handleChangePassword() {
   usersDb[emailKey].password = pass1;
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
   localStorage.setItem("hikariCurrentEmail", emailKey);
+  await syncToCloudSafe(emailKey, { password: pass1 });
 
   document.getElementById("currentPasswordInput").value = "";
   document.getElementById("newPasswordInput").value = "";
@@ -607,7 +638,7 @@ function renderPills() {
     const dy = offsetY * factor;
 
     ctx.drawImage(cropImg, dx, dy, drawW, drawH);
-    const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.88);
+    const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
 
     base64Avatar = croppedDataUrl;
     if (avatarPreview) {
@@ -645,10 +676,11 @@ document.getElementById("bannerFile").addEventListener("change", (e) => {
   reader.readAsDataURL(file);
 });
 
-document.getElementById("profileForm").addEventListener("submit", (e) => {
+document.getElementById("profileForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   document.querySelectorAll(".error-msg").forEach(el => el.style.display = "none");
 
+  const saveBtn = document.getElementById("saveProfileBtn");
   const newUsername = document.getElementById("username").value.trim().toLowerCase();
   const oldUsername = (localStorage.getItem("hikariUsername") || "").toLowerCase();
   const newFullname = document.getElementById("fullname").value.trim();
@@ -683,38 +715,70 @@ document.getElementById("profileForm").addEventListener("submit", (e) => {
     localStorage.setItem("hikariLastNameChange", now.toString());
   }
 
+  const ageVal = document.getElementById("age").value;
+  const hideAgeVal = document.getElementById("hideAge").checked;
+  const cleanAvatar = (base64Avatar && !base64Avatar.startsWith("data:image/gif")) ? base64Avatar : (localStorage.getItem("hikariAvatar") || "img/Logo2.png");
+  const cleanBanner = (base64Banner && !base64Banner.startsWith("data:image/gif")) ? base64Banner : (localStorage.getItem("hikariBanner") || "");
+
   localStorage.setItem("hikariUserLoggedIn", "true");
   localStorage.setItem("hikariUsername", newUsername);
   localStorage.setItem("hikariFullname", newFullname);
-  localStorage.setItem("hikariAge", document.getElementById("age").value);
-  localStorage.setItem("hikariHideAge", document.getElementById("hideAge").checked);
+  localStorage.setItem("hikariAge", ageVal);
+  localStorage.setItem("hikariHideAge", hideAgeVal);
   localStorage.setItem("hikariBio", bioText);
   localStorage.setItem("hikariLikes", JSON.stringify(selectedTags));
-  if (base64Avatar && !base64Avatar.startsWith("data:image/gif")) {
-    localStorage.setItem("hikariAvatar", base64Avatar);
-  }
-  if (base64Banner && !base64Banner.startsWith("data:image/gif")) {
-    localStorage.setItem("hikariBanner", base64Banner);
+  localStorage.setItem("hikariAvatar", cleanAvatar);
+  if (cleanBanner) {
+    localStorage.setItem("hikariBanner", cleanBanner);
   }
 
   let usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
-  for (let emailKey in usersDb) {
-    if (usersDb[emailKey].username === oldUsername || usersDb[emailKey].username === newUsername) {
-      usersDb[emailKey] = {
-        ...usersDb[emailKey],
-        username: newUsername,
-        fullname: newFullname,
-        age: document.getElementById("age").value,
-        hideAge: document.getElementById("hideAge").checked,
-        bio: bioText,
-        likes: selectedTags,
-        avatar: base64Avatar,
-        banner: base64Banner
-      };
-      break;
+  let activeEmail = findCurrentUserEmailKey(usersDb);
+
+  const updatedProfile = {
+    ...(activeEmail && usersDb[activeEmail] ? usersDb[activeEmail] : {}),
+    email: activeEmail || (localStorage.getItem("hikariCurrentEmail") || "").toLowerCase(),
+    username: newUsername,
+    fullname: newFullname,
+    age: ageVal,
+    hideAge: hideAgeVal,
+    bio: bioText,
+    likes: selectedTags,
+    avatar: cleanAvatar,
+    banner: cleanBanner
+  };
+
+  if (activeEmail) {
+    usersDb[activeEmail] = updatedProfile;
+  } else {
+    for (let emailKey in usersDb) {
+      if (usersDb[emailKey].username === oldUsername || usersDb[emailKey].username === newUsername) {
+        activeEmail = emailKey;
+        usersDb[emailKey] = { ...usersDb[emailKey], ...updatedProfile, email: emailKey };
+        break;
+      }
     }
   }
+
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Guardando...";
+  }
+
+  if (activeEmail) {
+    await syncToCloudSafe(activeEmail, {
+      username: newUsername,
+      fullname: newFullname,
+      age: ageVal,
+      hideAge: hideAgeVal,
+      bio: bioText,
+      likes: selectedTags,
+      avatar: cleanAvatar,
+      banner: cleanBanner
+    });
+  }
 
   window.location.href = "perfil.html";
 });
