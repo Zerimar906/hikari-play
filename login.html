@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset='UTF-8' />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Acceso - Hikari Play</title>
+<title>Registro y Acceso - Hikari Play</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -23,18 +23,20 @@
 
   <div class="login-title">Hikari<span>Play</span></div>
 
-  <!-- VISTA PRINCIPAL -->
+  <!-- VISTA PRINCIPAL (INICIA EN REGISTRO) -->
   <div id="loginSection">
+    <div class="reset-subtitle" id="authSubtitle">Crea tu cuenta para empezar</div>
+
     <form id="authForm">
-      <div class="form-group" id="usernameGroup" style="display:none;">
+      <div class="form-group" id="usernameGroup" style="display:block;">
         <label for="regUsername">Nombre de Usuario Único (@user)</label>
-        <input type="text" id="regUsername" placeholder="ej: usuario01">
+        <input type="text" id="regUsername" required placeholder="ej: usuario01" autocomplete="username">
         <div id="usernameTakenError" class="error-msg">Este usuario no es válido, parece que está ocupado. Intenta con otro.</div>
       </div>
 
       <div class="form-group">
         <label for="email">Correo electrónico</label>
-        <input type="email" id="email" required placeholder="tu@correo.com">
+        <input type="email" id="email" required placeholder="tu@correo.com" autocomplete="email">
         <div id="emailError" class="error-msg">Este correo no existe. Regístrate y vuelve a intentarlo.</div>
         <div id="emailExistsError" class="error-msg">Este correo ya tiene una cuenta registrada. Inicia sesión.</div>
         <div id="resetInfoMsg" class="info-msg"></div>
@@ -43,19 +45,19 @@
       <div class="form-group">
         <label for="password">Contraseña</label>
         <div class="password-wrapper">
-          <input type="password" id="password" required placeholder="••••••••">
+          <input type="password" id="password" required minlength="6" placeholder="••••••••" autocomplete="new-password">
           <button type="button" class="btn-toggle-pass" id="togglePasswordBtn" onclick="togglePasswordVisibility('password', 'passwordEyeIcon')" title="Mostrar u ocultar contraseña">
             <i class="fas fa-eye" id="passwordEyeIcon"></i>
           </button>
         </div>
       </div>
 
-      <button type="submit" id="submitBtn" class="btn-submit">Ingresar</button>
+      <button type="submit" id="submitBtn" class="btn-submit">Registrarse</button>
     </form>
 
     <div class="extra-links">
-      <a href="#" id="toggleModeBtn" onclick="toggleMode(event)">¿No tienes cuenta? Regístrate</a>
-      <a href="#" id="forgotPassBtn" onclick="handleForgotPassword(event)">¿Olvidaste tu contraseña?</a>
+      <a href="#" id="toggleModeBtn" onclick="toggleMode(event)">¿Ya tienes cuenta? Inicia sesión</a>
+      <a href="#" id="forgotPassBtn" style="display:none;" onclick="handleForgotPassword(event)">¿Olvidaste tu contraseña?</a>
     </div>
 
     <div class="divider">o conéctate con</div>
@@ -115,6 +117,7 @@
 
 <script>
 const GITHUB_REDIRECT_URI = "https://zerimar906.github.io/hikari-play/login.html";
+const DEFAULT_AVATAR = "img/Logo.png";
 
 const EMAILJS_CONFIG = {
   publicKey: "FS0bgMDeemgaOliNd",
@@ -147,7 +150,8 @@ const OAUTH_CONFIG = {
   }
 };
 
-let isRegistering = false;
+// Inicia en modo Registro por defecto
+let isRegistering = true;
 
 function togglePasswordVisibility(inputId, iconId) {
   const passInput = document.getElementById(inputId);
@@ -257,6 +261,7 @@ document.getElementById("resetPasswordForm").addEventListener("submit", function
   localStorage.removeItem("hikariPendingReset_" + emailVal);
 
   exitResetView();
+  if (isRegistering) toggleMode();
   document.getElementById("email").value = emailVal;
   const resetMsg = document.getElementById("resetInfoMsg");
   resetMsg.textContent = "Contraseña actualizada. Ya puedes iniciar sesión.";
@@ -270,26 +275,35 @@ function clearErrors() {
 }
 
 function toggleMode(e) {
-  e.preventDefault();
+  if (e) e.preventDefault();
   isRegistering = !isRegistering;
   clearErrors();
 
+  const subtitle = document.getElementById("authSubtitle");
   const userGroup = document.getElementById("usernameGroup");
   const regUsernameInput = document.getElementById("regUsername");
+  const passwordInput = document.getElementById("password");
   const submitBtn = document.getElementById("submitBtn");
   const toggleBtn = document.getElementById("toggleModeBtn");
+  const forgotBtn = document.getElementById("forgotPassBtn");
 
   if (isRegistering) {
+    subtitle.textContent = "Crea tu cuenta para empezar";
     userGroup.style.display = "block";
     regUsernameInput.setAttribute("required", "true");
+    passwordInput.setAttribute("autocomplete", "new-password");
     submitBtn.textContent = "Registrarse";
     toggleBtn.textContent = "¿Ya tienes cuenta? Inicia sesión";
+    forgotBtn.style.display = "none";
   } else {
+    subtitle.textContent = "Inicia sesión en tu cuenta";
     userGroup.style.display = "none";
     regUsernameInput.removeAttribute("required");
     regUsernameInput.value = "";
+    passwordInput.setAttribute("autocomplete", "current-password");
     submitBtn.textContent = "Ingresar";
     toggleBtn.textContent = "¿No tienes cuenta? Regístrate";
+    forgotBtn.style.display = "inline";
   }
 }
 
@@ -307,6 +321,11 @@ window.addEventListener("DOMContentLoaded", async () => {
   const hash = window.location.hash;
   const search = window.location.search;
   const urlParams = new URLSearchParams(search);
+
+  // Si llega ?mode=login en la URL, cambia automáticamente a iniciar sesión
+  if (urlParams.get("mode") === "login" && isRegistering) {
+    toggleMode();
+  }
 
   if (urlParams.get("reset") === "1") {
     const emailFromLink = urlParams.get("email") || "";
@@ -334,7 +353,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     let realEmail = "";
     let realUsername = "";
     let realFullname = "";
-    let realAvatar = "";
+    let realAvatar = DEFAULT_AVATAR;
 
     if (pendingProvider === "Google" && accessToken) {
       try {
@@ -399,7 +418,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       const existing = usersDb[realEmail];
       localStorage.setItem("hikariUsername", existing.username);
       localStorage.setItem("hikariFullname", existing.fullname || realFullname);
-      if (existing.avatar) localStorage.setItem("hikariAvatar", existing.avatar);
+      localStorage.setItem("hikariAvatar", existing.avatar || realAvatar || DEFAULT_AVATAR);
       if (existing.banner) localStorage.setItem("hikariBanner", existing.banner);
       if (existing.bio) localStorage.setItem("hikariBio", existing.bio);
       if (existing.age) localStorage.setItem("hikariAge", existing.age);
@@ -428,7 +447,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
       localStorage.setItem("hikariUsername", realUsername);
       localStorage.setItem("hikariFullname", realFullname);
-      if (realAvatar) localStorage.setItem("hikariAvatar", realAvatar);
+      localStorage.setItem("hikariAvatar", realAvatar);
       localStorage.setItem("hikariJoinDate", joinDate);
 
       alert(`Cuenta vinculada con ${pendingProvider}. Completa tu perfil para terminar.`);
@@ -447,14 +466,14 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
   const usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
 
   if (isRegistering) {
-    const usernameInput = document.getElementById("regUsername").value.trim().toLowerCase();
+    const usernameInput = document.getElementById("regUsername").value.trim().toLowerCase().replace(/^@+/, "");
 
     if (usersDb[emailInput]) {
       document.getElementById("emailExistsError").style.display = "block";
       return;
     }
 
-    if (usernamesList.includes(usernameInput)) {
+    if (!usernameInput || usernamesList.includes(usernameInput)) {
       document.getElementById("usernameTakenError").style.display = "block";
       return;
     }
@@ -464,6 +483,7 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
       email: emailInput,
       username: usernameInput,
       fullname: usernameInput,
+      avatar: DEFAULT_AVATAR,
       password: passwordInput,
       joinDate: joinDate
     };
@@ -476,6 +496,7 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
     localStorage.setItem("hikariCurrentEmail", emailInput);
     localStorage.setItem("hikariUsername", usernameInput);
     localStorage.setItem("hikariFullname", usernameInput);
+    localStorage.setItem("hikariAvatar", DEFAULT_AVATAR);
     localStorage.setItem("hikariJoinDate", joinDate);
 
     window.location.href = "editar-perfil.html";
@@ -495,7 +516,7 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
     localStorage.setItem("hikariCurrentEmail", emailInput);
     localStorage.setItem("hikariUsername", userData.username);
     localStorage.setItem("hikariFullname", userData.fullname || "Usuario");
-    if (userData.avatar) localStorage.setItem("hikariAvatar", userData.avatar);
+    localStorage.setItem("hikariAvatar", userData.avatar || DEFAULT_AVATAR);
     if (userData.banner) localStorage.setItem("hikariBanner", userData.banner);
     if (userData.bio) localStorage.setItem("hikariBio", userData.bio);
     if (userData.age) localStorage.setItem("hikariAge", userData.age);
@@ -504,6 +525,11 @@ document.getElementById("authForm").addEventListener("submit", function(e) {
     window.location.href = "perfil.html";
   }
 });
+
+// Refuerzo anti-zoom en gestos táctiles y teclado
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
 </script>
 
 <script>

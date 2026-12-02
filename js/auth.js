@@ -1,16 +1,27 @@
 document.addEventListener("DOMContentLoaded", function() {
     // 1. Buscamos el contenedor del icono de salida en la cabecera
     const authContainer = document.getElementById("auth-container");
+    const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+
+    // Detectamos si estamos dentro de una subcarpeta (ej. /anime/, /peliculas/, etc.)
+    const isSubfolder = /\/(anime|peliculas|doramas|series|secciones)\//i.test(window.location.pathname);
+    const fallbackLogo = isSubfolder ? "../img/Logo.png" : "./img/Logo.png";
+    const perfilHref = isSubfolder ? "../perfil.html" : "perfil.html";
+    const loginHref = isSubfolder ? "../login.html" : "login.html";
+
+    // Si no ha iniciado sesión y abre la página principal por primera vez en el navegador,
+    // lo enviamos directamente al registro (sin bucle si viene desde login.html o ya lo vio).
+    const isHomePage = !isSubfolder && /(?:^\/|\/index\.html$|hikari-play\/?$)/i.test(window.location.pathname);
+    const hasSeenOnboarding = localStorage.getItem("hikariOnboardingSeen") === "true";
+    const cameFromLogin = document.referrer && document.referrer.includes("login.html");
+
+    if (!isLoggedIn && isHomePage && !hasSeenOnboarding && !cameFromLogin) {
+        localStorage.setItem("hikariOnboardingSeen", "true");
+        window.location.replace(loginHref);
+        return;
+    }
+
     if (authContainer) {
-        // 2. Comprobamos si el usuario ya inició sesión
-        const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
-
-        // Detectamos si estamos dentro de una subcarpeta (ej. /anime/, /peliculas/, etc.)
-        const isSubfolder = /\/(anime|peliculas|doramas|series|secciones)\//i.test(window.location.pathname);
-        const fallbackLogo = isSubfolder ? "../img/Logo.png" : "./img/Logo.png";
-        const perfilHref = isSubfolder ? "../perfil.html" : "perfil.html";
-        const loginHref = isSubfolder ? "../login.html" : "login.html";
-
         // Leemos hikariAvatar (y si no existe, probamos hikariUserAvatar)
         const rawAvatar = localStorage.getItem("hikariAvatar") || localStorage.getItem("hikariUserAvatar") || "";
         const hasValidAvatar =
@@ -27,8 +38,8 @@ document.addEventListener("DOMContentLoaded", function() {
         // 3. Si ya inició sesión, mostramos su foto de perfil circular con respaldo onerror
         if (isLoggedIn) {
             authContainer.innerHTML = `
-                <a href="${perfilHref}" title="${userName}">
-                  <span class='tIc bIc' style='overflow: hidden; border-radius: 50%; display: flex; align-items: center; justify-content: center;'>
+                <a href="${perfilHref}" title="${userName}" style="touch-action: manipulation;">
+                  <span class='tIc bIc' style='overflow: hidden; border-radius: 50%; display: flex; align-items: center; justify-content: center; touch-action: manipulation;'>
                     <img
                       src="${userAvatar}"
                       alt="Perfil"
@@ -39,10 +50,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 </a>
             `;
         } else {
-            // 4. Si NO ha iniciado sesión, mantenemos el botón pero cambiado para ir al login
+            // 4. Si NO ha iniciado sesión, el botón lleva directo al registro (login.html)
             authContainer.innerHTML = `
-                <a href="${loginHref}" id="auth-btn" title="Iniciar sesión">
-                  <span aria-label='Iniciar sesión' class='tSrch tIc bIc'>
+                <a href="${loginHref}" id="auth-btn" title="Registrarse o iniciar sesión" style="touch-action: manipulation;">
+                  <span aria-label='Registrarse o iniciar sesión' class='tSrch tIc bIc' style='touch-action: manipulation;'>
                     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24">
                       <path fill="currentColor" d="M12 2a5 5 0 1 0 5 5a5 5 0 0 0-5-5m0 8a3 3 0 1 1 3-3a3 3 0 0 1-3 3m9 11v-1a7 7 0 0 0-7-7h-4a7 7 0 0 0-7 7v1h2v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1z"/>
                     </svg>
