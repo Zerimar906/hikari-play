@@ -201,7 +201,10 @@ function openPrivateChat() {
 
 function logout() {
   localStorage.removeItem("hikariUserLoggedIn");
-  window.location.href = "index.html";
+  localStorage.removeItem("hikariCurrentEmail");
+  localStorage.removeItem("hikariHasEnteredApp");
+  sessionStorage.removeItem("hikariFirstLoginTs");
+  window.location.replace("login.html?mode=login");
 }
 </script>
 

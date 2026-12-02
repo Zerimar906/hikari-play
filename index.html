@@ -10,7 +10,7 @@
 
 
 <script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link href='https://use.fontawesome.com/releases/v5.3.1/css/all.css' rel='stylesheet' />
 <link rel="icon" href="./img/Logo.png">
 <link rel="manifest" href="./manifest.json">
@@ -19,6 +19,23 @@
 <meta name="theme-color" content="#0f0f0f">
 </head>
 <body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
+<script>
+(function checkFirstVisitLogin() {
+  const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+  const hasSessionEmail = Boolean((localStorage.getItem("hikariCurrentEmail") || "").trim());
+  const alreadyPassedAuth = localStorage.getItem("hikariHasEnteredApp") === "true";
+
+  if (!isLoggedIn && !hasSessionEmail && !alreadyPassedAuth) {
+    const now = Date.now();
+    const lastRedirect = parseInt(sessionStorage.getItem("hikariFirstLoginTs") || "0", 10);
+
+    if (now - lastRedirect > 1500) {
+      sessionStorage.setItem("hikariFirstLoginTs", String(now));
+      window.location.replace("login.html");
+    }
+  }
+})();
+</script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
 
 <input class='prfI hidden' id='offPrf' type='checkbox' />

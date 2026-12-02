@@ -171,6 +171,7 @@ async function waitForHikariCloud(timeoutMs = 2500) {
 function applyProfileToLocalStorage(email, profile) {
   if (!profile) return;
   localStorage.setItem("hikariUserLoggedIn", "true");
+  localStorage.setItem("hikariHasEnteredApp", "true");
   localStorage.setItem("hikariCurrentEmail", email);
   if (profile.username) localStorage.setItem("hikariUsername", profile.username);
   if (profile.fullname) localStorage.setItem("hikariFullname", profile.fullname);
@@ -249,8 +250,10 @@ async function handleForgotPassword(e) {
   }
 
   const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+  const cloudUser = await safeLoadCloudProfile(emailInput);
+  const existingUser = cloudUser || usersDb[emailInput];
 
-  if (!usersDb[emailInput]) {
+  if (!existingUser) {
     document.getElementById("emailError").style.display = "block";
     return;
   }
@@ -278,7 +281,7 @@ async function handleForgotPassword(e) {
     await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
       to_email: emailInput,
       email: emailInput,
-      username: usersDb[emailInput].username || emailInput,
+      username: existingUser.username || emailInput,
       recovery_link: recoveryLink,
       app_name: "Hikari Play"
     });
@@ -306,9 +309,11 @@ document.getElementById("resetPasswordForm").addEventListener("submit", async fu
   const linkToken = urlParams.get("token") || "";
 
   const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+  const cloudUser = await safeLoadCloudProfile(emailVal);
+  const targetUser = cloudUser || usersDb[emailVal];
   const savedToken = localStorage.getItem("hikariPendingReset_" + emailVal);
 
-  if (!usersDb[emailVal] || (linkEmail && emailVal !== linkEmail) || !savedToken || savedToken !== linkToken) {
+  if (!targetUser || (linkEmail && emailVal !== linkEmail) || !savedToken || savedToken !== linkToken) {
     document.getElementById("resetEmailNotFoundError").style.display = "block";
     return;
   }
@@ -318,7 +323,7 @@ document.getElementById("resetPasswordForm").addEventListener("submit", async fu
     return;
   }
 
-  usersDb[emailVal].password = newPass;
+  usersDb[emailVal] = { ...(targetUser || {}), password: newPass, email: emailVal };
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
   localStorage.removeItem("hikariPendingReset_" + emailVal);
   await safeSaveCloudProfile(emailVal, { password: newPass });
