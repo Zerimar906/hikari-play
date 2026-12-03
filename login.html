@@ -490,7 +490,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       await safeSaveCloudProfile(realEmail, mergedProfile);
 
       alert(`Bienvenido de nuevo. Sesión iniciada con ${pendingProvider}.`);
-      window.location.href = "perfil.html";
+      window.location.href = "index.html";
     } else {
       if (usernamesList.includes(realUsername)) {
         realUsername = realUsername + "_" + Math.floor(Math.random() * 999);
