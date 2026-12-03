@@ -6,182 +6,183 @@
 <meta content='IE=edge' http-equiv='X-UA-Compatible' />
 <title>Vermeil in Gold - Hikari Play</title>
 
-<!-- Enlace al CSS local unificado -->
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css">
+<link rel="stylesheet" href="https://icons.getbootstrap.com/assets/font/bootstrap-icons.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/Logo.png">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#0f0f0f">
+<link rel="stylesheet" href="../css/fichas.css">
+<meta name="theme-color" content="#0d0f14">
 <link rel="apple-touch-icon" href="../img/Logo.png">
 
-<style>
-  .ConjuntoHeadCont {
-    display: flex;
-    align-items: flex-end;
-    gap: 14px;
-  }
-
-  .movie-head-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .movie-action-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Botón de Me gusta con contador */
-  .like-counter-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    background: #151922;
-    color: #f3f5f9;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    font-family: 'Nunito', 'PT Sans', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .like-counter-btn:hover {
-    background: #1c2230;
-    transform: translateY(-1px);
-  }
-
-  .like-counter-btn.liked {
-    background: rgba(255, 59, 92, 0.16);
-    border-color: #ff3b5c;
-    color: #ff6b84;
-  }
-
-  .like-counter-btn .like-count {
-    background: rgba(255, 255, 255, 0.08);
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 0.76rem;
-  }
-
-  .like-counter-btn.liked .like-count {
-    background: rgba(255, 59, 92, 0.24);
-    color: #fff;
-  }
-
-  /* Botón de Favoritos en forma de velero */
-  .sail-save-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    background: #151922;
-    color: #f3f5f9;
-    border: 1px solid rgba(64, 121, 255, 0.35);
-    border-radius: 14px 14px 4px 4px;
-    font-family: 'Nunito', 'PT Sans', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .sail-save-btn svg {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-  }
-
-  .sail-save-btn:hover {
-    background: #1c2230;
-    transform: translateY(-1px);
-  }
-
-  .sail-save-btn.saved {
-    background: rgba(64, 121, 255, 0.18);
-    border-color: #4079ff;
-    color: #8ab2ff;
-  }
-</style>
 </head>
 <body class="drK" id='mainCont'>
 <script>localStorage.setItem('mode', 'darkmode');</script>
 
-<div id="notc"></div>
-<div id="myList"></div>
-
-<div class="storeSP"></div>
-<div class="Wallpaper" style="background-image: linear-gradient(rgba(13, 15, 20, 0.2), #0d0f14), url('../img/Vermeil-in-Gold-banner.webp');"></div>
-
-<div class="ConjuntoHeadCont">
-    <div class="SingleHead">
-        <img src="../img/Vermeil-in-Gold.jpg" alt="Vermeil in Gold" title="Vermeil in Gold">
-    </div>
-
-    <div class="movie-head-info">
-        <span class="movie-section-title">Vermeil in Gold</span>
-
-        <div class="movie-action-row">
-            <button type="button" id="btnMovieLike" class="like-counter-btn" onclick="toggleMovieLike()">
-                <i class="bi bi-heart"></i>
-                <span id="movieLikeCount" class="like-count">0</span>
-            </button>
-            <button type="button" id="btnMovieSail" class="sail-save-btn" onclick="toggleMovieFavorite()">
-                <i class="bi bi-bookmark"></i>
-            </button>
-        </div>
-    </div>
+<div class="top-back-bar">
+  <a href="../index.html" class="top-back-btn" title="Volver al inicio" aria-label="Volver al inicio">
+    <i class="fas fa-arrow-left"></i>
+  </a>
 </div>
 
-<div style="clear: both;"></div>
+<div class="Wallpaper" style="background-image: linear-gradient(rgba(13, 15, 20, 0.25), #0d0f14), url('../img/Vermeil-in-Gold-banner.webp');"></div>
 
-<div class="info-details">
-    <b><span style="color: #ff000c;">Año:</span></b> <span style="color: #fff;">2004</span><br />
-    <b><span style="color:#4079ff;">Estado:</span></b> <span style="color: #4079ff;">Finalizado</span><br />
-    <b><span style="color: #ff000c;">Géneros:</span></b> <span style="color: #fff;">Acción • Gore</span><br /><br />
-    <b><span style="color: #ff000c;">Sinopsis:</span></b> <span style="color:#cbd5e1;">Los diclonius (humanos con dos pequeños cuernos) son unos mutantes creados por el hombre con un don que se le podría denominar como un sexto sentido. Estos seres tienen el poder necesario como para eliminar toda la humanidad. La humanidad está preocupada, y comienza a estudiarlos para buscar un remedio. Lucy, uno de los diclonius, se escapa de su cámara de contención, matando a todo aquél que se interpone en su camino, hasta caer al mar... Al día siguiente acaba en una playa, donde Kouta y Yuka la encuentran y la alojan en su finca con el nombre de Nyu...</span>
-</div>
+<main class="single-container">
+  <div class="ConjuntoHeadCont">
+      <div class="SingleHead">
+          <img src="../img/Vermeil-in-Gold.jpg" alt="Vermeil in Gold" title="Vermeil in Gold">
+      </div>
 
-<!-- Acordeón de Temporadas y Capítulos -->
-<ul id="accordion" class="accordion">
-    <li>
-        <div class="link"><i class="fa fa-tv"></i>Temporada 1<i class="fa fa-chevron-down"></i></div>
-        <ul class="submenu">
-            <li><a href="https://drive.google.com/file/d/1_cCbqdkf_vPGU7Nj_qHT8-vqF_fr_c2i/preview">Capítulo 1</a></li>
-            <li><a href="https://a4.mp4upload.com/files/2/17l0466t1o0li7/video.mp4">Capítulo 2</a></li>
-            <li><a href="https://a4.mp4upload.com/files/0/9bndybomu1fepy/video.mp4">Capítulo 3</a></li>
-            <li><a href="https://a1.mp4upload.com/files/3/3resr9wh8q5bl6/video.mp4">Capítulo 4</a></li>
-            <li><a href="https://a4.mp4upload.com/files/1/tk2to6hr0lxuld/video.mp4">Capítulo 5</a></li>
-            <li><a href="https://a1.mp4upload.com/files/8/f89dt4hu51tz32/video.mp4">Capítulo 6</a></li>
-            <li><a href="https://a4.mp4upload.com/files/2/8r95ndua00tdao/video.mp4">Capítulo 7</a></li>
-            <li><a href="https://a1.mp4upload.com/files/0/xv9scldv6yn0as/video.mp4">Capítulo 8</a></li>
-            <li><a href="https://a4.mp4upload.com/files/1/6h9rbpi3kpmkv5/video.mp4">Capítulo 9</a></li>
-            <li><a href="https://a4.mp4upload.com/files/2/17l0466t1o0li7/video.mp4">Capítulo 10</a></li>
-            <li><a href="https://a4.mp4upload.com/files/2/17l0466t1o0li7/video.mp4">Capítulo 11</a></li>
-            <li><a href="https://a4.mp4upload.com/files/2/17l0466t1o0li7/video.mp4">Capítulo 12</a></li>
-            <li><a href="https://a1.mp4upload.com/files/2/miq1eddljvz2od/video.mp4">Capítulo 13</a></li>
-            <li><a href="https://m20.uqload.co/3rfk22axjvw2q4drdllpn55hafhm2tfuaqcpbxv3jz4be326mlm2scwsrh4a/v.mp4">OVA</a></li>
-        </ul>
-    </li>
-</ul>
+      <div class="movie-head-info">
+          <span class="movie-section-title">Vermeil in Gold</span>
+
+          <div class="movie-action-row">
+              <button type="button" id="btnMovieLike" class="like-counter-btn" onclick="toggleMovieLike()">
+                  <i class="bi bi-heart"></i>
+                  <span id="movieLikeCount" class="like-count">0</span>
+              </button>
+              <button type="button" id="btnMovieSail" class="sail-save-btn" onclick="toggleMovieFavorite()">
+                  <i class="bi bi-bookmark"></i>
+                  <span class="sail-label">Favoritos</span>
+              </button>
+          </div>
+      </div>
+  </div>
+
+  <div class="info-details">
+      <div class="meta-grid">
+          <div class="meta-item"><span class="meta-label">Año:</span> <span>2004</span></div>
+          <div class="meta-item"><span class="meta-label">Estado:</span> <span class="status-badge">Finalizado</span></div>
+          <div class="meta-item"><span class="meta-label">Géneros:</span> <span>Acción • Gore</span></div>
+      </div>
+      <p class="synopsis-text"><b style="color: #ff4554;">Sinopsis:</b> Los diclonius (humanos con dos pequeños cuernos) son unos mutantes creados por el hombre con un don que se le podría denominar como un sexto sentido. Estos seres tienen el poder necesario como para eliminar toda la humanidad. La humanidad está preocupada, y comienza a estudiarlos para buscar un remedio. Lucy, uno de los diclonius, se escapa de su cámara de contención, matando a todo aquél que se interpone en su camino, hasta caer al mar... Al día siguiente acaba en una playa, donde Kouta y Yuka la encuentran y la alojan en su finca con el nombre de Nyu...</p>
+  </div>
+
+  <!-- Acordeón de Temporadas y Capítulos -->
+  <ul id="accordion" class="accordion">
+      <li class="open">
+          <div class="link">
+            <span class="season-left"><i class="fa fa-tv"></i>Temporada 1</span>
+            <i class="fa fa-chevron-down"></i>
+          </div>
+          <ul class="submenu">
+              <li><a href="https://drive.google.com/file/d/1_cCbqdkf_vPGU7Nj_qHT8-vqF_fr_c2i/preview">Capítulo 1</a></li>
+              <li><a href="#">Capítulo 2</a></li>
+              <li><a href="https://a4.mp4upload.com/files/0/9bndybomu1fepy/video.mp4">Capítulo 3</a></li>
+              <li><a href="https://a1.mp4upload.com/files/3/3resr9wh8q5bl6/video.mp4">Capítulo 4</a></li>
+              <li><a href="https://a4.mp4upload.com/files/1/tk2to6hr0lxuld/video.mp4">Capítulo 5</a></li>
+              <li><a href="https://a1.mp4upload.com/files/8/f89dt4hu51tz32/video.mp4">Capítulo 6</a></li>
+              <li><a href="https://a4.mp4upload.com/files/2/8r95ndua00tdao/video.mp4">Capítulo 7</a></li>
+              <li><a href="https://a1.mp4upload.com/files/0/xv9scldv6yn0as/video.mp4">Capítulo 8</a></li>
+              <li><a href="https://a4.mp4upload.com/files/1/6h9rbpi3kpmkv5/video.mp4">Capítulo 9</a></li>
+              <li><a href="https://a4.mp4upload.com/files/2/17l0466t1o0li7/video.mp4">Capítulo 10</a></li>
+              <li><a href="#">Capítulo 11</a></li>
+              <li><a href="https://ok.ru/videoembed/1619650022115">Capítulo 12</a></li>
+              <li><a href="https://a1.mp4upload.com/files/2/miq1eddljvz2od/video.mp4">Capítulo 13</a></li>
+              <li><a href="https://m20.uqload.co/3rfk22axjvw2q4drdllpn55hafhm2tfuaqcpbxv3jz4be326mlm2scwsrh4a/v.mp4">OVA</a></li>
+          </ul>
+      </li>
+  </ul>
+</main>
 
 <!-- Scripts necesarios -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
 
 <script>
+const MOVIE_DATA = {
+    id: "vermeil-in-gold",
+    title: "Vermeil in Gold",
+    type: "Anime",
+    poster: "../img/Vermeil-in-Gold.jpg",
+    url: window.location.pathname
+};
+
+function getStoredFavorites() {
+    try {
+        return JSON.parse(localStorage.getItem("hikariFavorites") || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function syncMovieActionsUI() {
+    const likeKey = "hikariLikes_" + MOVIE_DATA.id;
+    let likeState = { count: 0, liked: false };
+    try {
+        const parsed = JSON.parse(localStorage.getItem(likeKey) || "null");
+        if (parsed && typeof parsed.count === "number") {
+            likeState = parsed;
+        }
+    } catch {}
+
+    const btnLike = document.getElementById("btnMovieLike");
+    const countEl = document.getElementById("movieLikeCount");
+    if (btnLike && countEl) {
+        btnLike.classList.toggle("liked", !!likeState.liked);
+        countEl.textContent = likeState.count;
+    }
+
+    const favs = getStoredFavorites();
+    const isSaved = favs.some(item => String(item.id) === MOVIE_DATA.id || item.title === MOVIE_DATA.title);
+    const btnSail = document.getElementById("btnMovieSail");
+    if (btnSail) {
+        btnSail.classList.toggle("saved", isSaved);
+        const label = btnSail.querySelector(".sail-label");
+        if (label) {
+            label.textContent = isSaved ? "Guardado" : "Favoritos";
+        }
+    }
+}
+
+function toggleMovieLike() {
+    const likeKey = "hikariLikes_" + MOVIE_DATA.id;
+    let likeState = { count: 0, liked: false };
+    try {
+        const parsed = JSON.parse(localStorage.getItem(likeKey) || "null");
+        if (parsed && typeof parsed.count === "number") {
+            likeState = parsed;
+        }
+    } catch {}
+
+    if (likeState.liked) {
+        likeState.liked = false;
+        likeState.count = Math.max(0, likeState.count - 1);
+    } else {
+        likeState.liked = true;
+        likeState.count += 1;
+    }
+
+    localStorage.setItem(likeKey, JSON.stringify(likeState));
+    syncMovieActionsUI();
+}
+
+function toggleMovieFavorite() {
+    const favs = getStoredFavorites();
+    const idx = favs.findIndex(item => String(item.id) === MOVIE_DATA.id || item.title === MOVIE_DATA.title);
+
+    if (idx >= 0) {
+        favs.splice(idx, 1);
+    } else {
+        favs.unshift({
+            id: MOVIE_DATA.id,
+            title: MOVIE_DATA.title,
+            type: MOVIE_DATA.type,
+            poster: MOVIE_DATA.poster,
+            url: MOVIE_DATA.url
+        });
+    }
+
+    localStorage.setItem("hikariFavorites", JSON.stringify(favs));
+    syncMovieActionsUI();
+}
+
 $(function() {
+    syncMovieActionsUI();
+
     var Accordion = function(el, multiple) {
         this.el = el || {};
         this.multiple = multiple || false;
-
         var links = this.el.find('.link');
         links.on('click', {el: this.el, multiple: this.multiple}, this.dropdown);
     }
