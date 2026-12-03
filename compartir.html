@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Compartir Hikari Play</title>
+<link rel="icon" href="./img/Logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/compartir.css">
+</head>
+<body>
+
+  <header class="share-header">
+    <a href="ajustes.html" class="header-icon-btn" aria-label="Volver">
+      <i class="fas fa-chevron-left"></i>
+    </a>
+    <a href="index.html" class="header-icon-btn" aria-label="Cerrar">
+      <i class="fas fa-times"></i>
+    </a>
+    <h1 class="header-title">Compartir la app</h1>
+  </header>
+
+  <main class="share-main">
+    <section class="promo-card">
+      <div class="promo-badge">
+        <i class="fas fa-sparkles"></i> Invita a tus amigos
+      </div>
+
+      <div class="logo-ring">
+        <img src="img/Logo.png" alt="Hikari Play">
+      </div>
+
+      <h2 class="promo-title">Disfruta <span>Hikari Play</span> en compañía</h2>
+      <p class="promo-desc">
+        Comparte el enlace directo para que tus amigos entren y exploren animes, series y películas contigo.
+      </p>
+
+      <div id="shareUrlBox" class="link-pill">https://zerimar906.github.io/hikari-play/</div>
+    </section>
+
+    <section class="actions-section">
+      <div class="actions-label">Compartir mediante</div>
+
+      <div class="actions-grid">
+        <button type="button" class="action-item" onclick="shareViaApps()">
+          <span class="action-circle circle-apps">
+            <i class="fas fa-share-nodes"></i>
+          </span>
+          <span class="action-text">Apps</span>
+        </button>
+
+        <button type="button" class="action-item" onclick="copyShareLink()">
+          <span class="action-circle circle-copy">
+            <i class="fas fa-link"></i>
+          </span>
+          <span class="action-text">Copiar link</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    const SHARE_URL = "https://zerimar906.github.io/hikari-play/";
+    const SHARE_TITLE = "Hikari Play";
+    const SHARE_TEXT = "Mira animes, series y películas en Hikari Play:";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const box = document.getElementById("shareUrlBox");
+      if (box) box.textContent = SHARE_URL;
+    });
+
+    async function shareViaApps() {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: SHARE_URL
+          });
+        } catch (err) {
+          // Usuario canceló el menú de compartir
+        }
+      } else {
+        // Respaldo si el navegador de escritorio no tiene menú nativo de apps
+        copyShareLink();
+        showToast("Tu navegador no soporta menú de apps; enlace copiado");
+      }
+    }
+
+    async function copyShareLink() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(SHARE_URL);
+        } else {
+          const tempInput = document.createElement("input");
+          tempInput.value = SHARE_URL;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        showToast("Enlace copiado al portapapeles");
+      } catch {
+        showToast("No se pudo copiar el enlace");
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+  </script>
+  <script src="js/no-zoom.js"></script>
+</body>
+</html>

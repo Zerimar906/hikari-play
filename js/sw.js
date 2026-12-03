@@ -19,7 +19,7 @@ const ASSETS_TO_CACHE = [
   "./js/sw.js",
   "../img/Logo.png",
   "../aviso-de-privacidad.html",
-  
+  "../compartir.html"
 ];
 
 self.addEventListener("install", (event) => {
