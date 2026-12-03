@@ -175,14 +175,62 @@
       </div>
     </div>
 
-    <button type="button" id="btnSubCalidad" class="setting-row" onclick="toggleSubPanel('panelCalidad', 'btnSubCalidad')">     
+    <!-- Subsección de Ayuda, Privacidad y Aviso Legal -->
+    <button type="button" id="btnSubLegal" class="setting-row" onclick="toggleSubPanel('panelLegal', 'btnSubLegal')">
       <span class="setting-left">
-        <i class="fas fa-chevron-right setting-chevron"></i>
-      <select id="selAppLang" class="select-dark" onchange="saveLangs()">
-        <option value="Español">Ayada, privacidad</option>
-        <option value="English">Aviso legal</option>
-      </select>
+        <i class="fas fa-shield-alt"></i>
+        <span>
+          Ayuda, privacidad y legal
+          <span class="setting-sub">Centro de ayuda · Política de privacidad · Aviso legal</span>
+        </span>
+      </span>
+      <i class="fas fa-chevron-right setting-chevron"></i>
     </button>
+    <div id="panelLegal" class="sub-panel">
+      <div class="sub-field">
+        <button type="button" class="setting-row" onclick="openHelpInfo()">
+          <span class="setting-left">
+            <i class="far fa-question-circle"></i>
+            <span>
+              Ayuda y soporte
+              <span class="setting-sub">Consejos sobre cuenta, favoritos y reproducción</span>
+            </span>
+          </span>
+          <i class="fas fa-chevron-right setting-chevron"></i>
+        </button>
+      </div>
+
+      <div class="sub-field">
+        <a href="http://www.e-droid.net/privacy.php?ida=758610&idl=es" target="_blank" rel="noopener noreferrer" class="setting-row" style="text-decoration:none; color:inherit;">
+          <span class="setting-left">
+            <i class="fas fa-user-shield"></i>
+            <span>
+              Política de privacidad
+              <span class="setting-sub">Uso de datos locales y preferencias en Hikari Play</span>
+            </span>
+          </span>
+          <i class="fas fa-external-link-alt setting-chevron"></i>
+        </a>
+      </div>
+
+      <div class="sub-field">
+        <button type="button" class="setting-row" onclick="openLegalInfo()">
+          <span class="setting-left">
+            <i class="fas fa-gavel"></i>
+            <span>
+              Aviso legal
+              <span class="setting-sub">Términos de uso y responsabilidades de la plataforma</span>
+            </span>
+          </span>
+          <i class="fas fa-chevron-right setting-chevron"></i>
+        </button>
+      </div>
+
+      <div id="legalInfoBox" class="toggle-line" style="display:none; flex-direction:column; align-items:flex-start; gap:6px;">
+        <div id="legalInfoTitle" class="toggle-line-title"></div>
+        <div id="legalInfoText" class="toggle-line-desc"></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -226,6 +274,22 @@
   function toggleSubPanel(panelId, btnId) {
     document.getElementById(panelId).classList.toggle("open");
     document.getElementById(btnId).classList.toggle("open");
+  }
+
+  function openHelpInfo() {
+    const box = document.getElementById("legalInfoBox");
+    document.getElementById("legalInfoTitle").textContent = "Ayuda y soporte";
+    document.getElementById("legalInfoText").textContent =
+      "Tus favoritos, idioma y ajustes de calidad se guardan en el dispositivo y tu perfil. Si tienes problemas con tu sesión, revisa tu acceso desde la pantalla de inicio de sesión o edita tu perfil.";
+    box.style.display = "flex";
+  }
+
+  function openLegalInfo() {
+    const box = document.getElementById("legalInfoBox");
+    document.getElementById("legalInfoTitle").textContent = "Aviso legal";
+    document.getElementById("legalInfoText").textContent =
+      "Hikari Play organiza catálogos, fichas y preferencias de usuario con fines informativos y de entretenimiento. El uso de la aplicación implica aceptar las condiciones locales de la plataforma.";
+    box.style.display = "flex";
   }
 
   function saveLangs() {
