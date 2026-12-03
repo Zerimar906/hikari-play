@@ -18,6 +18,7 @@ const ASSETS_TO_CACHE = [
   "./js/no-zoom.js",
   "./js/sw.js",
   "../img/Logo.png",
+  "../aviso-de-privacidad.html",
   
 ];
 
