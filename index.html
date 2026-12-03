@@ -285,7 +285,7 @@
 </div>
 <!-- final de las columnas -->
 
-<!-- Ventana flotante de bienvenida (solo primera vez al iniciar sesión) -->
+<!-- Ventana flotante de bienvenida (se muestra cada vez que inicia sesión) -->
 <div id="hikariWelcomeModal" class="hikari-welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="hikariWelcomeTitle">
   <div class="hikari-welcome-modal">
     <button type="button" id="btnCloseWelcome" class="hikari-welcome-close" aria-label="Cerrar bienvenida" title="Cerrar">
@@ -299,29 +299,29 @@
 </div>
 
 <script>
-(function initFirstLoginWelcome() {
+(function initSessionLoginWelcome() {
   const modal = document.getElementById("hikariWelcomeModal");
   const closeBtn = document.getElementById("btnCloseWelcome");
   if (!modal || !closeBtn) return;
 
   const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
   const email = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
-  const hasEntered = localStorage.getItem("hikariHasEnteredApp") === "true";
 
-  if (!isLoggedIn && !email && !hasEntered) return;
+  // Si no ha iniciado sesión, limpiamos la marca de bienvenida
+  if (!isLoggedIn) {
+    sessionStorage.removeItem("hikariWelcomeShownSession");
+    return;
+  }
 
-  const userKey = email ? "hikariWelcomeShown_" + encodeURIComponent(email) : "hikariWelcomeShown_default";
-  const alreadyShown =
-    localStorage.getItem(userKey) === "true" ||
-    localStorage.getItem("hikariWelcomeShown_default") === "true";
+  const sessionToken = email || "active_user";
 
-  if (!alreadyShown) {
+  // Si aún no la ha cerrado en esta sesión, mostramos la ventanita
+  if (sessionStorage.getItem("hikariWelcomeShownSession") !== sessionToken) {
     modal.classList.add("is-open");
   }
 
   closeBtn.addEventListener("click", function () {
-    localStorage.setItem(userKey, "true");
-    localStorage.setItem("hikariWelcomeShown_default", "true");
+    sessionStorage.setItem("hikariWelcomeShownSession", sessionToken);
     modal.classList.remove("is-open");
   });
 })();

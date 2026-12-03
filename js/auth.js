@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", function() {
     const authContainer = document.getElementById("auth-container");
     const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
 
+    if (!isLoggedIn) {
+        sessionStorage.removeItem("hikariWelcomeShownSession");
+    }
+
     // Detectamos si estamos dentro de una subcarpeta (ej. /anime/, /peliculas/, etc.)
     const isSubfolder = /\/(anime|peliculas|doramas|series|secciones)\//i.test(window.location.pathname);
     const fallbackLogo = isSubfolder ? "../img/Logo.png" : "./img/Logo.png";
@@ -13,12 +17,17 @@ document.addEventListener("DOMContentLoaded", function() {
     // lo enviamos directamente al registro (sin bucle si viene desde login.html o ya lo vio).
     const isHomePage = !isSubfolder && /(?:^\/|\/index\.html$|hikari-play\/?$)/i.test(window.location.pathname);
     const hasSeenOnboarding = localStorage.getItem("hikariOnboardingSeen") === "true";
-    const cameFromLogin = document.referrer && document.referrer.includes("login.html");
+    const cameFromLogin = Boolean(document.referrer && document.referrer.includes("login.html"));
 
     if (!isLoggedIn && isHomePage && !hasSeenOnboarding && !cameFromLogin) {
         localStorage.setItem("hikariOnboardingSeen", "true");
         window.location.replace(loginHref);
         return;
+    }
+
+    // Si ya inició sesión o viene de iniciar sesión, dejamos la señal para la bienvenida
+    if (isLoggedIn || cameFromLogin) {
+        sessionStorage.setItem("hikariJustLoggedIn", "1");
     }
 
     if (authContainer) {
