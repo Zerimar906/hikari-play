@@ -175,15 +175,9 @@
       </div>
     </div>
 
-    <button type="button" class="setting-row" onclick="showToast('Ayuda, privacidad y aviso legal de Hikari Play')">
+    <button type="button" id="btnSubCalidad" class="setting-row" onclick="toggleSubPanel('panelCalidad', 'btnSubCalidad')">     
       <span class="setting-left">
-        <i class="far fa-question-circle"></i>
-        <span>
-          Ayuda, privacidad y aviso legal
-          <span class="setting-sub">Soporte, políticas y uso de datos locales</span>
-        </span>
-      </span>
-      <i class="fas fa-chevron-right setting-chevron"></i>
+        <i class="fas fa-chevron-right setting-chevron"></i>
       <select id="selAppLang" class="select-dark" onchange="saveLangs()">
         <option value="Español">Ayada, privacidad</option>
         <option value="English">Aviso legal</option>
