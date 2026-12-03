@@ -285,6 +285,47 @@
 </div>
 <!-- final de las columnas -->
 
+<!-- Ventana flotante de bienvenida (solo primera vez al iniciar sesión) -->
+<div id="hikariWelcomeModal" class="hikari-welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="hikariWelcomeTitle">
+  <div class="hikari-welcome-modal">
+    <button type="button" id="btnCloseWelcome" class="hikari-welcome-close" aria-label="Cerrar bienvenida" title="Cerrar">
+      ✕
+    </button>
+    <h2 id="hikariWelcomeTitle" class="hikari-welcome-title">Hikari <span>Play</span></h2>
+    <p class="hikari-welcome-sub">
+      Te damos la bienvenida a Hikari Play, donde podrás disfrutar de tus películas, series y animes favoritos, y mucho más.
+    </p>
+  </div>
+</div>
+
+<script>
+(function initFirstLoginWelcome() {
+  const modal = document.getElementById("hikariWelcomeModal");
+  const closeBtn = document.getElementById("btnCloseWelcome");
+  if (!modal || !closeBtn) return;
+
+  const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+  const email = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
+  const hasEntered = localStorage.getItem("hikariHasEnteredApp") === "true";
+
+  if (!isLoggedIn && !email && !hasEntered) return;
+
+  const userKey = email ? "hikariWelcomeShown_" + encodeURIComponent(email) : "hikariWelcomeShown_default";
+  const alreadyShown =
+    localStorage.getItem(userKey) === "true" ||
+    localStorage.getItem("hikariWelcomeShown_default") === "true";
+
+  if (!alreadyShown) {
+    modal.classList.add("is-open");
+  }
+
+  closeBtn.addEventListener("click", function () {
+    localStorage.setItem(userKey, "true");
+    localStorage.setItem("hikariWelcomeShown_default", "true");
+    modal.classList.remove("is-open");
+  });
+})();
+</script>
 
 <script>
   if ("serviceWorker" in navigator) {
