@@ -3,10 +3,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const authContainer = document.getElementById("auth-container");
     const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
 
-    if (!isLoggedIn) {
-        sessionStorage.removeItem("hikariWelcomeShownSession");
-    }
-
     // Detectamos si estamos dentro de una subcarpeta (ej. /anime/, /peliculas/, etc.)
     const isSubfolder = /\/(anime|peliculas|doramas|series|secciones)\//i.test(window.location.pathname);
     const fallbackLogo = isSubfolder ? "../img/Logo.png" : "./img/Logo.png";
