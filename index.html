@@ -38,33 +38,6 @@
 </script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
 
-<!-- Inicio estilo Netflix - Hikari Play (cada vez que se abre) -->
-<div id="hikariIntro" class="hp-nf-splash" aria-hidden="true">
-  <div class="hp-nf-brand">HIKARI PLAY</div>
-</div>
-
-<script>
-(function initNetflixLikeIntro() {
-  const splash = document.getElementById("hikariIntro");
-  if (!splash) return;
-
-  let done = false;
-  function closeSplash() {
-    if (done) return;
-    done = true;
-    splash.classList.add("is-out");
-    setTimeout(() => {
-      if (splash && splash.parentNode) {
-        splash.remove();
-      }
-    }, 250);
-  }
-
-  setTimeout(closeSplash, 950);
-  window.addEventListener("load", () => setTimeout(closeSplash, 450), { once: true });
-})();
-</script>
-
 <input class='prfI hidden' id='offPrf' type='checkbox' />
 <input class='navI hidden' id='offNav' type='checkbox' />
 
@@ -305,6 +278,43 @@
   </a>
 </div>
 <!-- final de las columnas -->
+
+<!-- Ventana flotante de bienvenida (solo primera vez al iniciar sesión) -->
+<div id="hikariWelcomeModal" class="hikari-welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="hikariWelcomeTitle">
+  <div class="hikari-welcome-modal">
+    <button type="button" id="btnCloseWelcome" class="hikari-welcome-close" aria-label="Cerrar bienvenida" title="Cerrar">
+      ✕
+    </button>
+    <h2 id="hikariWelcomeTitle" class="hikari-welcome-title">Hikari <span>Play</span></h2>
+    <p class="hikari-welcome-sub">
+      Te damos la bienvenida a Hikari Play, donde podrás disfrutar de tus películas, series y animes favoritos, y mucho más.
+    </p>
+  </div>
+</div>
+
+<script>
+(function initFirstLoginWelcomeOnce() {
+  const modal = document.getElementById("hikariWelcomeModal");
+  const closeBtn = document.getElementById("btnCloseWelcome");
+  if (!modal || !closeBtn) return;
+
+  const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+  const email = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
+
+  if (!isLoggedIn) return;
+
+  const userKey = "hikariFirstWelcomeDone_" + (email ? encodeURIComponent(email) : "default");
+
+  if (localStorage.getItem(userKey) !== "true") {
+    modal.classList.add("is-open");
+  }
+
+  closeBtn.addEventListener("click", function () {
+    localStorage.setItem(userKey, "true");
+    modal.classList.remove("is-open");
+  });
+})();
+</script>
 
 <script>
   if ("serviceWorker" in navigator) {

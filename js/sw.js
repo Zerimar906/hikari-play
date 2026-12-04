@@ -1,4 +1,4 @@
-const CACHE_NAME = "hikari-play-v2";
+const CACHE_NAME = "hikari-play-v3";
 const ASSETS_TO_CACHE = [
   "../",
   "../index.html",
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   "../perfil.html",
   "../editar-perfil.html",
   "../css/style.css",
+  "../css/index.css",
   "../css/anime.css",
   "../css/accion.css",
   "../css/buscador.css",
