@@ -571,9 +571,9 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
 }
 
 /* =========================================================
-   Intro Screen estilo Netflix / Funimation (Sin animaciones)
+   Pantalla de carga propia - Hikari Play
    ========================================================= */
-.hp-intro-screen {
+.hp-loader {
   position: fixed;
   inset: 0;
   background: var(--bg-main);
@@ -582,37 +582,56 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   justify-content: center;
   z-index: 99999;
   opacity: 1;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.22s ease;
 }
 
-.hp-intro-screen.is-hidden {
+.hp-loader.is-done {
   opacity: 0;
   pointer-events: none;
 }
 
-.hp-intro-box {
+.hp-loader-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
+  padding: 0 24px;
 }
 
-.hp-intro-logo {
-  width: 82px;
-  height: 82px;
-  border-radius: 20px;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.hp-intro-title {
+.hp-loader-brand {
   font-family: 'Nunito', 'Noto Sans', 'PT Sans', sans-serif;
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 5.5vw, 2.2rem);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   color: var(--text-main);
+  user-select: none;
 }
 
-.hp-intro-title span {
+.hp-loader-brand span {
   color: var(--accent);
+}
+
+.hp-loader-bar {
+  width: 140px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hp-loader-fill {
+  width: 45%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  animation: hpSlideBar 1.1s ease-in-out infinite;
+}
+
+@keyframes hpSlideBar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
 }

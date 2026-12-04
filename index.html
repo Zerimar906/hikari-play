@@ -37,30 +37,37 @@
 </script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
 
-<!-- Pantalla de Intro estilo Netflix / Funimation (sin animaciones) -->
-<div id="hikariIntroScreen" class="hp-intro-screen">
-  <div class="hp-intro-box">
-    <img src="./img/Logo.png" alt="Hikari Play" class="hp-intro-logo">
-    <div class="hp-intro-title">HIKARI <span>PLAY</span></div>
+<!-- Pantalla de carga propia - Hikari Play -->
+<div id="hikariLoader" class="hp-loader" aria-hidden="true">
+  <div class="hp-loader-content">
+    <div class="hp-loader-brand">Hikari <span>Play</span></div>
+    <div class="hp-loader-bar">
+      <div class="hp-loader-fill"></div>
+    </div>
   </div>
 </div>
 
 <script>
-(function initBrandIntro() {
-  const intro = document.getElementById("hikariIntroScreen");
-  if (!intro) return;
+(function initHikariLoaderEveryOpen() {
+  const loader = document.getElementById("hikariLoader");
+  if (!loader) return;
 
-  if (sessionStorage.getItem("hikariIntroDone") === "1") {
-    intro.remove();
-    return;
+  function hideLoader() {
+    if (loader.dataset.closing === "1") return;
+    loader.dataset.closing = "1";
+    loader.classList.add("is-done");
+    setTimeout(() => loader.remove(), 240);
   }
 
-  sessionStorage.setItem("hikariIntroDone", "1");
+  if (document.readyState === "complete") {
+    setTimeout(hideLoader, 450);
+  } else {
+    window.addEventListener("load", () => {
+      setTimeout(hideLoader, 450);
+    }, { once: true });
+  }
 
-  setTimeout(() => {
-    intro.classList.add("is-hidden");
-    setTimeout(() => intro.remove(), 220);
-  }, 1000);
+  setTimeout(hideLoader, 3500);
 })();
 </script>
 
