@@ -236,6 +236,9 @@
       <a id="miniProfileLink" href="perfil.html" class="mini-view-profile-btn">
         <i class="fas fa-user"></i> Ver perfil
       </a>
+      <button type="button" id="btnReportUser" class="mini-report-corner-btn" onclick="reportActiveUser()" title="Reportar usuario" aria-label="Reportar usuario">
+        <i class="fas fa-flag"></i>
+      </button>
       <button type="button" class="mini-close" onclick="closeMiniProfile()" title="Cerrar">
         <i class="fas fa-times"></i>
       </button>
@@ -262,21 +265,13 @@
           <span>Mensaje</span>
         </button>
       </div>
-
-      <div class="mini-report-row">
-        <button type="button" id="btnReportUser" class="report-user-btn" onclick="reportActiveUser()">
-          <i class="fas fa-flag"></i>
-          <span>Reportar usuario</span>
-        </button>
-        <span id="reportCountBadge" class="report-count-badge">0/5 reportes</span>
-      </div>
-      <div id="reportWarningBox" class="report-warning-box"></div>
     </div>
   </div>
 </div>
 
 <script>
   const ONE_HOUR_MS = 60 * 60 * 1000;
+  const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
   const REPORT_THRESHOLD = 5;
 
   const QUICK_EMOJIS = [
@@ -442,82 +437,127 @@
     }
   }
 
+  function pruneExpiredReportsMap(rawMap, now = Date.now()) {
+    const cleaned = {};
+    let changed = false;
+
+    Object.entries(rawMap || {}).forEach(([userKey, entry]) => {
+      if (!entry || typeof entry !== "object") {
+        changed = true;
+        return;
+      }
+
+      const rawTimestamps = Array.isArray(entry.reports) ? entry.reports : [];
+      const activeTimestamps = rawTimestamps.filter(ts => typeof ts === "number" && (now - ts) < ONE_MONTH_MS);
+
+      if (activeTimestamps.length !== rawTimestamps.length) {
+        changed = true;
+      }
+
+      if (activeTimestamps.length > 0) {
+        const stillPending = activeTimestamps.length >= REPORT_THRESHOLD && Boolean(entry.pendingStaffReview);
+        const stillNotified = activeTimestamps.length >= REPORT_THRESHOLD && Boolean(entry.thresholdNotified);
+        if (stillPending !== Boolean(entry.pendingStaffReview) || stillNotified !== Boolean(entry.thresholdNotified)) {
+          changed = true;
+        }
+        cleaned[userKey] = {
+          ...entry,
+          reports: activeTimestamps,
+          count: activeTimestamps.length,
+          lastReportAt: new Date(activeTimestamps[activeTimestamps.length - 1]).toISOString(),
+          pendingStaffReview: stillPending,
+          thresholdNotified: stillNotified
+        };
+      } else if (rawTimestamps.length > 0 || (entry.count || 0) > 0) {
+        changed = true;
+      }
+    });
+
+    return { map: cleaned, changed };
+  }
+
   function getReportsMap() {
     try {
-      return JSON.parse(localStorage.getItem("hikariUserReports") || "{}");
+      const parsed = JSON.parse(localStorage.getItem("hikariUserReports") || "{}");
+      const { map, changed } = pruneExpiredReportsMap(parsed, Date.now());
+      if (changed) {
+        localStorage.setItem("hikariUserReports", JSON.stringify(map));
+      }
+      return map;
     } catch {
       return {};
     }
   }
 
   function saveReportsMap(map) {
-    localStorage.setItem("hikariUserReports", JSON.stringify(map));
+    const { map: cleaned } = pruneExpiredReportsMap(map, Date.now());
+    localStorage.setItem("hikariUserReports", JSON.stringify(cleaned));
   }
 
-  function getUserReportCount(userKey) {
-    const map = getReportsMap();
-    const entry = map[userKey];
-    return entry && typeof entry.count === "number" ? entry.count : 0;
+  function pushSettingsNotification(notifItem) {
+    try {
+      const list = JSON.parse(localStorage.getItem("hikariNotifications") || "[]");
+      list.unshift({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        read: false,
+        createdAt: new Date().toISOString(),
+        ...notifItem
+      });
+      localStorage.setItem("hikariNotifications", JSON.stringify(list.slice(0, 60)));
+    } catch (_) {}
   }
 
-  function refreshReportUI(userKey) {
+  function refreshReportButtonState(userKey) {
     const reportBtn = document.getElementById("btnReportUser");
-    const badgeEl = document.getElementById("reportCountBadge");
-    const warnBox = document.getElementById("reportWarningBox");
-
-    if (!reportBtn || !badgeEl || !warnBox) return;
-
-    if (userKey === "currentUser") {
-      reportBtn.disabled = true;
-      badgeEl.textContent = "Tu perfil";
-      warnBox.classList.remove("show");
-      warnBox.textContent = "";
-      return;
-    }
-
-    const count = getUserReportCount(userKey);
-    reportBtn.disabled = false;
-    badgeEl.textContent = `${count}/${REPORT_THRESHOLD} reportes`;
-
-    if (count >= REPORT_THRESHOLD) {
-      warnBox.textContent = `Advertencia de baneo temporal del chat: este usuario alcanzó ${count}/${REPORT_THRESHOLD} reportes. Queda marcado para revisión y sanción manual del personal.`;
-      warnBox.classList.add("show");
-    } else {
-      warnBox.classList.remove("show");
-      warnBox.textContent = "";
-    }
+    if (!reportBtn) return;
+    reportBtn.style.display = userKey === "currentUser" ? "none" : "inline-flex";
   }
 
   function reportActiveUser() {
     if (!activeModalUserKey || activeModalUserKey === "currentUser") return;
 
+    const now = Date.now();
     const u = getUserProfileData(activeModalUserKey);
     const map = getReportsMap();
     const current = map[activeModalUserKey] || {
+      reports: [],
       count: 0,
       username: u.username,
       fullname: u.fullname,
       lastReportAt: null,
-      pendingStaffReview: false
+      pendingStaffReview: false,
+      thresholdNotified: false
     };
 
-    current.count += 1;
+    const activeReports = Array.isArray(current.reports)
+      ? current.reports.filter(ts => typeof ts === "number" && (now - ts) < ONE_MONTH_MS)
+      : [];
+
+    activeReports.push(now);
+
+    current.reports = activeReports;
+    current.count = activeReports.length;
     current.username = u.username;
     current.fullname = u.fullname;
-    current.lastReportAt = new Date().toISOString();
+    current.lastReportAt = new Date(now).toISOString();
+
     if (current.count >= REPORT_THRESHOLD) {
       current.pendingStaffReview = true;
+      if (!current.thresholdNotified) {
+        current.thresholdNotified = true;
+        pushSettingsNotification({
+          type: "moderation_warning",
+          title: "Advertencia de baneo temporal del chat",
+          message: `El usuario ${u.fullname} (@${u.username}) alcanzó el límite de reportes para baneo temporal del chat. Pendiente de sanción manual del personal.`,
+          targetUserKey: activeModalUserKey,
+          targetUsername: u.username
+        });
+      }
     }
 
     map[activeModalUserKey] = current;
     saveReportsMap(map);
-    refreshReportUI(activeModalUserKey);
-
-    if (current.count >= REPORT_THRESHOLD) {
-      updateModerationUI(`Advertencia: @${u.username} alcanzó ${current.count}/${REPORT_THRESHOLD} reportes (baneo temporal del chat pendiente de aplicar por el personal).`);
-    } else {
-      updateModerationUI(`Reporte registrado contra @${u.username} (${current.count}/${REPORT_THRESHOLD}).`);
-    }
+    updateModerationUI("Reporte enviado al personal.");
   }
 
   function getDirectoryUsers() {
@@ -971,7 +1011,7 @@
       : `<span class="mini-tag">Hikari Play</span>`;
 
     refreshActionButtonsState(userKey);
-    refreshReportUI(userKey);
+    refreshReportButtonState(userKey);
     document.getElementById("miniProfileModal").classList.add("show");
   }
 
@@ -1031,6 +1071,7 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => {
+    getReportsMap();
     renderMessages();
     moderationInterval = setInterval(() => {
       updateModerationUI();
