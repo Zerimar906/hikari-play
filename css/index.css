@@ -571,37 +571,84 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
 }
 
 /* =========================================================
-   Inicio estilo Netflix - Hikari Play
+   Intro Animada - Hikari Play
    ========================================================= */
-.hp-nf-splash {
+@keyframes hpLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+    letter-spacing: 0.42em;
+    filter: blur(6px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.04);
+    letter-spacing: 0.22em;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    letter-spacing: 0.22em;
+    filter: blur(0);
+  }
+}
+
+@keyframes hpBarSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.hp-intro {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  background: var(--bg-main);
+  background: radial-gradient(circle at center, #141a29 0%, #0d0f14 72%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   z-index: 999999;
   opacity: 1;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.55s ease, transform 0.55s ease;
   pointer-events: auto;
 }
 
-.hp-nf-splash.is-out {
+.hp-intro.is-out {
   opacity: 0;
+  transform: scale(1.04);
   pointer-events: none;
 }
 
-.hp-nf-brand {
+.hp-intro-title {
   font-family: 'Nunito', 'Noto Sans', 'PT Sans', sans-serif;
-  font-size: clamp(1.8rem, 7vw, 3rem);
+  font-size: clamp(1.9rem, 7.5vw, 3.2rem);
   font-weight: 800;
-  letter-spacing: 0.22em;
-  color: var(--accent);
+  color: #4079ff;
   text-transform: uppercase;
   text-align: center;
   padding: 0 16px;
   user-select: none;
+  animation: hpLogoReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hp-intro-line {
+  width: min(190px, 48vw);
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #4079ff, #8ab2ff, transparent);
+  transform-origin: center;
+  animation: hpBarSweep 1.5s ease-out 0.2s both;
 }
