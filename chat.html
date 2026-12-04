@@ -174,8 +174,22 @@
       </button>
     </div>
 
-    <div id="chatRulesRibbon" class="chat-rules-ribbon">
-      <span id="chatRulesText" class="chat-rules-track"></span>
+    <!-- Buscador compacto de usuarios por @usuario o nombre -->
+    <div class="chat-user-search-wrap">
+      <div class="chat-user-search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="chatUserSearchInput"
+          placeholder="Buscar usuario por @usuario o nombre (ej. @mmm)..."
+          autocomplete="off"
+          oninput="renderUserSearchResults()"
+        >
+        <button type="button" id="clearUserSearchBtn" class="chat-search-clear-btn" onclick="clearUserSearch()" aria-label="Limpiar búsqueda">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="chatUserSearchResults" class="chat-search-results"></div>
     </div>
 
     <div id="friendsBar" class="friends-bar"></div>
@@ -248,12 +262,23 @@
           <span>Mensaje</span>
         </button>
       </div>
+
+      <div class="mini-report-row">
+        <button type="button" id="btnReportUser" class="report-user-btn" onclick="reportActiveUser()">
+          <i class="fas fa-flag"></i>
+          <span>Reportar usuario</span>
+        </button>
+        <span id="reportCountBadge" class="report-count-badge">0/5 reportes</span>
+      </div>
+      <div id="reportWarningBox" class="report-warning-box"></div>
     </div>
   </div>
 </div>
 
 <script>
   const ONE_HOUR_MS = 60 * 60 * 1000;
+  const REPORT_THRESHOLD = 5;
+
   const QUICK_EMOJIS = [
     '😀', '🤣', '😅', '😊', '😍', '😗', '😚', '🤗', '🫡', '😑', '😶‍🌫️', '🤐', '😫', '😜', '😒', '😕', '🫠', '☹️', '😞', '😢',
     '😧', '🤯', '😰', '🥶', '🤪', '🥴', '🤬', '🤕', '🤧', '🥸', '🤠', '🫨', '🤫', '🫣', '😈', '👺', '👻', '🤖', '😸', '😼', '😿', '🙉', '🐶',
@@ -286,6 +311,14 @@
       banner: "img/Logo.png",
       bio: "Buscando qué ver esta noche 🍿",
       tags: ["Series", "Videojuegos"]
+    },
+    "mmm": {
+      fullname: "MMM",
+      username: "mmm",
+      avatar: "img/Logo.png",
+      banner: "img/Logo.png",
+      bio: "Usuario de la comunidad en Hikari Play.",
+      tags: ["Anime", "Doramas"]
     }
   };
 
@@ -326,6 +359,10 @@
       '"': '&quot;',
       "'": '&#39;'
     }[tag]));
+  }
+
+  function normalizeHandle(str) {
+    return String(str || "").trim().toLowerCase().replace(/^@+/, "");
   }
 
   function containsURL(text) {
@@ -403,6 +440,171 @@
       saveModerationState(mod);
       updateModerationUI("No se permiten URLs en ningún chat. Advertencia 1/2: a la 2.ª vez serás silenciado 1 hora en el Chat Global.");
     }
+  }
+
+  function getReportsMap() {
+    try {
+      return JSON.parse(localStorage.getItem("hikariUserReports") || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveReportsMap(map) {
+    localStorage.setItem("hikariUserReports", JSON.stringify(map));
+  }
+
+  function getUserReportCount(userKey) {
+    const map = getReportsMap();
+    const entry = map[userKey];
+    return entry && typeof entry.count === "number" ? entry.count : 0;
+  }
+
+  function refreshReportUI(userKey) {
+    const reportBtn = document.getElementById("btnReportUser");
+    const badgeEl = document.getElementById("reportCountBadge");
+    const warnBox = document.getElementById("reportWarningBox");
+
+    if (!reportBtn || !badgeEl || !warnBox) return;
+
+    if (userKey === "currentUser") {
+      reportBtn.disabled = true;
+      badgeEl.textContent = "Tu perfil";
+      warnBox.classList.remove("show");
+      warnBox.textContent = "";
+      return;
+    }
+
+    const count = getUserReportCount(userKey);
+    reportBtn.disabled = false;
+    badgeEl.textContent = `${count}/${REPORT_THRESHOLD} reportes`;
+
+    if (count >= REPORT_THRESHOLD) {
+      warnBox.textContent = `Advertencia de baneo temporal del chat: este usuario alcanzó ${count}/${REPORT_THRESHOLD} reportes. Queda marcado para revisión y sanción manual del personal.`;
+      warnBox.classList.add("show");
+    } else {
+      warnBox.classList.remove("show");
+      warnBox.textContent = "";
+    }
+  }
+
+  function reportActiveUser() {
+    if (!activeModalUserKey || activeModalUserKey === "currentUser") return;
+
+    const u = getUserProfileData(activeModalUserKey);
+    const map = getReportsMap();
+    const current = map[activeModalUserKey] || {
+      count: 0,
+      username: u.username,
+      fullname: u.fullname,
+      lastReportAt: null,
+      pendingStaffReview: false
+    };
+
+    current.count += 1;
+    current.username = u.username;
+    current.fullname = u.fullname;
+    current.lastReportAt = new Date().toISOString();
+    if (current.count >= REPORT_THRESHOLD) {
+      current.pendingStaffReview = true;
+    }
+
+    map[activeModalUserKey] = current;
+    saveReportsMap(map);
+    refreshReportUI(activeModalUserKey);
+
+    if (current.count >= REPORT_THRESHOLD) {
+      updateModerationUI(`Advertencia: @${u.username} alcanzó ${current.count}/${REPORT_THRESHOLD} reportes (baneo temporal del chat pendiente de aplicar por el personal).`);
+    } else {
+      updateModerationUI(`Reporte registrado contra @${u.username} (${current.count}/${REPORT_THRESHOLD}).`);
+    }
+  }
+
+  function getDirectoryUsers() {
+    const directory = new Map();
+
+    Object.entries(demoProfiles).forEach(([key, prof]) => {
+      directory.set(key, { userKey: key, ...prof });
+    });
+
+    const current = getUserProfileData("currentUser");
+    const currentHandleKey = normalizeHandle(current.username);
+    if (currentHandleKey && !directory.has(currentHandleKey)) {
+      directory.set(currentHandleKey, { userKey: "currentUser", ...current });
+    }
+
+    getStoredGlobalMessages().forEach(m => {
+      const k = m.userKey || normalizeHandle(m.username);
+      if (!k || k === "currentUser") return;
+      if (!directory.has(k)) {
+        directory.set(k, {
+          userKey: k,
+          fullname: m.fullname || m.username || "Usuario",
+          username: m.username || k,
+          avatar: m.avatar || "img/Logo.png",
+          banner: m.avatar || "img/Logo.png",
+          bio: "Miembro de Hikari Play.",
+          tags: ["Anime"]
+        });
+      }
+    });
+
+    return Array.from(directory.values());
+  }
+
+  function renderUserSearchResults() {
+    const input = document.getElementById("chatUserSearchInput");
+    const clearBtn = document.getElementById("clearUserSearchBtn");
+    const resultsEl = document.getElementById("chatUserSearchResults");
+    if (!input || !resultsEl) return;
+
+    const query = normalizeHandle(input.value);
+    if (clearBtn) {
+      clearBtn.style.display = query ? "inline-flex" : "none";
+    }
+
+    if (!query) {
+      resultsEl.innerHTML = "";
+      resultsEl.classList.remove("show");
+      return;
+    }
+
+    const matches = getDirectoryUsers().filter(u => {
+      const handle = normalizeHandle(u.username);
+      const name = normalizeHandle(u.fullname);
+      return handle.includes(query) || name.includes(query);
+    });
+
+    resultsEl.classList.add("show");
+
+    if (!matches.length) {
+      resultsEl.innerHTML = `<div class="user-search-empty">No se encontró ningún usuario con "@${escapeHTML(query)}".</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = matches.slice(0, 6).map(u => `
+      <div class="user-search-row">
+        <div class="user-search-info" onclick="openUserCard('${escapeHTML(u.userKey)}')">
+          <img src="${escapeHTML(u.avatar)}" alt="${escapeHTML(u.fullname)}">
+          <div class="user-search-names">
+            <div class="user-search-name">${escapeHTML(u.fullname)}</div>
+            <div class="user-search-handle">@${escapeHTML(u.username)}</div>
+          </div>
+        </div>
+        <button type="button" class="user-search-dm-btn" onclick="openPrivateChatWith('${escapeHTML(u.userKey)}')">
+          Chat
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function clearUserSearch() {
+    const input = document.getElementById("chatUserSearchInput");
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
+    renderUserSearchResults();
   }
 
   function renderWaPickerContent() {
@@ -518,7 +720,7 @@
     const friends = JSON.parse(localStorage.getItem("hikariFriendUsers") || "[]");
 
     if (!friends.length) {
-      bar.innerHTML = `<span class="friends-empty-hint">Agrega amigos desde su perfil para verlos aquí y hablar al privado.</span>`;
+      bar.innerHTML = `<span class="friends-empty-hint">Busca por @usuario arriba o agrega amigos desde su perfil para hablar al privado.</span>`;
       return;
     }
 
@@ -526,8 +728,8 @@
       const u = getUserProfileData(userKey);
       const isSelected = activePrivateUserKey === userKey;
       return `
-        <button type="button" class="friend-chip ${isSelected ? 'active-dm' : ''}" onclick="openPrivateChatWith('${userKey}')">
-          <img src="${u.avatar}" alt="${escapeHTML(u.fullname)}">
+        <button type="button" class="friend-chip ${isSelected ? 'active-dm' : ''}" onclick="openPrivateChatWith('${escapeHTML(userKey)}')">
+          <img src="${escapeHTML(u.avatar)}" alt="${escapeHTML(u.fullname)}">
           <span>${escapeHTML(u.fullname)}</span>
         </button>
       `;
@@ -538,7 +740,6 @@
     const titleEl = document.getElementById("roomTitleText");
     const iconEl = document.getElementById("roomIcon");
     const backBtn = document.getElementById("backToGlobalBtn");
-    const ribbonTextEl = document.getElementById("chatRulesText");
     const inputEl = document.getElementById("chatInput");
     const photoBtn = document.getElementById("privatePhotoBtn");
 
@@ -547,14 +748,12 @@
       titleEl.textContent = `Privado · ${peer.fullname}`;
       iconEl.className = "fas fa-paper-plane";
       backBtn.style.display = "inline-flex";
-      ribbonTextEl.textContent = `Chat privado con ${peer.fullname} (@${peer.username}): fotos, GIFs y stickers permitidos · Prohibido enviar URLs.`;
       inputEl.placeholder = `Mensaje privado para ${peer.fullname}...`;
       photoBtn.classList.add("show");
     } else {
       titleEl.textContent = "Chat Global";
       iconEl.className = "fas fa-comments";
       backBtn.style.display = "none";
-      ribbonTextEl.textContent = "Sala Global de Hikari Play: solo texto y emojis. Prohibido enviar URLs (2 faltas = 1 hora sin hablar).";
       inputEl.placeholder = "Escribe un mensaje o emoji...";
       photoBtn.classList.remove("show");
       if (activePickerTab === "stickers" || activePickerTab === "gifs") {
@@ -595,7 +794,7 @@
 
     area.innerHTML = list.map(m => `
       <div class="msg-row ${m.isOwn ? 'own' : ''}">
-        <img src="${m.avatar}" class="msg-avatar" alt="Avatar" onclick="openUserCard('${m.userKey}')">
+        <img src="${escapeHTML(m.avatar)}" class="msg-avatar" alt="Avatar" onclick="openUserCard('${escapeHTML(m.userKey)}')">
         <div class="msg-bubble">
           <div class="msg-meta">
             <span class="msg-author" onclick="mentionUser('${escapeHTML(m.username)}')">${escapeHTML(m.fullname)}</span>
@@ -772,6 +971,7 @@
       : `<span class="mini-tag">Hikari Play</span>`;
 
     refreshActionButtonsState(userKey);
+    refreshReportUI(userKey);
     document.getElementById("miniProfileModal").classList.add("show");
   }
 
