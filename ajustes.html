@@ -175,7 +175,7 @@
       </div>
     </div>
 
-    <!-- Subsección de Ayuda, Privacidad y Aviso Legal -->
+    <!-- Subsección de Ayuda, Privacidad y Legal -->
     <button type="button" id="btnSubLegal" class="setting-row" onclick="toggleSubPanel('panelLegal', 'btnSubLegal')">
       <span class="setting-left">
         <i class="fas fa-shield-alt"></i>
@@ -186,50 +186,50 @@
       </span>
       <i class="fas fa-chevron-right setting-chevron"></i>
     </button>
-    <div class="sub-field">
-      <a
-        href="mailto:soporte@hikariplay.com?subject=Soporte%20Hikari%20Play&body=Hola%2C%20necesito%20ayuda%20con%20mi%20cuenta%20en%20Hikari%20Play.%0A%0AID%20de%20usuario%3A%20"
-        class="setting-row"
-        style="text-decoration:none; color:inherit;"
-      >
-        <span class="setting-left">
-          <i class="far fa-question-circle"></i>
-          <span>
-        Ayuda y soporte
-        <span class="setting-sub">Envíanos un correo para asistencia directa</span>
-      </span>
-    </span>
-    <i class="fas fa-envelope setting-chevron"></i>
-  </a>
-</div>
+    <div id="panelLegal" class="sub-panel">
+      <div class="sub-field">
+        <a
+          id="supportMailLink"
+          href="mailto:hikariplay038@gmail.com?subject=Soporte%20Hikari%20Play"
+          class="setting-row"
+          style="text-decoration:none; color:inherit;"
+        >
+          <span class="setting-left">
+            <i class="far fa-question-circle"></i>
+            <span>
+              Ayuda y soporte
+              <span class="setting-sub">Envíanos un correo para asistencia directa</span>
+            </span>
+          </span>
+          <i class="fas fa-envelope setting-chevron"></i>
+        </a>
+      </div>
 
       <div class="sub-field">
-        <a href="aviso-de-privacidad.html" target="_blank" rel="noopener noreferrer" class="setting-row" style="text-decoration:none; color:inherit;">
+        <a href="aviso-de-privacidad.html" class="setting-row" style="text-decoration:none; color:inherit;">
           <span class="setting-left">
             <i class="fas fa-user-shield"></i>
             <span>
               Aviso de privacidad
-              <span class="setting-sub">Uso de datos locales y preferencias en Hikari Play</span>
+              <span class="setting-sub">Uso de datos, preferencias y aviso legal de Hikari Play</span>
             </span>
           </span>
-          <i class="fas fa-external-link-alt setting-chevron"></i>
+          <i class="fas fa-chevron-right setting-chevron"></i>
         </a>
       </div>
-
-      <div id="legalInfoBox" class="toggle-line" style="display:none; flex-direction:column; align-items:flex-start; gap:6px;">
-        <div id="legalInfoTitle" class="toggle-line-title"></div>
-        <div id="legalInfoText" class="toggle-line-desc"></div>
-      </div>
-          </div>
+    </div>
   </section>
 </main>
 
 <div id="toastMsg" class="toast-msg"></div>
 
 <script>
+  const SUPPORT_EMAIL = "hikariplay038@gmail.com";
+
   document.addEventListener("DOMContentLoaded", () => {
     const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
     const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
+    const email = localStorage.getItem("hikariCurrentEmail") || "";
     const avatar = localStorage.getItem("hikariAvatar");
 
     if (loggedIn && name) {
@@ -245,6 +245,23 @@
       localStorage.setItem("hikariUserId", userId);
     }
     document.getElementById("accId").textContent = "ID: " + userId;
+
+    // Construye dinámicamente el enlace de correo con los datos del usuario
+    const supportLink = document.getElementById("supportMailLink");
+    if (supportLink) {
+      const subject = encodeURIComponent("Soporte Hikari Play");
+      const bodyLines = [
+        "Hola, necesito ayuda con mi cuenta en Hikari Play.",
+        "",
+        "ID de usuario: " + userId,
+        name ? "Usuario: " + name : "",
+        email ? "Correo: " + email : "",
+        "",
+        "Describe tu consulta aquí:"
+      ].filter(Boolean).join("\n");
+
+      supportLink.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+    }
 
     document.getElementById("selAppLang").value = localStorage.getItem("hikariAppLang") || "Español";
     document.getElementById("selAudioLang").value = localStorage.getItem("hikariAudioLang") || "Japonés (Original)";
@@ -264,22 +281,6 @@
   function toggleSubPanel(panelId, btnId) {
     document.getElementById(panelId).classList.toggle("open");
     document.getElementById(btnId).classList.toggle("open");
-  }
-
-  function openHelpInfo() {
-    const box = document.getElementById("legalInfoBox");
-    document.getElementById("legalInfoTitle").textContent = "Ayuda y soporte";
-    document.getElementById("legalInfoText").textContent =
-      "Tus favoritos, idioma y ajustes de calidad se guardan en el dispositivo y tu perfil. Si tienes problemas con tu sesión, revisa tu acceso desde la pantalla de inicio de sesión o edita tu perfil.";
-    box.style.display = "flex";
-  }
-
-  function openLegalInfo() {
-    const box = document.getElementById("legalInfoBox");
-    document.getElementById("legalInfoTitle").textContent = "Aviso legal";
-    document.getElementById("legalInfoText").textContent =
-      "Hikari Play organiza catálogos, fichas y preferencias de usuario con fines informativos y de entretenimiento. El uso de la aplicación implica aceptar las condiciones locales de la plataforma.";
-    box.style.display = "flex";
   }
 
   function saveLangs() {
@@ -410,14 +411,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  function shareApp() {
-    if (navigator.share) {
-      navigator.share({ title: "Hikari Play", url: window.location.origin }).catch(() => {});
-    } else {
-      showToast("Enlace de Hikari Play listo para compartir");
-    }
-  }
-
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toastMsg");
@@ -428,7 +421,7 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
   }
 </script>
-<script src="../js/auth.js"></script>
-<script src="../js/no-zoom.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
 </body>
 </html>
