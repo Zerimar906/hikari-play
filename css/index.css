@@ -571,9 +571,9 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
 }
 
 /* =========================================================
-   Pantalla de carga propia - Hikari Play
+   Inicio estilo Netflix - Hikari Play (Sin animaciones)
    ========================================================= */
-.hp-loader {
+.hp-nf-splash {
   position: fixed;
   inset: 0;
   background: var(--bg-main);
@@ -582,56 +582,22 @@ body #offNav:not(:checked) ~ .mainWrp .blogMn .mnBr {
   justify-content: center;
   z-index: 99999;
   opacity: 1;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.25s ease;
 }
 
-.hp-loader.is-done {
+.hp-nf-splash.is-out {
   opacity: 0;
   pointer-events: none;
 }
 
-.hp-loader-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 0 24px;
-}
-
-.hp-loader-brand {
+.hp-nf-brand {
   font-family: 'Nunito', 'Noto Sans', 'PT Sans', sans-serif;
-  font-size: clamp(1.5rem, 5.5vw, 2.2rem);
+  font-size: clamp(1.8rem, 7vw, 3rem);
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--text-main);
-  user-select: none;
-}
-
-.hp-loader-brand span {
+  letter-spacing: 0.22em;
   color: var(--accent);
-}
-
-.hp-loader-bar {
-  width: 140px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.hp-loader-fill {
-  width: 45%;
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  animation: hpSlideBar 1.1s ease-in-out infinite;
-}
-
-@keyframes hpSlideBar {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(320%);
-  }
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 16px;
+  user-select: none;
 }

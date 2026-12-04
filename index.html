@@ -8,6 +8,7 @@
 <meta content='max-image-preview:large' name='robots' />
 <title>Inicio - Hikari Play</title>
 
+
 <script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link href='https://use.fontawesome.com/releases/v5.3.1/css/all.css' rel='stylesheet' />
@@ -15,7 +16,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./css/index.css">
 <link rel="apple-touch-icon" href="./img/Logo.png">
-<meta name="theme-color" content="#0d0f14">
+<meta name="theme-color" content="#0f0f0f">
 </head>
 <body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
 <script>
@@ -37,37 +38,30 @@
 </script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
 
-<!-- Pantalla de carga propia - Hikari Play -->
-<div id="hikariLoader" class="hp-loader" aria-hidden="true">
-  <div class="hp-loader-content">
-    <div class="hp-loader-brand">Hikari <span>Play</span></div>
-    <div class="hp-loader-bar">
-      <div class="hp-loader-fill"></div>
-    </div>
-  </div>
+<!-- Inicio estilo Netflix - Hikari Play (cada vez que se abre) -->
+<div id="hikariIntro" class="hp-nf-splash" aria-hidden="true">
+  <div class="hp-nf-brand">HIKARI PLAY</div>
 </div>
 
 <script>
-(function initHikariLoaderEveryOpen() {
-  const loader = document.getElementById("hikariLoader");
-  if (!loader) return;
+(function initNetflixLikeIntro() {
+  const splash = document.getElementById("hikariIntro");
+  if (!splash) return;
 
-  function hideLoader() {
-    if (loader.dataset.closing === "1") return;
-    loader.dataset.closing = "1";
-    loader.classList.add("is-done");
-    setTimeout(() => loader.remove(), 240);
+  let done = false;
+  function closeSplash() {
+    if (done) return;
+    done = true;
+    splash.classList.add("is-out");
+    setTimeout(() => {
+      if (splash && splash.parentNode) {
+        splash.remove();
+      }
+    }, 250);
   }
 
-  if (document.readyState === "complete") {
-    setTimeout(hideLoader, 450);
-  } else {
-    window.addEventListener("load", () => {
-      setTimeout(hideLoader, 450);
-    }, { once: true });
-  }
-
-  setTimeout(hideLoader, 3500);
+  setTimeout(closeSplash, 950);
+  window.addEventListener("load", () => setTimeout(closeSplash, 450), { once: true });
 })();
 </script>
 
