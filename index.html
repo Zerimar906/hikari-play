@@ -38,28 +38,30 @@
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
 
 <!-- Intro propia estilo Netflix - Hikari Play (3 segundos cada vez que se abre) -->
-<div id="hikariIntro" class="hp-nf-splash" aria-hidden="true">
-  <div class="hp-nf-brand">HIKARI PLAY</div>
+<div id="hpIntro" class="hp-intro" aria-hidden="true">
+  <div class="hp-intro-title">HIKARI PLAY</div>
+  <div class="hp-intro-line"></div>
 </div>
 
 <script>
-(function initCustomIntro() {
-  const splash = document.getElementById("hikariIntro");
-  if (!splash) return;
+(function initAnimatedIntro() {
+  const intro = document.getElementById("hpIntro");
+  if (!intro) return;
 
-  let done = false;
-  function closeSplash() {
-    if (done) return;
-    done = true;
-    splash.classList.add("is-out");
+  let closed = false;
+  function finishIntro() {
+    if (closed) return;
+    closed = true;
+    intro.classList.add("is-out");
     setTimeout(() => {
-      if (splash && splash.parentNode) {
-        splash.remove();
+      if (intro && intro.parentNode) {
+        intro.remove();
       }
-    }, 500);
+    }, 580);
   }
 
-  setTimeout(closeSplash, 6000);
+  // Duración total visible de la intro antes de desvanecerse (3200 ms = 3.2 s)
+  setTimeout(finishIntro, 3200);
 })();
 </script>
 
