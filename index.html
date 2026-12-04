@@ -8,7 +8,6 @@
 <meta content='max-image-preview:large' name='robots' />
 <title>Inicio - Hikari Play</title>
 
-
 <script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link href='https://use.fontawesome.com/releases/v5.3.1/css/all.css' rel='stylesheet' />
@@ -16,7 +15,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./css/index.css">
 <link rel="apple-touch-icon" href="./img/Logo.png">
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#0d0f14">
 </head>
 <body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
 <script>
@@ -37,6 +36,33 @@
 })();
 </script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
+
+<!-- Pantalla de Intro estilo Netflix / Funimation (sin animaciones) -->
+<div id="hikariIntroScreen" class="hp-intro-screen">
+  <div class="hp-intro-box">
+    <img src="./img/Logo.png" alt="Hikari Play" class="hp-intro-logo">
+    <div class="hp-intro-title">HIKARI <span>PLAY</span></div>
+  </div>
+</div>
+
+<script>
+(function initBrandIntro() {
+  const intro = document.getElementById("hikariIntroScreen");
+  if (!intro) return;
+
+  if (sessionStorage.getItem("hikariIntroDone") === "1") {
+    intro.remove();
+    return;
+  }
+
+  sessionStorage.setItem("hikariIntroDone", "1");
+
+  setTimeout(() => {
+    intro.classList.add("is-hidden");
+    setTimeout(() => intro.remove(), 220);
+  }, 1000);
+})();
+</script>
 
 <input class='prfI hidden' id='offPrf' type='checkbox' />
 <input class='navI hidden' id='offNav' type='checkbox' />
@@ -278,43 +304,6 @@
   </a>
 </div>
 <!-- final de las columnas -->
-
-<!-- Ventana flotante de bienvenida (solo primera vez al iniciar sesión) -->
-<div id="hikariWelcomeModal" class="hikari-welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="hikariWelcomeTitle">
-  <div class="hikari-welcome-modal">
-    <button type="button" id="btnCloseWelcome" class="hikari-welcome-close" aria-label="Cerrar bienvenida" title="Cerrar">
-      ✕
-    </button>
-    <h2 id="hikariWelcomeTitle" class="hikari-welcome-title">Hikari <span>Play</span></h2>
-    <p class="hikari-welcome-sub">
-      Te damos la bienvenida a Hikari Play, donde podrás disfrutar de tus películas, series y animes favoritos, y mucho más.
-    </p>
-  </div>
-</div>
-
-<script>
-(function initFirstLoginWelcomeOnce() {
-  const modal = document.getElementById("hikariWelcomeModal");
-  const closeBtn = document.getElementById("btnCloseWelcome");
-  if (!modal || !closeBtn) return;
-
-  const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
-  const email = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
-
-  if (!isLoggedIn) return;
-
-  const userKey = "hikariFirstWelcomeDone_" + (email ? encodeURIComponent(email) : "default");
-
-  if (localStorage.getItem(userKey) !== "true") {
-    modal.classList.add("is-open");
-  }
-
-  closeBtn.addEventListener("click", function () {
-    localStorage.setItem(userKey, "true");
-    modal.classList.remove("is-open");
-  });
-})();
-</script>
 
 <script>
   if ("serviceWorker" in navigator) {
