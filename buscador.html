@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset='UTF-8'/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Buscador - Hikari Play</title>
+<title data-i18n="search.page_title">Buscador - Hikari Play</title>
 
 <link href='https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap' rel='stylesheet'/>
 <link href='https://use.fontawesome.com/releases/v5.3.1/css/all.css' rel='stylesheet'/>
@@ -19,7 +19,7 @@
 
   <!-- Barra de búsqueda fija superior -->
   <header class="search-header">
-    <a href="index.html" class="back-btn" title="Volver al inicio" aria-label="Volver al inicio">
+    <a href="index.html" class="back-btn" data-i18n-title="search.back_home" title="Volver al inicio" aria-label="Volver al inicio">
       <i class="fas fa-arrow-left"></i>
     </a>
     <div class="search-box">
@@ -28,12 +28,13 @@
         autocomplete="off"
         type="search"
         class="search-input"
+        data-i18n-placeholder="search.input_placeholder"
         placeholder="Buscar anime, serie o película..."
         id="myInput"
         oninput="filtrarAnime()"
         aria-label="Buscar anime"
       />
-      <button type="button" id="clearBtn" class="clear-btn" onclick="limpiarBusqueda()" title="Limpiar" aria-label="Limpiar búsqueda">
+      <button type="button" id="clearBtn" class="clear-btn" onclick="limpiarBusqueda()" data-i18n-title="search.clear" title="Limpiar" aria-label="Limpiar búsqueda">
         <i class="fas fa-times"></i>
       </button>
     </div>
@@ -41,57 +42,57 @@
 
   <main class="search-main">
     <div class="results-bar">
-      <h1 class="results-title" id="resultsTitle">Catálogo</h1>
+      <h1 class="results-title" id="resultsTitle" data-i18n="search.catalog">Catálogo</h1>
       <div class="results-meta">
         <div class="genre-filter-wrap" id="genreDropdownWrap">
           <input type="hidden" id="genreFilter" value="">
           <button type="button" class="genre-trigger" id="genreTrigger" aria-expanded="false" aria-label="Filtrar por género">
             <i class="fas fa-filter"></i>
-            <span id="genreSelectedLabel">Géneros</span>
+            <span id="genreSelectedLabel" data-i18n="search.genres">Géneros</span>
             <i class="fas fa-chevron-down genre-chevron"></i>
           </button>
 
           <ul class="genre-menu" id="genreMenu" role="listbox">
-            <li class="genre-option active" data-value="" data-label="Géneros">Géneros</li>
-            <li class="genre-option" data-value="accion" data-label="Acción">Acción</li>
-            <li class="genre-option" data-value="animacion" data-label="Animación">Animación</li>
-            <li class="genre-option" data-value="artes marciales" data-label="Artes marciales">Artes marciales</li>
-            <li class="genre-option" data-value="aventura" data-label="Aventura">Aventura</li>
-            <li class="genre-option" data-value="belica" data-label="Bélica">Bélica</li>
-            <li class="genre-option" data-value="biografia" data-label="Biografía">Biografía</li>
-            <li class="genre-option" data-value="ciencia ficcion" data-label="Ciencia ficción">Ciencia ficción</li>
-            <li class="genre-option" data-value="comedia" data-label="Comedia">Comedia</li>
-            <li class="genre-option" data-value="crimen" data-label="Crimen">Crimen</li>
-            <li class="genre-option" data-value="demonios" data-label="Demonios">Demonios</li>
-            <li class="genre-option" data-value="deportes" data-label="Deportes">Deportes</li>
-            <li class="genre-option" data-value="documental" data-label="Documental">Documental</li>
-            <li class="genre-option" data-value="drama" data-label="Drama">Drama</li>
-            <li class="genre-option" data-value="ecchi" data-label="Ecchi">Ecchi</li>
-            <li class="genre-option" data-value="escolar" data-label="Escolar">Escolar</li>
-            <li class="genre-option" data-value="familia" data-label="Familia">Familia</li>
-            <li class="genre-option" data-value="fantasia" data-label="Fantasía">Fantasía</li>
-            <li class="genre-option" data-value="gore" data-label="Gore">Gore</li>
-            <li class="genre-option" data-value="historico" data-label="Histórico">Histórico</li>
-            <li class="genre-option" data-value="isekai" data-label="Isekai">Isekai</li>
-            <li class="genre-option" data-value="legal" data-label="Legal">Legal</li>
-            <li class="genre-option" data-value="magia" data-label="Magia">Magia</li>
-            <li class="genre-option" data-value="mecha" data-label="Mecha">Mecha</li>
-            <li class="genre-option" data-value="medico" data-label="Médico">Médico</li>
-            <li class="genre-option" data-value="melodrama" data-label="Melodrama">Melodrama</li>
-            <li class="genre-option" data-value="militar" data-label="Militar">Militar</li>
-            <li class="genre-option" data-value="misterio" data-label="Misterio">Misterio</li>
-            <li class="genre-option" data-value="musical" data-label="Musical">Musical</li>
-            <li class="genre-option" data-value="negocios" data-label="Negocios">Negocios</li>
-            <li class="genre-option" data-value="policial" data-label="Policial">Policial</li>
-            <li class="genre-option" data-value="psicologico" data-label="Psicológico">Psicológico</li>
-            <li class="genre-option" data-value="recuentos de la vida" data-label="Recuentos de la vida">Recuentos de la vida</li>
-            <li class="genre-option" data-value="romance" data-label="Romance">Romance</li>
-            <li class="genre-option" data-value="romantica" data-label="Romántica">Romántica</li>
-            <li class="genre-option" data-value="sobrenatural" data-label="Sobrenatural">Sobrenatural</li>
-            <li class="genre-option" data-value="suspenso" data-label="Suspenso">Suspenso</li>
-            <li class="genre-option" data-value="terror" data-label="Terror">Terror</li>
-            <li class="genre-option" data-value="thriller" data-label="Thriller">Thriller</li>
-            <li class="genre-option" data-value="western" data-label="Western">Western</li>
+            <li class="genre-option active" data-value="" data-i18n="search.genres">Géneros</li>
+            <li class="genre-option" data-value="accion" data-i18n="genre.action">Acción</li>
+            <li class="genre-option" data-value="animacion" data-i18n="genre.animation">Animación</li>
+            <li class="genre-option" data-value="artes marciales" data-i18n="genre.martial_arts">Artes marciales</li>
+            <li class="genre-option" data-value="aventura" data-i18n="genre.adventure">Aventura</li>
+            <li class="genre-option" data-value="belica" data-i18n="genre.war">Bélica</li>
+            <li class="genre-option" data-value="biografia" data-i18n="genre.biography">Biografía</li>
+            <li class="genre-option" data-value="ciencia ficcion" data-i18n="genre.sci_fi">Ciencia ficción</li>
+            <li class="genre-option" data-value="comedia" data-i18n="genre.comedy">Comedia</li>
+            <li class="genre-option" data-value="crimen" data-i18n="genre.crime">Crimen</li>
+            <li class="genre-option" data-value="demonios" data-i18n="genre.demons">Demonios</li>
+            <li class="genre-option" data-value="deportes" data-i18n="genre.sports">Deportes</li>
+            <li class="genre-option" data-value="documental" data-i18n="genre.documentary">Documental</li>
+            <li class="genre-option" data-value="drama" data-i18n="genre.drama">Drama</li>
+            <li class="genre-option" data-value="ecchi" data-i18n="genre.ecchi">Ecchi</li>
+            <li class="genre-option" data-value="escolar" data-i18n="genre.school">Escolar</li>
+            <li class="genre-option" data-value="familia" data-i18n="genre.family">Familia</li>
+            <li class="genre-option" data-value="fantasia" data-i18n="genre.fantasy">Fantasía</li>
+            <li class="genre-option" data-value="gore" data-i18n="genre.gore">Gore</li>
+            <li class="genre-option" data-value="historico" data-i18n="genre.historical">Histórico</li>
+            <li class="genre-option" data-value="isekai" data-i18n="genre.isekai">Isekai</li>
+            <li class="genre-option" data-value="legal" data-i18n="genre.legal">Legal</li>
+            <li class="genre-option" data-value="magia" data-i18n="genre.magic">Magia</li>
+            <li class="genre-option" data-value="mecha" data-i18n="genre.mecha">Mecha</li>
+            <li class="genre-option" data-value="medico" data-i18n="genre.medical">Médico</li>
+            <li class="genre-option" data-value="melodrama" data-i18n="genre.melodrama">Melodrama</li>
+            <li class="genre-option" data-value="militar" data-i18n="genre.military">Militar</li>
+            <li class="genre-option" data-value="misterio" data-i18n="genre.mystery">Misterio</li>
+            <li class="genre-option" data-value="musical" data-i18n="genre.musical">Musical</li>
+            <li class="genre-option" data-value="negocios" data-i18n="genre.business">Negocios</li>
+            <li class="genre-option" data-value="policial" data-i18n="genre.police">Policial</li>
+            <li class="genre-option" data-value="psicologico" data-i18n="genre.psychological">Psicológico</li>
+            <li class="genre-option" data-value="recuentos de la vida" data-i18n="genre.slice_of_life">Recuentos de la vida</li>
+            <li class="genre-option" data-value="romance" data-i18n="genre.romance">Romance</li>
+            <li class="genre-option" data-value="romantica" data-i18n="genre.romantic">Romántica</li>
+            <li class="genre-option" data-value="sobrenatural" data-i18n="genre.supernatural">Sobrenatural</li>
+            <li class="genre-option" data-value="suspenso" data-i18n="genre.suspense">Suspenso</li>
+            <li class="genre-option" data-value="terror" data-i18n="genre.horror">Terror</li>
+            <li class="genre-option" data-value="thriller" data-i18n="genre.thriller">Thriller</li>
+            <li class="genre-option" data-value="western" data-i18n="genre.western">Western</li>
           </ul>
         </div>
         <span class="results-count" id="resultsCount">0 títulos</span>
@@ -102,12 +103,20 @@
 
     <div id="emptyState" class="empty-state">
       <i class="fas fa-film"></i>
-      <p id="emptyMessage">No se encontraron resultados para tu búsqueda.</p>
-      <button type="button" class="reset-search-btn" onclick="limpiarBusqueda()">Ver todo el catálogo</button>
+      <p id="emptyMessage" data-i18n="search.no_results">No se encontraron resultados para tu búsqueda.</p>
+      <button type="button" class="reset-search-btn" onclick="limpiarBusqueda()" data-i18n="search.view_all">Ver todo el catálogo</button>
     </div>
   </main>
 
+  <script src="./js/auth.js"></script>
+  <script src="./js/no-zoom.js"></script>
+  <script src="./js/settings-sync.js"></script>
+  <script src="./js/i18n.js"></script>
   <script>
+    function t(key) {
+      return window.HikariI18n ? window.HikariI18n.t(key) : key;
+    }
+
     // Una sola línea por anime
     const CATALOGO = [
       { title: "Elfen Lied", img: "img/Elfen-lied.jpg", href: "anime/Elfen-Lied.html", genres: ["accion", "gore"] },
@@ -123,18 +132,24 @@
         .trim();
     }
 
-    function seleccionarGenero(value, labelText) {
+    function obtenerEtiquetaGeneroActual(value) {
+      if (!value) return t("search.genres");
+      const activeOpt = document.querySelector(`#genreMenu .genre-option[data-value="${CSS.escape(value)}"]`);
+      return activeOpt ? activeOpt.textContent.trim() : value;
+    }
+
+    function seleccionarGenero(value) {
       const wrap = document.getElementById("genreDropdownWrap");
       const trigger = document.getElementById("genreTrigger");
       const hiddenInput = document.getElementById("genreFilter");
       const labelEl = document.getElementById("genreSelectedLabel");
       const options = document.querySelectorAll("#genreMenu .genre-option");
 
-      hiddenInput.value = value;
-      labelEl.textContent = labelText || "Géneros";
+      hiddenInput.value = value || "";
+      labelEl.textContent = obtenerEtiquetaGeneroActual(hiddenInput.value);
 
       options.forEach((opt) => {
-        opt.classList.toggle("active", opt.dataset.value === value);
+        opt.classList.toggle("active", (opt.dataset.value || "") === (value || ""));
       });
 
       if (wrap && trigger) {
@@ -149,11 +164,11 @@
       const cardsEl = document.getElementById('cards');
       cardsEl.innerHTML = lista.map((item) => `
         <li class="anime-item">
-          <a href="${item.href}" class="card">
+          <a href="${escapeHtml(item.href)}" class="card">
             <div class="card-img-wrap">
-              <img alt="${item.title}" src="${item.img}" loading="lazy"/>
+              <img alt="${escapeHtml(item.title)}" src="${escapeHtml(item.img)}" loading="lazy"/>
             </div>
-            <span class="card-title">${item.title}</span>
+            <span class="card-title">${escapeHtml(item.title)}</span>
           </a>
         </li>
       `).join("");
@@ -169,9 +184,14 @@
       const emptyEl = document.getElementById('emptyState');
       const emptyMsgEl = document.getElementById('emptyMessage');
 
-      const query = normalizarTexto(inputEl.value);
+      const rawQuery = inputEl.value.trim();
+      const query = normalizarTexto(rawQuery);
       const selectedGenre = normalizarTexto(genreEl.value);
-      const genreLabel = genreLabelEl ? genreLabelEl.textContent : "Géneros";
+      const genreLabel = obtenerEtiquetaGeneroActual(genreEl.value);
+
+      if (genreLabelEl) {
+        genreLabelEl.textContent = genreLabel;
+      }
 
       clearBtn.classList.toggle('visible', inputEl.value.length > 0);
 
@@ -185,28 +205,40 @@
 
       renderCatalogo(filtrados);
 
-      if (query && selectedGenre) {
-        titleEl.textContent = `"${inputEl.value.trim()}" en ${genreLabel}`;
-      } else if (query) {
-        titleEl.textContent = `Resultados para "${inputEl.value.trim()}"`;
+      if (rawQuery && selectedGenre) {
+        titleEl.textContent = t("search.results_in_genre")
+          .replace("{query}", rawQuery)
+          .replace("{genre}", genreLabel);
+      } else if (rawQuery) {
+        titleEl.textContent = t("search.results_for").replace("{query}", rawQuery);
       } else if (selectedGenre) {
         titleEl.textContent = genreLabel;
       } else {
-        titleEl.textContent = "Catálogo";
+        titleEl.textContent = t("search.catalog");
       }
 
-      countEl.textContent = filtrados.length === 1 ? "1 título" : `${filtrados.length} títulos`;
+      const unit = filtrados.length === 1 ? t("search.title_one") : t("search.title_many");
+      countEl.textContent = `${filtrados.length} ${unit}`;
+
       emptyEl.classList.toggle('show', filtrados.length === 0);
       if (filtrados.length === 0) {
-        emptyMsgEl.textContent = "No encontramos ningún título con ese filtro o búsqueda.";
+        emptyMsgEl.textContent = t("search.no_results");
       }
     }
 
     function limpiarBusqueda() {
       const inputEl = document.getElementById('myInput');
       inputEl.value = "";
-      seleccionarGenero("", "Géneros");
+      seleccionarGenero("");
       inputEl.focus();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -225,7 +257,7 @@
       options.forEach((opt) => {
         opt.addEventListener("click", (e) => {
           e.stopPropagation();
-          seleccionarGenero(opt.dataset.value || "", opt.dataset.label || opt.textContent.trim());
+          seleccionarGenero(opt.dataset.value || "");
         });
       });
 
@@ -242,7 +274,17 @@
         document.getElementById("myInput").value = qParam;
       }
 
+      if (window.HikariI18n) {
+        window.HikariI18n.apply();
+      }
       filtrarAnime();
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "hikariAppLang") {
+        if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+        filtrarAnime();
+      }
     });
   </script>
 
@@ -255,9 +297,5 @@
       });
     }
   </script>
-  <script src="./js/auth.js"></script>
-  <script src="./js/no-zoom.js"></script>
-  <script src="./js/settings-sync.js"></script>
-  <script src="./js/i18n.js"></script>
 </body>
 </html>

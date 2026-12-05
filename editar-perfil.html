@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset='UTF-8' />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Editar Perfil - Hikari Play</title>
+<title data-i18n="edit_profile.page_title">Editar Perfil - Hikari Play</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -17,11 +17,11 @@
 <body>
 
 <div class="social-card">
-  <a href="perfil.html" class="btn-back" title="Volver al perfil" aria-label="Volver al perfil">
+  <a href="perfil.html" class="btn-back" data-i18n-title="edit_profile.back_to_profile" title="Volver al perfil" aria-label="Volver al perfil">
     <i class="fas fa-arrow-left"></i>
   </a>
   <button type="button" class="btn-top-banner" onclick="document.getElementById('bannerFile').click()">
-    <i class="fas fa-image"></i> Fondo
+    <i class="fas fa-image"></i> <span data-i18n="edit_profile.banner_btn">Fondo</span>
   </button>
   <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none">
 
@@ -31,123 +31,123 @@
     <div class="avatar-row">
       <div class="avatar-box">
         <img id="avatarPreview" class="avatar-img" src="img/Logo2.png" alt="Avatar">
-        <label for="avatarFile" class="avatar-cam-badge" title="Cambiar foto">
+        <label for="avatarFile" class="avatar-cam-badge" data-i18n-title="edit_profile.change_photo" title="Cambiar foto">
           <i class="fas fa-camera"></i>
         </label>
         <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none">
       </div>
-      <span style="font-size: 0.82rem; color: #7d8597; font-weight: bold;">Configuración de Cuenta</span>
+      <span style="font-size: 0.82rem; color: #7d8597; font-weight: bold;" data-i18n="edit_profile.account_settings">Configuración de Cuenta</span>
     </div>
-    <div id="avatarError" class="error-msg" style="margin-bottom:10px;">⚠️ Imagen no válida. No se permiten desnudos explícitos ni partes íntimas.</div>
+    <div id="avatarError" class="error-msg" style="margin-bottom:10px;" data-i18n="edit_profile.invalid_image">⚠️ Imagen no válida. No se permiten desnudos explícitos ni partes íntimas.</div>
 
     <form id="profileForm">
       <div class="section-box">
-        <div class="section-label">Identidad</div>
+        <div class="section-label" data-i18n="edit_profile.identity_section">Identidad</div>
 
         <div class="field-group">
-          <label for="username">Nombre de Usuario Único (@user)</label>
-          <input type="text" id="username" class="clean-input" required placeholder="adalberto01">
-          <div id="userError" class="error-msg">Este usuario no es válido, parece que está ocupado. Intenta con otro.</div>
+          <label for="username" data-i18n="edit_profile.username_label">Nombre de Usuario Único (@user)</label>
+          <input type="text" id="username" class="clean-input" required data-i18n-placeholder="edit_profile.username_placeholder" placeholder="adalberto01">
+          <div id="userError" class="error-msg" data-i18n="edit_profile.username_taken">Este usuario no es válido, parece que está ocupado. Intenta con otro.</div>
         </div>
 
         <div class="field-group">
-          <label for="fullname">Nombre Visual</label>
-          <input type="text" id="fullname" class="clean-input" required placeholder="Tu Nombre">
-          <div id="nameLockError" class="error-msg">Solo puedes cambiar tu nombre visual cada 7 días.</div>
+          <label for="fullname" data-i18n="edit_profile.fullname_label">Nombre Visual</label>
+          <input type="text" id="fullname" class="clean-input" required data-i18n-placeholder="edit_profile.fullname_placeholder" placeholder="Tu Nombre">
+          <div id="nameLockError" class="error-msg" data-i18n="edit_profile.name_lock_error">Solo puedes cambiar tu nombre visual cada 7 días.</div>
         </div>
 
         <div class="field-group">
-          <label for="age">Edad</label>
+          <label for="age" data-i18n="edit_profile.age_label">Edad</label>
           <input type="number" id="age" class="clean-input" required min="13" max="100">
           <div class="checkbox-row">
             <input type="checkbox" id="hideAge">
-            <label for="hideAge" style="margin:0; cursor:pointer;">Ocultar edad en mi perfil público</label>
+            <label for="hideAge" style="margin:0; cursor:pointer;" data-i18n="edit_profile.hide_age">Ocultar edad en mi perfil público</label>
           </div>
         </div>
       </div>
 
       <div class="section-box">
-        <div class="section-label">Sobre ti y Gustos</div>
+        <div class="section-label" data-i18n="edit_profile.about_likes_section">Sobre ti y Gustos</div>
 
         <div class="field-group">
-          <label for="bio">Biografía</label>
-          <textarea id="bio" class="clean-input" rows="2" maxlength="140" placeholder="Cuéntanos algo sobre ti..." oninput="updateBioCounter()"></textarea>
+          <label for="bio" data-i18n="edit_profile.bio_label">Biografía</label>
+          <textarea id="bio" class="clean-input" rows="2" maxlength="140" data-i18n-placeholder="edit_profile.bio_placeholder" placeholder="Cuéntanos algo sobre ti..." oninput="updateBioCounter()"></textarea>
           <div id="bioCounter" class="char-counter">0/140</div>
-          <div id="bioError" class="error-msg">No se permiten palabras obscenas en el perfil.</div>
+          <div id="bioError" class="error-msg" data-i18n="edit_profile.bio_bad_words">No se permiten palabras obscenas en el perfil.</div>
         </div>
 
         <div class="field-group">
-          <label>Intereses y Gustos (Máximo 3)</label>
+          <label data-i18n="edit_profile.likes_label">Intereses y Gustos (Máximo 3)</label>
           <div class="dropdown-wrapper">
             <div class="dropdown-trigger" onclick="toggleDropdown()">
-              <span id="dropdownLabel">Seleccionar gustos...</span>
+              <span id="dropdownLabel" data-i18n="edit_profile.select_likes">Seleccionar gustos...</span>
               <i class="fas fa-chevron-down" style="font-size:0.75rem; color:#7d8597;"></i>
             </div>
             <div id="likesDropdown" class="dropdown-menu"></div>
           </div>
           <div id="selectedPills" class="selected-pills"></div>
-          <div id="tagsError" class="error-msg">Solo puedes elegir un máximo de 3 gustos.</div>
+          <div id="tagsError" class="error-msg" data-i18n="edit_profile.max_3_likes">Solo puedes elegir un máximo de 3 gustos.</div>
         </div>
       </div>
 
       <div class="section-box">
-        <div class="section-label">Seguridad de Cuenta</div>
+        <div class="section-label" data-i18n="edit_profile.security_section">Seguridad de Cuenta</div>
         <div class="security-buttons">
           <button type="button" class="btn-security" onclick="toggleSecurityPanel('changeEmailPanel')">
-            <i class="fas fa-envelope"></i> Cambiar correo
+            <i class="fas fa-envelope"></i> <span data-i18n="edit_profile.change_email">Cambiar correo</span>
           </button>
           <button type="button" class="btn-security" onclick="toggleSecurityPanel('changePasswordPanel')">
-            <i class="fas fa-key"></i> Cambiar contraseña
+            <i class="fas fa-key"></i> <span data-i18n="edit_profile.change_password">Cambiar contraseña</span>
           </button>
         </div>
 
         <div id="changeEmailPanel" class="security-subpanel">
           <div class="field-group">
-            <label for="newEmailInput">Nuevo correo electrónico</label>
-            <input type="email" id="newEmailInput" class="clean-input" placeholder="nuevo@correo.com">
+            <label for="newEmailInput" data-i18n="edit_profile.new_email_label">Nuevo correo electrónico</label>
+            <input type="email" id="newEmailInput" class="clean-input" data-i18n-placeholder="edit_profile.new_email_placeholder" placeholder="nuevo@correo.com">
             <div id="newEmailError" class="error-msg"></div>
-            <div id="newEmailSuccess" class="success-msg">Correo actualizado correctamente.</div>
+            <div id="newEmailSuccess" class="success-msg" data-i18n="edit_profile.email_updated">Correo actualizado correctamente.</div>
           </div>
-          <button type="button" class="btn-sec-action" onclick="handleChangeEmail()">Guardar nuevo correo</button>
+          <button type="button" class="btn-sec-action" onclick="handleChangeEmail()" data-i18n="edit_profile.save_new_email">Guardar nuevo correo</button>
         </div>
 
         <div id="changePasswordPanel" class="security-subpanel">
           <div class="field-group" id="currentPasswordGroup">
-            <label for="currentPasswordInput">Contraseña actual</label>
+            <label for="currentPasswordInput" data-i18n="edit_profile.current_password_label">Contraseña actual</label>
             <div class="password-wrapper">
-              <input type="password" id="currentPasswordInput" class="clean-input" placeholder="Escribe tu contraseña actual">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('currentPasswordInput', 'currentPassEye')" title="Mostrar u ocultar contraseña">
+              <input type="password" id="currentPasswordInput" class="clean-input" data-i18n-placeholder="edit_profile.current_password_placeholder" placeholder="Escribe tu contraseña actual">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('currentPasswordInput', 'currentPassEye')" data-i18n-title="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña">
                 <i class="fas fa-eye" id="currentPassEye"></i>
               </button>
             </div>
           </div>
           <div class="field-group">
-            <label for="newPasswordInput">Nueva contraseña</label>
+            <label for="newPasswordInput" data-i18n="edit_profile.new_password_label">Nueva contraseña</label>
             <div class="password-wrapper">
-              <input type="password" id="newPasswordInput" class="clean-input" placeholder="Mínimo 6 caracteres">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEye')" title="Mostrar u ocultar contraseña">
+              <input type="password" id="newPasswordInput" class="clean-input" data-i18n-placeholder="edit_profile.new_password_placeholder" placeholder="Mínimo 6 caracteres">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEye')" data-i18n-title="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña">
                 <i class="fas fa-eye" id="newPassEye"></i>
               </button>
             </div>
           </div>
           <div class="field-group">
-            <label for="confirmPasswordInput">Confirmar nueva contraseña</label>
+            <label for="confirmPasswordInput" data-i18n="edit_profile.confirm_password_label">Confirmar nueva contraseña</label>
             <div class="password-wrapper">
-              <input type="password" id="confirmPasswordInput" class="clean-input" placeholder="Repite la contraseña">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPasswordInput', 'confirmPassEye')" title="Mostrar u ocultar contraseña">
+              <input type="password" id="confirmPasswordInput" class="clean-input" data-i18n-placeholder="edit_profile.confirm_password_placeholder" placeholder="Repite la contraseña">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPasswordInput', 'confirmPassEye')" data-i18n-title="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña">
                 <i class="fas fa-eye" id="confirmPassEye"></i>
               </button>
             </div>
             <div id="newPasswordError" class="error-msg"></div>
-            <div id="newPasswordSuccess" class="success-msg">Contraseña actualizada correctamente.</div>
+            <div id="newPasswordSuccess" class="success-msg" data-i18n="edit_profile.password_updated">Contraseña actualizada correctamente.</div>
           </div>
-          <button type="button" class="btn-sec-action" onclick="handleChangePassword()">Guardar nueva contraseña</button>
+          <button type="button" class="btn-sec-action" onclick="handleChangePassword()" data-i18n="edit_profile.save_new_password">Guardar nueva contraseña</button>
         </div>
       </div>
 
-      <button type="submit" id="saveProfileBtn" class="btn-save">Guardar Cambios</button>
+      <button type="submit" id="saveProfileBtn" class="btn-save" data-i18n="edit_profile.save_changes">Guardar Cambios</button>
       <button type="button" class="btn-delete-account" onclick="openDeleteModal()">
-        <i class="fas fa-trash-alt"></i> Eliminar cuenta
+        <i class="fas fa-trash-alt"></i> <span data-i18n="edit_profile.delete_account">Eliminar cuenta</span>
       </button>
     </form>
   </div>
@@ -156,20 +156,20 @@
 <!-- Modal de recorte tipo WhatsApp para el avatar -->
 <div id="avatarCropModal" style="display:none; position:fixed; inset:0; background:rgba(13,15,20,0.92); z-index:9999; align-items:center; justify-content:center; padding:16px;">
   <div style="width:100%; max-width:380px; background:#151922; border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:16px; color:#f3f5f9;">
-    <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">Ajustar foto de perfil</div>
+    <div style="font-weight:800; font-size:1rem; margin-bottom:10px;" data-i18n="edit_profile.crop_title">Ajustar foto de perfil</div>
 
     <div id="cropViewport" style="position:relative; width:260px; height:260px; margin:0 auto 14px; border-radius:20px; overflow:hidden; background:#0d0f14; border:2px solid #4079ff; touch-action:none; cursor:grab;">
-      <img id="cropImage" alt="Vista previa de recorte" style="position:absolute; top:0; left:0; transform-origin:top left; user-select:none; -webkit-user-drag:none; max-width:none;">
+      <img id="cropImage" data-i18n-alt="edit_profile.crop_preview_alt" alt="Vista previa de recorte" style="position:absolute; top:0; left:0; transform-origin:top left; user-select:none; -webkit-user-drag:none; max-width:none;">
     </div>
 
     <div style="margin-bottom:14px;">
-      <label for="cropZoomRange" style="display:block; font-size:0.8rem; color:#9aa4b8; margin-bottom:6px;">Zoom</label>
+      <label for="cropZoomRange" style="display:block; font-size:0.8rem; color:#9aa4b8; margin-bottom:6px;" data-i18n="edit_profile.zoom_label">Zoom</label>
       <input id="cropZoomRange" type="range" min="1" max="3" step="0.02" value="1" style="width:100%; accent-color:#4079ff;">
     </div>
 
     <div style="display:flex; gap:10px; justify-content:flex-end;">
-      <button type="button" id="cancelCropBtn" style="padding:9px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:transparent; color:#f3f5f9; font-weight:700; cursor:pointer;">Cancelar</button>
-      <button type="button" id="applyCropBtn" style="padding:9px 16px; border-radius:10px; border:none; background:#4079ff; color:#fff; font-weight:800; cursor:pointer;">Aplicar recorte</button>
+      <button type="button" id="cancelCropBtn" style="padding:9px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:transparent; color:#f3f5f9; font-weight:700; cursor:pointer;" data-i18n="edit_profile.cancel">Cancelar</button>
+      <button type="button" id="applyCropBtn" style="padding:9px 16px; border-radius:10px; border:none; background:#4079ff; color:#fff; font-weight:800; cursor:pointer;" data-i18n="edit_profile.apply_crop">Aplicar recorte</button>
     </div>
   </div>
 </div>
@@ -178,20 +178,38 @@
 <div id="deleteModal" class="modal-overlay" onclick="closeDeleteModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
-    <div class="modal-title">¿Estás seguro de eliminar esta cuenta?</div>
-    <div class="modal-desc">
+    <div class="modal-title" data-i18n="edit_profile.delete_modal_title">¿Estás seguro de eliminar esta cuenta?</div>
+    <div class="modal-desc" id="deleteModalDesc">
       Si eliminas esta cuenta se borrará todo registro de ella de forma permanente. Para confirmar, escribe <strong>CONFIRMAR</strong> abajo:
     </div>
-    <input type="text" id="confirmDeleteInput" class="clean-input" placeholder="Escribe CONFIRMAR" autocomplete="off" oninput="checkConfirmText()">
+    <input type="text" id="confirmDeleteInput" class="clean-input" data-i18n-placeholder="edit_profile.confirm_delete_placeholder" placeholder="Escribe CONFIRMAR" autocomplete="off" oninput="checkConfirmText()">
     <div class="modal-actions">
-      <button type="button" class="btn-modal-cancel" onclick="closeDeleteModal()">Cancelar</button>
-      <button type="button" id="btnConfirmDelete" class="btn-modal-confirm" onclick="executeAccountDeletion()">Eliminar</button>
+      <button type="button" class="btn-modal-cancel" onclick="closeDeleteModal()" data-i18n="edit_profile.cancel">Cancelar</button>
+      <button type="button" id="btnConfirmDelete" class="btn-modal-confirm" onclick="executeAccountDeletion()" data-i18n="edit_profile.delete">Eliminar</button>
     </div>
   </div>
 </div>
 
 <script type="module" src="./js/cloud-profile.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/guia.js"></script>
+<script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
 <script>
+function t(key) {
+  return window.HikariI18n ? window.HikariI18n.t(key) : key;
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const availableTags = [
   "Anime", "Dramas", "Música", "Arte",
   "Comer chocolate", "Videojuegos", "Tecnología",
@@ -200,11 +218,17 @@ const availableTags = [
 
 const badWords = ["groseria", "obsceno", "nsfw", "puto", "puta", "mierda"];
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/avif"];
-const GIF_BLOCK_MSG = "⚠️ Los GIF estarán disponibles para suscripción próximamente. Por ahora solo se permiten imágenes (JPG, PNG, WEBP).";
 
 let selectedTags = JSON.parse(localStorage.getItem("hikariLikes") || "[]");
 let base64Avatar = localStorage.getItem("hikariAvatar") || "";
 let base64Banner = localStorage.getItem("hikariBanner") || "";
+
+function refreshDeleteModalDescription() {
+  const descEl = document.getElementById("deleteModalDesc");
+  if (!descEl) return;
+  const word = escapeHtml(t("edit_profile.confirm_word"));
+  descEl.innerHTML = t("edit_profile.delete_modal_desc").replace("{word}", `<strong>${word}</strong>`);
+}
 
 async function waitForHikariCloud(timeoutMs = 2000) {
   if (window.HikariCloud && typeof window.HikariCloud.saveProfile === "function") {
@@ -257,7 +281,7 @@ function showMediaNotice(message) {
 function clearMediaNotice() {
   const errEl = document.getElementById("avatarError");
   if (!errEl) return;
-  errEl.textContent = "⚠️ Imagen no válida. No se permiten desnudos explícitos ni partes íntimas.";
+  errEl.textContent = t("edit_profile.invalid_image");
   errEl.style.display = "none";
 }
 
@@ -291,6 +315,11 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = "https://zerimar906.github.io/hikari-play/login.html";
     return;
   }
+
+  if (window.HikariI18n) {
+    window.HikariI18n.apply();
+  }
+  refreshDeleteModalDescription();
 
   document.getElementById("username").value = localStorage.getItem("hikariUsername") || "";
   document.getElementById("fullname").value = localStorage.getItem("hikariFullname") || "";
@@ -361,7 +390,7 @@ async function handleChangeEmail() {
 
   const newEmail = input.value.trim().toLowerCase();
   if (!newEmail || !newEmail.includes("@")) {
-    errEl.textContent = "Escribe un correo electrónico válido.";
+    errEl.textContent = t("edit_profile.invalid_email");
     errEl.style.display = "block";
     return;
   }
@@ -370,16 +399,17 @@ async function handleChangeEmail() {
   const oldEmailKey = findCurrentUserEmailKey(usersDb);
 
   if (newEmail !== oldEmailKey && usersDb[newEmail]) {
-    errEl.textContent = "Ese correo ya está registrado en otra cuenta.";
+    errEl.textContent = t("edit_profile.email_already_used");
     errEl.style.display = "block";
     return;
   }
 
+  const locale = window.HikariI18n ? window.HikariI18n.getDateLocale() : "es-ES";
   const existingRecord = oldEmailKey && usersDb[oldEmailKey] ? usersDb[oldEmailKey] : {
     username: (localStorage.getItem("hikariUsername") || "usuario").toLowerCase(),
     fullname: localStorage.getItem("hikariFullname") || "Usuario",
     avatar: localStorage.getItem("hikariAvatar") || "img/Logo2.png",
-    joinDate: localStorage.getItem("hikariJoinDate") || new Date().toLocaleDateString("es-ES", { month: "long", year: "numeric" })
+    joinDate: localStorage.getItem("hikariJoinDate") || new Date().toLocaleDateString(locale, { month: "long", year: "numeric" })
   };
 
   existingRecord.email = newEmail;
@@ -409,7 +439,7 @@ async function handleChangePassword() {
   const emailKey = findCurrentUserEmailKey(usersDb);
 
   if (!emailKey || !usersDb[emailKey]) {
-    errEl.textContent = "No se encontró una cuenta vinculada a esta sesión.";
+    errEl.textContent = t("edit_profile.account_not_found");
     errEl.style.display = "block";
     return;
   }
@@ -418,30 +448,30 @@ async function handleChangePassword() {
 
   if (savedPassword) {
     if (!currentPass) {
-      errEl.textContent = "Debes escribir tu contraseña actual.";
+      errEl.textContent = t("edit_profile.current_pass_required");
       errEl.style.display = "block";
       return;
     }
     if (currentPass !== savedPassword) {
-      errEl.textContent = "La contraseña actual es incorrecta.";
+      errEl.textContent = t("edit_profile.current_pass_wrong");
       errEl.style.display = "block";
       return;
     }
     if (pass1 === savedPassword) {
-      errEl.textContent = "La nueva contraseña no puede ser igual a la anterior.";
+      errEl.textContent = t("edit_profile.new_pass_same_as_old");
       errEl.style.display = "block";
       return;
     }
   }
 
   if (pass1.length < 6) {
-    errEl.textContent = "La nueva contraseña debe tener al menos 6 caracteres.";
+    errEl.textContent = t("edit_profile.new_pass_min_6");
     errEl.style.display = "block";
     return;
   }
 
   if (pass1 !== pass2) {
-    errEl.textContent = "Las contraseñas no coinciden.";
+    errEl.textContent = t("edit_profile.passwords_mismatch");
     errEl.style.display = "block";
     return;
   }
@@ -466,8 +496,8 @@ function renderDropdown() {
   menu.innerHTML = availableTags.map(tag => {
     const isSelected = selectedTags.includes(tag);
     return `
-      <div class="dropdown-item ${isSelected ? 'selected' : ''}" onclick="selectTag('${tag}')">
-        <span>${tag}</span>
+      <div class="dropdown-item ${isSelected ? 'selected' : ''}" onclick="selectTag('${escapeHtml(tag)}')">
+        <span>${escapeHtml(tag)}</span>
         ${isSelected ? '<i class="fas fa-check"></i>' : ''}
       </div>
     `;
@@ -477,7 +507,7 @@ function renderDropdown() {
 function selectTag(tag) {
   const error = document.getElementById("tagsError");
   if (selectedTags.includes(tag)) {
-    selectedTags = selectedTags.filter(t => t !== tag);
+    selectedTags = selectedTags.filter(item => item !== tag);
     error.style.display = "none";
   } else {
     if (selectedTags.length >= 3) {
@@ -496,11 +526,11 @@ function renderPills() {
   const label = document.getElementById("dropdownLabel");
 
   label.textContent = selectedTags.length > 0
-    ? `${selectedTags.length}/3 seleccionados`
-    : "Seleccionar gustos...";
+    ? t("edit_profile.selected_count").replace("{count}", String(selectedTags.length))
+    : t("edit_profile.select_likes");
 
   container.innerHTML = selectedTags.map(tag => `
-    <span class="tag-pill">${tag} <i class="fas fa-times" onclick="selectTag('${tag}')"></i></span>
+    <span class="tag-pill">${escapeHtml(tag)} <i class="fas fa-times" onclick="selectTag('${escapeHtml(tag)}')"></i></span>
   `).join('');
 }
 
@@ -561,13 +591,13 @@ function renderPills() {
 
     if (isGifFile(file)) {
       fileInput.value = "";
-      showMediaNotice(GIF_BLOCK_MSG);
+      showMediaNotice(t("edit_profile.gif_blocked"));
       return;
     }
 
     if (!isAllowedStaticImage(file)) {
       fileInput.value = "";
-      showMediaNotice("⚠️ Formato no admitido. Usa JPG, PNG o WEBP.");
+      showMediaNotice(t("edit_profile.unsupported_avatar_format"));
       return;
     }
 
@@ -658,13 +688,13 @@ document.getElementById("bannerFile").addEventListener("change", (e) => {
 
   if (isGifFile(file)) {
     e.target.value = "";
-    showMediaNotice(GIF_BLOCK_MSG);
+    showMediaNotice(t("edit_profile.gif_blocked"));
     return;
   }
 
   if (!isAllowedStaticImage(file)) {
     e.target.value = "";
-    showMediaNotice("⚠️ Formato no admitido para el fondo. Usa JPG, PNG o WEBP.");
+    showMediaNotice(t("edit_profile.unsupported_banner_format"));
     return;
   }
 
@@ -765,7 +795,7 @@ document.getElementById("profileForm").addEventListener("submit", async (e) => {
 
   if (saveBtn) {
     saveBtn.disabled = true;
-    saveBtn.textContent = "Guardando...";
+    saveBtn.textContent = t("edit_profile.saving");
   }
 
   if (activeEmail) {
@@ -785,6 +815,7 @@ document.getElementById("profileForm").addEventListener("submit", async (e) => {
 });
 
 function openDeleteModal() {
+  refreshDeleteModalDescription();
   document.getElementById("confirmDeleteInput").value = "";
   document.getElementById("btnConfirmDelete").classList.remove("ready");
   document.getElementById("deleteModal").classList.add("show");
@@ -797,9 +828,10 @@ function closeDeleteModal(e) {
 }
 
 function checkConfirmText() {
-  const val = document.getElementById("confirmDeleteInput").value.trim();
+  const val = document.getElementById("confirmDeleteInput").value.trim().toUpperCase();
   const btn = document.getElementById("btnConfirmDelete");
-  if (val === "CONFIRMAR") {
+  const expected = t("edit_profile.confirm_word").toUpperCase();
+  if (val === expected || val === "CONFIRMAR") {
     btn.classList.add("ready");
   } else {
     btn.classList.remove("ready");
@@ -807,12 +839,14 @@ function checkConfirmText() {
 }
 
 async function executeAccountDeletion() {
-  if (document.getElementById("confirmDeleteInput").value.trim() !== "CONFIRMAR") return;
+  const typed = document.getElementById("confirmDeleteInput").value.trim().toUpperCase();
+  const expected = t("edit_profile.confirm_word").toUpperCase();
+  if (typed !== expected && typed !== "CONFIRMAR") return;
 
   const confirmBtn = document.getElementById("btnConfirmDelete");
   if (confirmBtn) {
     confirmBtn.disabled = true;
-    confirmBtn.textContent = "Eliminando...";
+    confirmBtn.textContent = t("edit_profile.deleting");
   }
 
   const currentEmail = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
@@ -833,14 +867,12 @@ async function executeAccountDeletion() {
   const deletedUserObj = emailToDelete ? usersDb[emailToDelete] : null;
   const usernameToRemove = (currentUsername || deletedUserObj?.username || "").toLowerCase();
 
-  // 1. Quitar el usuario de la lista de nombres de usuario
   if (usernameToRemove) {
     let usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
     usernamesList = usernamesList.filter((u) => (u || "").toLowerCase() !== usernameToRemove);
     localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
   }
 
-  // 2. Eliminar por completo el registro del usuario en hikariUsersDatabase
   if (emailToDelete && usersDb[emailToDelete]) {
     delete usersDb[emailToDelete];
   } else if (usernameToRemove) {
@@ -854,7 +886,6 @@ async function executeAccountDeletion() {
   }
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
 
-  // 3. Borrar perfil en la nube si existe el método
   try {
     const cloud = await waitForHikariCloud(1200);
     if (cloud && emailToDelete) {
@@ -870,7 +901,6 @@ async function executeAccountDeletion() {
     console.warn("No se pudo eliminar el perfil en la nube:", err);
   }
 
-  // 4. Cerrar sesión en auth si existe
   try {
     if (typeof window.logout === "function") {
       await window.logout({ redirect: false });
@@ -881,7 +911,6 @@ async function executeAccountDeletion() {
     console.warn("No se pudo ejecutar logout previo:", err);
   }
 
-// 5. Registrar cuenta eliminada para evitar reconexión automática
   const deletedRegistry = JSON.parse(localStorage.getItem("hikariDeletedAccounts") || "[]");
   if (emailToDelete && !deletedRegistry.includes(emailToDelete)) {
     deletedRegistry.push(emailToDelete);
@@ -890,7 +919,6 @@ async function executeAccountDeletion() {
     deletedRegistry.push(usernameToRemove);
   }
 
-  // 6. Borrar todos los datos locales de la cuenta y dejar el correo vacío
   const keysToRemove = [
     "hikariUserLoggedIn",
     "hikariHasEnteredApp",
@@ -917,7 +945,6 @@ async function executeAccountDeletion() {
   localStorage.setItem("hikariCurrentEmail", "");
   sessionStorage.clear();
 
-  // 7. Limpiar cachés si el navegador/SW almacena vistas antiguas
   if ("caches" in window) {
     try {
       const cacheNames = await caches.keys();
@@ -927,25 +954,25 @@ async function executeAccountDeletion() {
     }
   }
 
-  // 8. Redirigir directo a login.html
   window.location.replace("https://zerimar906.github.io/hikari-play/login.html");
 }
-</script>
 
-<script>
-  if ("serviceWorker" in navigator) {
+window.addEventListener("storage", (e) => {
+  if (e.key === "hikariAppLang") {
+    if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+    refreshDeleteModalDescription();
+    renderDropdown();
+    renderPills();
+  }
+});
+
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker
-    navigator.serviceWorker.register('./js/sw.js')
+    navigator.serviceWorker.register("./js/sw.js")
       .then((reg) => console.log("Service Worker registrado con éxito:", reg.scope))
       .catch((err) => console.log("Error al registrar el Service Worker:", err));
   });
-  }
+}
 </script>
-<script src="./js/auth.js"></script>
-<script src="./js/no-zoom.js"></script>
-<script src="./js/guia.js"></script>
-<script src="./js/settings-sync.js"></script>
-<script src="./js/i18n.js"></script>
 </body>
 </html>

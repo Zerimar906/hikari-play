@@ -6,7 +6,7 @@
 <meta content='IE=edge' http-equiv='X-UA-Compatible' />
 <meta content='max-image-preview:large' name='robots' />
 <meta name="google" content="notranslate">
-<title>Chat - Hikari Play</title>
+<title data-i18n="chat.page_title">Chat - Hikari Play</title>
 
 <script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
             <div class='headInnr'>
               <h1 class='headH'><bdi><span style="color:#4079ff;">Hikari</span> <span style="color:#ffffff;">Play</span></bdi></h1>
             </div>
-            <div class='headDsc hidden'>Hikari Play - Chat de la comunidad</div>
+            <div class='headDsc hidden' data-i18n="chat.header_desc">Hikari Play - Chat de la comunidad</div>
           </div>
         </div>
       </div>
@@ -102,7 +102,7 @@
                 <li class='br'>
                   <a class='a' href='index.html' itemprop='url'>
                     <span class="iconify" data-icon="entypo:home" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Home</span>
+                    <span class='n' itemprop='name' data-i18n="nav.home">Home</span>
                   </a>
                 </li>
                 <li class='br'>
@@ -112,43 +112,43 @@
                         <path d="M31.535,56c0,0,2.326,0,2.465,0c8.175,0,14.927-5.902,15.875-13.535L54.61,41.2l4-1.06v-4v-7.48 c0-13.46-11.35-24.41-25.3-24.41c-0.52,0-4.68,0-4.68,0C15.26,4.25,4.39,15.2,4.39,28.66v11.21l10.777,2.875 C16.259,50.217,23.173,56,31.535,56z M34,52c-6.608,0-11.986-5.062-12-11.289l0.74-8.604l7.662,3.831l0.899-4.096l8.604,8.479 l1.658-8.972l4.43,9.698C45.791,47.119,40.489,52,34,52z M12.05,28.66c0-11.25,9.54-20.41,21.26-20.41 c11.72,0,21.25,9.16,21.25,20.41v8.553l-5.276,1.409l-9.349-20.471L37.344,32.18l-8.396-8.271l-1.351,6.154l-8.338-4.169 l-1.082,12.588L12.05,36.85V28.66z"/>
                       </svg>
                     </span>
-                    <span>Anime</span>
+                    <span data-i18n="nav.anime">Anime</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='doramas.html' itemprop='url'>
                     <span class="iconify" data-icon="mdi:heart-box-outline" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Doramas</span>
+                    <span class='n' itemprop='name' data-i18n="nav.doramas">Doramas</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='peliculas.html' itemprop='url'>
                     <span class="iconify" data-icon="bx:bxs-film" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Películas</span>
+                    <span class='n' itemprop='name' data-i18n="nav.movies">Películas</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='series.html' itemprop='url'>
                     <span class="iconify" data-icon="ic:outline-live-tv" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Series</span>
+                    <span class='n' itemprop='name' data-i18n="nav.series">Series</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='chat.html' itemprop='url'>
                     <span class="iconify" data-icon="ep:chat-dot-round" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Chat</span>
+                    <span class='n' itemprop='name' data-i18n="nav.chat">Chat</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='radio.html' itemprop='url'>
                     <span class="iconify" data-icon="ion:radio-sharp" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Radio</span>
+                    <span class='n' itemprop='name' data-i18n="nav.radio">Radio</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='aviso-de-privacidad.html' itemprop='url'>
                     <span class="iconify" data-icon="ic:baseline-privacy-tip" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Aviso de privacidad</span>
+                    <span class='n' itemprop='name' data-i18n="nav.privacy">Aviso de privacidad</span>
                   </a>
                 </li>
               </ul>
@@ -167,10 +167,10 @@
     <div class="chat-room-bar">
       <div class="chat-room-title">
         <i id="roomIcon" class="fas fa-comments" style="color:#4079ff;"></i>
-        <span id="roomTitleText">Chat Global</span>
+        <span id="roomTitleText" data-i18n="chat.global_room">Chat Global</span>
       </div>
       <button type="button" id="backToGlobalBtn" class="switch-room-btn" style="display:none;" onclick="openGlobalChat()">
-        <i class="fas fa-globe-americas"></i> Global
+        <i class="fas fa-globe-americas"></i> <span data-i18n="chat.global_btn">Global</span>
       </button>
     </div>
 
@@ -181,11 +181,12 @@
         <input
           type="text"
           id="chatUserSearchInput"
+          data-i18n-placeholder="chat.search_user_placeholder"
           placeholder="Buscar usuario por @usuario o nombre (ej. @mmm)..."
           autocomplete="off"
           oninput="renderUserSearchResults()"
         >
-        <button type="button" id="clearUserSearchBtn" class="chat-search-clear-btn" onclick="clearUserSearch()" aria-label="Limpiar búsqueda">
+        <button type="button" id="clearUserSearchBtn" class="chat-search-clear-btn" onclick="clearUserSearch()" data-i18n-title="chat.clear_search" data-i18n-aria-label="chat.clear_search" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
           <i class="fas fa-times"></i>
         </button>
       </div>
@@ -199,30 +200,30 @@
     <div id="waPickerPopover" class="wa-picker-popover">
       <div class="wa-picker-tabs">
         <button type="button" id="tabEmojisBtn" class="wa-tab-btn active" onclick="switchPickerTab('emojis')">
-          <i class="far fa-smile"></i> Emojis
+          <i class="far fa-smile"></i> <span data-i18n="chat.tab_emojis">Emojis</span>
         </button>
         <button type="button" id="tabStickersBtn" class="wa-tab-btn" onclick="switchPickerTab('stickers')">
-          <i class="far fa-sticky-note"></i> Stickers
+          <i class="far fa-sticky-note"></i> <span data-i18n="chat.tab_stickers">Stickers</span>
         </button>
         <button type="button" id="tabGifsBtn" class="wa-tab-btn" onclick="switchPickerTab('gifs')">
-          <i class="fas fa-film"></i> GIFs
+          <i class="fas fa-film"></i> <span data-i18n="chat.tab_gifs">GIFs</span>
         </button>
       </div>
       <div id="waPickerGrid" class="wa-picker-grid"></div>
     </div>
 
     <form class="chat-input-bar" onsubmit="sendMessage(event)">
-      <button type="button" id="waPickerToggleBtn" class="tool-icon-btn" onclick="toggleWaPicker()" title="Emojis, stickers y GIFs">
+      <button type="button" id="waPickerToggleBtn" class="tool-icon-btn" onclick="toggleWaPicker()" data-i18n-title="chat.picker_title" title="Emojis, stickers y GIFs">
         <i class="far fa-smile"></i>
       </button>
 
       <input type="file" id="privatePhotoInput" accept="image/*" style="display:none;" onchange="handlePrivatePhoto(event)">
-      <button type="button" id="privatePhotoBtn" class="tool-icon-btn photo-btn" onclick="document.getElementById('privatePhotoInput').click()" title="Enviar foto en privado">
+      <button type="button" id="privatePhotoBtn" class="tool-icon-btn photo-btn" onclick="document.getElementById('privatePhotoInput').click()" data-i18n-title="chat.send_private_photo" title="Enviar foto en privado">
         <i class="fas fa-image"></i>
       </button>
 
-      <input type="text" id="chatInput" placeholder="Escribe un mensaje o emoji..." maxlength="200" autocomplete="off" required>
-      <button type="submit" id="sendBtn" class="send-btn" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+      <input type="text" id="chatInput" data-i18n-placeholder="chat.input_placeholder" placeholder="Escribe un mensaje o emoji..." maxlength="200" autocomplete="off" required>
+      <button type="submit" id="sendBtn" class="send-btn" data-i18n-title="chat.send_btn" title="Enviar"><i class="fas fa-paper-plane"></i></button>
     </form>
   </div>
 </div>
@@ -231,15 +232,15 @@
 <div id="miniProfileModal" class="mini-profile-modal" onclick="closeMiniProfile(event)">
   <div class="mini-card" onclick="event.stopPropagation()">
     <div class="mini-banner-wrap">
-      <img id="miniBannerImg" class="mini-banner-img" src="img/Logo.png" alt="Fondo de perfil">
+      <img id="miniBannerImg" class="mini-banner-img" src="img/Logo.png" data-i18n-alt="chat.banner_alt" alt="Fondo de perfil">
       <div class="mini-banner-overlay"></div>
       <a id="miniProfileLink" href="perfil.html" class="mini-view-profile-btn">
-        <i class="fas fa-user"></i> Ver perfil
+        <i class="fas fa-user"></i> <span data-i18n="chat.view_profile">Ver perfil</span>
       </a>
-      <button type="button" id="btnReportUser" class="mini-report-corner-btn" onclick="reportActiveUser()" title="Reportar usuario" aria-label="Reportar usuario">
+      <button type="button" id="btnReportUser" class="mini-report-corner-btn" onclick="reportActiveUser()" data-i18n-title="chat.report_user" data-i18n-aria-label="chat.report_user" title="Reportar usuario" aria-label="Reportar usuario">
         <i class="fas fa-flag"></i>
       </button>
-      <button type="button" class="mini-close" onclick="closeMiniProfile()" title="Cerrar">
+      <button type="button" class="mini-close" onclick="closeMiniProfile()" data-i18n-title="chat.close" title="Cerrar">
         <i class="fas fa-times"></i>
       </button>
     </div>
@@ -254,22 +255,27 @@
       <div class="mini-actions">
         <button type="button" id="btnLikeUser" class="mini-action-btn" onclick="toggleLikeUser()">
           <i class="fas fa-heart"></i>
-          <span id="labelLikeUser">Me gusta</span>
+          <span id="labelLikeUser" data-i18n="chat.like_btn">Me gusta</span>
         </button>
         <button type="button" id="btnFriendUser" class="mini-action-btn" onclick="toggleFriendUser()">
           <i class="fas fa-user-plus"></i>
-          <span id="labelFriendUser">Agregar</span>
+          <span id="labelFriendUser" data-i18n="chat.add_friend_btn">Agregar</span>
         </button>
         <button type="button" class="mini-action-btn dm-btn" onclick="startPrivateChat()">
           <i class="fas fa-paper-plane"></i>
-          <span>Mensaje</span>
+          <span data-i18n="chat.message_btn">Mensaje</span>
         </button>
       </div>
     </div>
   </div>
 </div>
 
+<script src="./js/i18n.js"></script>
 <script>
+  function t(key) {
+    return window.HikariI18n ? window.HikariI18n.t(key) : key;
+  }
+
   const ONE_HOUR_MS = 60 * 60 * 1000;
   const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
   const REPORT_THRESHOLD = 5;
@@ -281,64 +287,70 @@
   ];
   const PRIVATE_STICKERS = ['😘', '😉', '💋', '🙈', '🥰', '😏', '💖', '🔥', '💘', '😻', '🥂', '🌹'];
 
-  const PRIVATE_GIFS = [
-    { id: "wink", label: "Guiño", url: "https://media.giphy.com/media/13CoXDiaCcCoyk/giphy.gif" },
-    { id: "hearts", label: "Corazones", url: "https://media.giphy.com/media/l0amJzVHIAfl7jMDOS/giphy.gif" },
-    { id: "fire", label: "Fuego", url: "https://media.giphy.com/media/3o72FfM5HJydZafgUE/giphy.gif" },
-    { id: "laugh", label: "Risa", url: "https://media.giphy.com/media/10JhviFuU2gWD6/giphy.gif" },
-    { id: "party", label: "Brindis", url: "https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" },
-    { id: "shock", label: "Sorpresa", url: "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif" }
-  ];
+  function getPrivateGifs() {
+    return [
+      { id: "wink", label: t("chat.gif_wink"), url: "https://media.giphy.com/media/13CoXDiaCcCoyk/giphy.gif" },
+      { id: "hearts", label: t("chat.gif_hearts"), url: "https://media.giphy.com/media/l0amJzVHIAfl7jMDOS/giphy.gif" },
+      { id: "fire", label: t("chat.gif_fire"), url: "https://media.giphy.com/media/3o72FfM5HJydZafgUE/giphy.gif" },
+      { id: "laugh", label: t("chat.gif_laugh"), url: "https://media.giphy.com/media/10JhviFuU2gWD6/giphy.gif" },
+      { id: "party", label: t("chat.gif_party"), url: "https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" },
+      { id: "shock", label: t("chat.gif_shock"), url: "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif" }
+    ];
+  }
 
-  const demoProfiles = {
-    "sakura_chan": {
-      fullname: "Sakura",
-      username: "sakura_chan",
-      avatar: "img/Logo.png",
-      banner: "img/Logo.png",
-      bio: "Recomendando animes y dramas todos los días.",
-      tags: ["Anime", "Música"]
-    },
-    "kenji_kun": {
-      fullname: "Kenji",
-      username: "kenji_kun",
-      avatar: "img/Logo.png",
-      banner: "img/Logo.png",
-      bio: "Buscando qué ver esta noche 🍿",
-      tags: ["Series", "Videojuegos"]
-    },
-    "mmm": {
-      fullname: "MMM",
-      username: "mmm",
-      avatar: "img/Logo.png",
-      banner: "img/Logo.png",
-      bio: "Usuario de la comunidad en Hikari Play.",
-      tags: ["Anime", "Doramas"]
-    }
-  };
+  function getDemoProfiles() {
+    return {
+      "sakura_chan": {
+        fullname: "Sakura",
+        username: "sakura_chan",
+        avatar: "img/Logo.png",
+        banner: "img/Logo.png",
+        bio: t("chat.demo_sakura_bio"),
+        tags: [t("chat.tag_anime"), t("chat.tag_music")]
+      },
+      "kenji_kun": {
+        fullname: "Kenji",
+        username: "kenji_kun",
+        avatar: "img/Logo.png",
+        banner: "img/Logo.png",
+        bio: t("chat.demo_kenji_bio"),
+        tags: [t("chat.tag_series"), t("chat.tag_gaming")]
+      },
+      "mmm": {
+        fullname: "MMM",
+        username: "mmm",
+        avatar: "img/Logo.png",
+        banner: "img/Logo.png",
+        bio: t("chat.demo_mmm_bio"),
+        tags: [t("chat.tag_anime"), t("chat.tag_dramas")]
+      }
+    };
+  }
 
-  const defaultMessages = [
-    {
-      id: 1,
-      userKey: "sakura_chan",
-      fullname: "Sakura",
-      username: "sakura_chan",
-      avatar: "img/Logo.png",
-      text: "¡Hola a todos! ¿Qué serie están viendo hoy? 🍿✨",
-      time: "19:10",
-      isOwn: false
-    },
-    {
-      id: 2,
-      userKey: "kenji_kun",
-      fullname: "Kenji",
-      username: "kenji_kun",
-      avatar: "img/Logo.png",
-      text: "Yo voy por el capítulo 4 de Estamos muertos 🔥",
-      time: "19:12",
-      isOwn: false
-    }
-  ];
+  function getDefaultMessages() {
+    return [
+      {
+        id: 1,
+        userKey: "sakura_chan",
+        fullname: "Sakura",
+        username: "sakura_chan",
+        avatar: "img/Logo.png",
+        text: t("chat.default_msg_1"),
+        time: "19:10",
+        isOwn: false
+      },
+      {
+        id: 2,
+        userKey: "kenji_kun",
+        fullname: "Kenji",
+        username: "kenji_kun",
+        avatar: "img/Logo.png",
+        text: t("chat.default_msg_2"),
+        time: "19:12",
+        isOwn: false
+      }
+    ];
+  }
 
   let activeModalUserKey = null;
   let activePrivateUserKey = null;
@@ -383,7 +395,9 @@
     const totalSec = Math.max(1, Math.ceil(ms / 1000));
     const mins = Math.floor(totalSec / 60);
     const secs = totalSec % 60;
-    return `${mins}m ${secs.toString().padStart(2, '0')}s`;
+    return t("chat.remaining_time_format")
+      .replace("{mins}", String(mins))
+      .replace("{secs}", secs.toString().padStart(2, '0'));
   }
 
   function updateModerationUI(customAlertMsg = null) {
@@ -396,7 +410,7 @@
 
     if (isGlobalMuted) {
       const rem = formatRemainingTime(mod.mutedUntil - Date.now());
-      banner.textContent = `Estás silenciado en el Chat Global por enviar enlaces 2 veces. Tiempo restante: ${rem}.`;
+      banner.textContent = t("chat.muted_banner").replace("{time}", rem);
       banner.classList.add("show");
       input.disabled = true;
       sendBtn.disabled = true;
@@ -419,7 +433,7 @@
 
   function registerUrlViolation() {
     if (activePrivateUserKey) {
-      updateModerationUI("No está permitido enviar enlaces (URLs) en ningún chat.");
+      updateModerationUI(t("chat.url_forbidden_any"));
       return;
     }
 
@@ -433,7 +447,7 @@
       updateModerationUI();
     } else {
       saveModerationState(mod);
-      updateModerationUI("No se permiten URLs en ningún chat. Advertencia 1/2: a la 2.ª vez serás silenciado 1 hora en el Chat Global.");
+      updateModerationUI(t("chat.url_warning_1"));
     }
   }
 
@@ -547,8 +561,10 @@
         current.thresholdNotified = true;
         pushSettingsNotification({
           type: "moderation_warning",
-          title: "Advertencia de baneo temporal del chat",
-          message: `El usuario ${u.fullname} (@${u.username}) alcanzó el límite de reportes para baneo temporal del chat. Pendiente de sanción manual del personal.`,
+          title: t("chat.mod_notif_title"),
+          message: t("chat.mod_notif_msg")
+            .replace("{fullname}", u.fullname)
+            .replace("{username}", u.username),
           targetUserKey: activeModalUserKey,
           targetUsername: u.username
         });
@@ -557,11 +573,12 @@
 
     map[activeModalUserKey] = current;
     saveReportsMap(map);
-    updateModerationUI("Reporte enviado al personal.");
+    updateModerationUI(t("chat.report_sent"));
   }
 
   function getDirectoryUsers() {
     const directory = new Map();
+    const demoProfiles = getDemoProfiles();
 
     Object.entries(demoProfiles).forEach(([key, prof]) => {
       directory.set(key, { userKey: key, ...prof });
@@ -579,12 +596,12 @@
       if (!directory.has(k)) {
         directory.set(k, {
           userKey: k,
-          fullname: m.fullname || m.username || "Usuario",
+          fullname: m.fullname || m.username || t("chat.default_user"),
           username: m.username || k,
           avatar: m.avatar || "img/Logo.png",
           banner: m.avatar || "img/Logo.png",
-          bio: "Miembro de Hikari Play.",
-          tags: ["Anime"]
+          bio: t("chat.default_member_bio"),
+          tags: [t("chat.tag_anime")]
         });
       }
     });
@@ -618,7 +635,7 @@
     resultsEl.classList.add("show");
 
     if (!matches.length) {
-      resultsEl.innerHTML = `<div class="user-search-empty">No se encontró ningún usuario con "@${escapeHTML(query)}".</div>`;
+      resultsEl.innerHTML = `<div class="user-search-empty">${escapeHTML(t("chat.user_not_found").replace("{query}", query))}</div>`;
       return;
     }
 
@@ -632,7 +649,7 @@
           </div>
         </div>
         <button type="button" class="user-search-dm-btn" onclick="openPrivateChatWith('${escapeHTML(u.userKey)}')">
-          Chat
+          ${escapeHTML(t("chat.search_dm_btn"))}
         </button>
       </div>
     `).join('');
@@ -660,7 +677,7 @@
 
     if (activePickerTab === "stickers") {
       if (!activePrivateUserKey) {
-        grid.innerHTML = `<div class="wa-locked-note">Los stickers solo están disponibles en chats privados.</div>`;
+        grid.innerHTML = `<div class="wa-locked-note">${escapeHTML(t("chat.stickers_private_only"))}</div>`;
         return;
       }
       grid.innerHTML = PRIVATE_STICKERS.map(st => `
@@ -671,10 +688,11 @@
 
     if (activePickerTab === "gifs") {
       if (!activePrivateUserKey) {
-        grid.innerHTML = `<div class="wa-locked-note">Los GIFs solo están disponibles en chats privados.</div>`;
+        grid.innerHTML = `<div class="wa-locked-note">${escapeHTML(t("chat.gifs_private_only"))}</div>`;
         return;
       }
-      grid.innerHTML = PRIVATE_GIFS.map(g => `
+      const gifs = getPrivateGifs();
+      grid.innerHTML = gifs.map(g => `
         <button type="button" class="wa-gif-btn" onclick="sendPrivateGif('${g.id}')">
           <img src="${g.url}" alt="${escapeHTML(g.label)}" loading="lazy">
           <span>${escapeHTML(g.label)}</span>
@@ -715,12 +733,13 @@
 
   function getCurrentTimeStr() {
     const now = new Date();
-    return now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+    const locale = window.HikariI18n ? window.HikariI18n.getDateLocale() : "es-ES";
+    return now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
   }
 
   function getStoredGlobalMessages() {
     const saved = localStorage.getItem("hikariGlobalChat");
-    return saved ? JSON.parse(saved) : defaultMessages;
+    return saved ? JSON.parse(saved) : getDefaultMessages();
   }
 
   function getStoredPrivateMessages(userKey) {
@@ -736,21 +755,22 @@
   }
 
   function getUserProfileData(userKey) {
+    const demoProfiles = getDemoProfiles();
     if (demoProfiles[userKey]) {
       return demoProfiles[userKey];
     }
-    let parsedTags = ["Anime"];
+    let parsedTags = [t("chat.tag_anime")];
     try {
-      const rawLikes = JSON.parse(localStorage.getItem("hikariLikes") || '["Anime"]');
+      const rawLikes = JSON.parse(localStorage.getItem("hikariLikes") || "[]");
       if (Array.isArray(rawLikes) && rawLikes.length) parsedTags = rawLikes;
     } catch (_) {}
 
     return {
-      fullname: localStorage.getItem("hikariFullname") || "Usuario Hikari",
+      fullname: localStorage.getItem("hikariFullname") || t("chat.default_hikari_user"),
       username: localStorage.getItem("hikariUsername") || "usuario",
       avatar: localStorage.getItem("hikariAvatar") || "img/Logo.png",
       banner: localStorage.getItem("hikariBanner") || localStorage.getItem("hikariAvatar") || "img/Logo.png",
-      bio: localStorage.getItem("hikariBio") || "Explorando Hikari Play.",
+      bio: localStorage.getItem("hikariBio") || t("chat.default_exploring_bio"),
       tags: parsedTags
     };
   }
@@ -760,7 +780,7 @@
     const friends = JSON.parse(localStorage.getItem("hikariFriendUsers") || "[]");
 
     if (!friends.length) {
-      bar.innerHTML = `<span class="friends-empty-hint">Busca por @usuario arriba o agrega amigos desde su perfil para hablar al privado.</span>`;
+      bar.innerHTML = `<span class="friends-empty-hint">${escapeHTML(t("chat.friends_empty_hint"))}</span>`;
       return;
     }
 
@@ -785,16 +805,16 @@
 
     if (activePrivateUserKey) {
       const peer = getUserProfileData(activePrivateUserKey);
-      titleEl.textContent = `Privado · ${peer.fullname}`;
+      titleEl.textContent = t("chat.private_room_prefix").replace("{name}", peer.fullname);
       iconEl.className = "fas fa-paper-plane";
       backBtn.style.display = "inline-flex";
-      inputEl.placeholder = `Mensaje privado para ${peer.fullname}...`;
+      inputEl.placeholder = t("chat.private_input_placeholder").replace("{name}", peer.fullname);
       photoBtn.classList.add("show");
     } else {
-      titleEl.textContent = "Chat Global";
+      titleEl.textContent = t("chat.global_room");
       iconEl.className = "fas fa-comments";
       backBtn.style.display = "none";
-      inputEl.placeholder = "Escribe un mensaje o emoji...";
+      inputEl.placeholder = t("chat.input_placeholder");
       photoBtn.classList.remove("show");
       if (activePickerTab === "stickers" || activePickerTab === "gifs") {
         activePickerTab = "emojis";
@@ -808,13 +828,13 @@
 
   function renderMessageContent(m) {
     if (m.type === "photo" && m.photoData) {
-      return `<img src="${m.photoData}" class="msg-photo" alt="Foto enviada">`;
+      return `<img src="${m.photoData}" class="msg-photo" alt="${escapeHTML(t("chat.sent_photo_alt"))}">`;
     }
     if (m.type === "sticker" && m.sticker) {
       return `<span class="msg-sticker">${escapeHTML(m.sticker)}</span>`;
     }
     if (m.type === "gif" && m.gifId) {
-      const gifObj = PRIVATE_GIFS.find(item => item.id === m.gifId);
+      const gifObj = getPrivateGifs().find(item => item.id === m.gifId);
       if (gifObj) {
         return `<img src="${gifObj.url}" class="msg-gif" alt="${escapeHTML(gifObj.label)}">`;
       }
@@ -869,7 +889,7 @@
     return {
       id: Date.now(),
       userKey: "currentUser",
-      fullname: localStorage.getItem("hikariFullname") || "Usuario Hikari",
+      fullname: localStorage.getItem("hikariFullname") || t("chat.default_hikari_user"),
       username: localStorage.getItem("hikariUsername") || "usuario",
       avatar: localStorage.getItem("hikariAvatar") || "img/Logo.png",
       time: getCurrentTimeStr(),
@@ -923,7 +943,7 @@
 
   function sendPrivateGif(gifId) {
     if (!activePrivateUserKey) return;
-    const gifObj = PRIVATE_GIFS.find(item => item.id === gifId);
+    const gifObj = getPrivateGifs().find(item => item.id === gifId);
     if (!gifObj) return;
 
     savePrivateMessage(activePrivateUserKey, {
@@ -941,7 +961,7 @@
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      updateModerationUI("Solo se permiten archivos de imagen en el chat privado.");
+      updateModerationUI(t("chat.private_image_only"));
       e.target.value = "";
       return;
     }
@@ -983,12 +1003,12 @@
     const btnLike = document.getElementById("btnLikeUser");
     const labelLike = document.getElementById("labelLikeUser");
     btnLike.classList.toggle("active-like", isLiked);
-    labelLike.textContent = isLiked ? "Te gusta" : "Me gusta";
+    labelLike.textContent = isLiked ? t("chat.liked_btn") : t("chat.like_btn");
 
     const btnFriend = document.getElementById("btnFriendUser");
     const labelFriend = document.getElementById("labelFriendUser");
     btnFriend.classList.toggle("active-friend", isFriend);
-    labelFriend.textContent = isFriend ? "Amigo" : "Agregar";
+    labelFriend.textContent = isFriend ? t("chat.friend_btn") : t("chat.add_friend_btn");
   }
 
   function openUserCard(userKey) {
@@ -1007,7 +1027,7 @@
 
     const tagsEl = document.getElementById("miniTags");
     tagsEl.innerHTML = u.tags.length
-      ? u.tags.map(t => `<span class="mini-tag">${escapeHTML(t)}</span>`).join('')
+      ? u.tags.map(tag => `<span class="mini-tag">${escapeHTML(tag)}</span>`).join('')
       : `<span class="mini-tag">Hikari Play</span>`;
 
     refreshActionButtonsState(userKey);
@@ -1070,7 +1090,17 @@
     }
   });
 
+  window.addEventListener("storage", (e) => {
+    if (e.key === "hikariAppLang") {
+      if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+      renderMessages();
+      renderUserSearchResults();
+      if (activeModalUserKey) openUserCard(activeModalUserKey);
+    }
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
+    if (window.HikariI18n) window.HikariI18n.apply();
     getReportsMap();
     renderMessages();
     moderationInterval = setInterval(() => {

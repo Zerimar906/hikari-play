@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta content='IE=edge' http-equiv='X-UA-Compatible' />
 <meta content='max-image-preview:large' name='robots' />
-<title>Radio - Hikari Play</title>
+<title data-i18n="radio.page_title">Radio - Hikari Play</title>
 
 <script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@
                 <li class='br'>
                   <a class='a' href='index.html' itemprop='url'>
                     <span class="iconify" data-icon="entypo:home" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Home</span>
+                    <span class='n' itemprop='name' data-i18n="nav.home">Home</span>
                   </a>
                 </li>
                 <li class='br'>
@@ -115,43 +115,43 @@
                         <path d="M31.535,56c0,0,2.326,0,2.465,0c8.175,0,14.927-5.902,15.875-13.535L54.61,41.2l4-1.06v-4v-7.48 c0-13.46-11.35-24.41-25.3-24.41c-0.52,0-4.68,0-4.68,0C15.26,4.25,4.39,15.2,4.39,28.66v11.21l10.777,2.875 C16.259,50.217,23.173,56,31.535,56z M34,52c-6.608,0-11.986-5.062-12-11.289l0.74-8.604l7.662,3.831l0.899-4.096l8.604,8.479 l1.658-8.972l4.43,9.698C45.791,47.119,40.489,52,34,52z M12.05,28.66c0-11.25,9.54-20.41,21.26-20.41 c11.72,0,21.25,9.16,21.25,20.41v8.553l-5.276,1.409l-9.349-20.471L37.344,32.18l-8.396-8.271l-1.351,6.154l-8.338-4.169 l-1.082,12.588L12.05,36.85V28.66z"/>
                       </svg>
                     </span>
-                    <span>Anime</span>
+                    <span data-i18n="nav.anime">Anime</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='doramas.html' itemprop='url'>
                     <span class="iconify" data-icon="mdi:heart-box-outline" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Doramas</span>
+                    <span class='n' itemprop='name' data-i18n="nav.doramas">Doramas</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='peliculas.html' itemprop='url'>
                     <span class="iconify" data-icon="bx:bxs-film" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Películas</span>
+                    <span class='n' itemprop='name' data-i18n="nav.movies">Películas</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='series.html' itemprop='url'>
                     <span class="iconify" data-icon="ic:outline-live-tv" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Series</span>
+                    <span class='n' itemprop='name' data-i18n="nav.series">Series</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='chat.html' itemprop='url'>
                     <span class="iconify" data-icon="ep:chat-dot-round" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Chat</span>
+                    <span class='n' itemprop='name' data-i18n="nav.chat">Chat</span>
                   </a>
                 </li>
                 <li class='br active'>
                   <a class='a active' href='radio.html' aria-current='page' itemprop='url'>
                     <span class="iconify" data-icon="ion:radio-sharp" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Radio</span>
+                    <span class='n' itemprop='name' data-i18n="nav.radio">Radio</span>
                   </a>
                 </li>
                 <li class='br'>
                   <a class='a' href='aviso-de-privacidad.html' itemprop='url'>
                     <span class="iconify" data-icon="ic:baseline-privacy-tip" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name'>Aviso de privacidad</span>
+                    <span class='n' itemprop='name' data-i18n="nav.privacy">Aviso de privacidad</span>
                   </a>
                 </li>
               </ul>
@@ -167,10 +167,10 @@
         <div class="radio-title-group">
           <h2>
             <span class="iconify" data-icon="ion:radio-sharp" data-width="26" data-height="26" style="color:#6b5ce7;"></span>
-            Hikari Radio
-            <span class="station-badge-pill">Audiomack Playlists</span>
+            <span data-i18n="radio.brand_title">Hikari Radio</span>
+            <span class="station-badge-pill" data-i18n="radio.badge_pill">Audiomack Playlists</span>
           </h2>
-          <p>Reproduce tus playlists y álbumes de Audiomack desde Hikari Play.</p>
+          <p data-i18n="radio.subtitle">Reproduce tus playlists y álbumes de Audiomack desde Hikari Play.</p>
         </div>
       </div>
 
@@ -184,24 +184,25 @@
               scrolling="no"
               frameborder="0"
               allow="autoplay; encrypted-media"
+              data-i18n-title="radio.player_title"
               title="Reproductor Audiomack"
               style="display:none;">
             </iframe>
 
             <div class="screen-placeholder" id="screenPlaceholder">
               <span class="iconify" data-icon="mdi:music-note" data-width="34" data-height="34" style="color:#8b7cff;"></span>
-              <span id="placeholderText">Selecciona o reproduce una playlist de Audiomack</span>
+              <span id="placeholderText" data-i18n="radio.placeholder">Selecciona o reproduce una playlist de Audiomack</span>
             </div>
           </div>
 
           <div class="side-panel-box">
             <div class="side-controls-row">
-              <button class="btn-radio primary" type="button" onclick="playPrevStation()" title="Anterior">
+              <button class="btn-radio primary" type="button" onclick="playPrevStation()" data-i18n-title="radio.prev_title" title="Anterior">
                 <span class="iconify" data-icon="mdi:skip-previous" data-width="19" data-height="19"></span>
-                <span>Atrás</span>
+                <span data-i18n="radio.prev">Atrás</span>
               </button>
-              <button class="btn-radio primary" type="button" onclick="playNextStation()" title="Siguiente">
-                <span>Siguiente</span>
+              <button class="btn-radio primary" type="button" onclick="playNextStation()" data-i18n-title="radio.next_title" title="Siguiente">
+                <span data-i18n="radio.next">Siguiente</span>
                 <span class="iconify" data-icon="mdi:skip-next" data-width="19" data-height="19"></span>
               </button>
             </div>
@@ -215,15 +216,15 @@
       <div class="panel-card">
         <h3>
           <span class="iconify" data-icon="mdi:playlist-plus" data-width="22" data-height="22" style="color:#fbbf24;"></span>
-          Agregar Playlist o Canción de Audiomack
+          <span data-i18n="radio.add_heading">Agregar Playlist o Canción de Audiomack</span>
         </h3>
-        <p>Pega el enlace de cualquier playlist, álbum o canción de <a class="audiomack-inline-link" href="https://audiomack.com/" target="_blank" rel="noopener noreferrer">Audiomack</a> para reproducirla y guardarla en tu lista.</p>
+        <p data-i18n="radio.add_desc">Pega el enlace de cualquier playlist, álbum o canción de Audiomack para reproducirla y guardarla en tu lista.</p>
         <form class="am-form" id="audiomackForm">
-          <input type="text" id="amTitleInput" class="radio-input" placeholder="Nombre de la playlist (opcional)">
-          <input type="url" id="amUrlInput" class="radio-input" placeholder="https://audiomack.com/usuario/playlist/nombre" required>
+          <input type="text" id="amTitleInput" class="radio-input" data-i18n-placeholder="radio.title_placeholder" placeholder="Nombre de la playlist (opcional)">
+          <input type="url" id="amUrlInput" class="radio-input" data-i18n-placeholder="radio.url_placeholder" placeholder="https://audiomack.com/usuario/playlist/nombre" required>
           <button type="submit" class="btn-radio primary">
             <span class="iconify" data-icon="mdi:play-circle" data-width="19" data-height="19"></span>
-            Reproducir y Guardar
+            <span data-i18n="radio.play_and_save">Reproducir y Guardar</span>
           </button>
         </form>
         <div id="amFeedback" class="form-feedback"></div>
@@ -231,19 +232,24 @@
 
       <!-- Playlists Guardadas por el usuario -->
       <div class="section-bar">
-        <h3>Mis Playlists Guardadas</h3>
+        <h3 data-i18n="radio.saved_heading">Mis Playlists Guardadas</h3>
       </div>
       <div id="userStationsContainer"></div>
 
       <!-- Playlists Fijas configuradas en el código -->
       <div class="section-bar">
-        <h3>Playlists de Audiomack</h3>
+        <h3 data-i18n="radio.preset_heading">Playlists de Audiomack</h3>
       </div>
       <div id="presetPlaylistsContainer"></div>
     </div>
   </div>
 </div>
 
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/guia.js"></script>
+<script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
 <script>
   // =========================================================================
   // PEGA AQUÍ TUS URLS DE PLAYLISTS DE AUDIOMACK
@@ -265,6 +271,10 @@
 
   const amFrame = document.getElementById('audiomackFrame');
   const placeholderEl = document.getElementById('screenPlaceholder');
+
+  function t(key) {
+    return window.HikariI18n ? window.HikariI18n.t(key) : key;
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -317,8 +327,8 @@
         return {
           id: 'preset-' + idx,
           name: item.name || parsed.autoTitle,
-          badge: 'Playlist Fija',
-          desc: 'Playlist de Audiomack',
+          badge: t('radio.badge_preset'),
+          desc: t('radio.default_desc'),
           embedUrl: parsed.embedUrl,
           webUrl: parsed.webUrl,
           isPreset: true
@@ -338,14 +348,23 @@
     }
   }
 
+  function refreshPlayerStatusText() {
+    const statusEl = document.getElementById('playerStatus');
+    const placeholderTextEl = document.getElementById('placeholderText');
+    if (!currentStation) {
+      placeholderTextEl.textContent = t('radio.placeholder');
+      statusEl.textContent = '';
+      return;
+    }
+    placeholderTextEl.textContent = currentStation.name;
+    statusEl.textContent = isPlayingState
+      ? t('radio.status_loaded').replace('{name}', currentStation.name)
+      : '';
+  }
+
   function selectAndPlayStation(station, autoLoad = true) {
     if (!station) return;
     currentStation = station;
-
-    document.getElementById('placeholderText').textContent = station.name;
-    document.getElementById('playerStatus').textContent = autoLoad
-      ? `${station.name} — usa Play dentro del reproductor.`
-      : '';
 
     if (autoLoad) {
       amFrame.src = station.embedUrl;
@@ -355,6 +374,7 @@
       updatePlayingUI(false);
     }
 
+    refreshPlayerStatusText();
     renderUserStations();
     renderPresetStations();
   }
@@ -383,7 +403,7 @@
       amFrame.src = 'about:blank';
       currentStation = null;
       updatePlayingUI(false);
-      document.getElementById('placeholderText').textContent = 'Selecciona o reproduce una playlist de Audiomack';
+      refreshPlayerStatusText();
     }
     renderUserStations();
   }
@@ -391,12 +411,13 @@
   function renderUserStations() {
     const container = document.getElementById('userStationsContainer');
     if (!userStations.length) {
-      container.innerHTML = `<div class="empty-user-box">Aún no has guardado playlists. Pega una URL de Audiomack arriba para agregarla.</div>`;
+      container.innerHTML = `<div class="empty-user-box">${escapeHtml(t('radio.empty_saved'))}</div>`;
       return;
     }
 
     container.innerHTML = `<div class="stations-grid">` + userStations.map(st => {
       const active = currentStation && st.id === currentStation.id;
+      const actionLabel = active && isPlayingState ? t('radio.loaded') : t('radio.play');
       return `
         <div class="station-card ${active ? 'is-playing' : ''}" onclick='selectAndPlayStation(${JSON.stringify(st).replace(/'/g, "&#39;")}, true)'>
           <div class="station-top">
@@ -405,12 +426,12 @@
             </div>
             <div class="station-meta">
               <h4 class="station-name">${escapeHtml(st.name)}</h4>
-              <span class="station-lang">Guardada</span>
+              <span class="station-lang">${escapeHtml(t('radio.badge_saved'))}</span>
             </div>
           </div>
           <div class="station-actions">
-            <span>${active && isPlayingState ? 'Cargado' : 'Reproducir'}</span>
-            <button type="button" class="delete-btn" onclick="deleteUserStation(event, '${escapeHtml(st.id)}')">Eliminar</button>
+            <span>${escapeHtml(actionLabel)}</span>
+            <button type="button" class="delete-btn" onclick="deleteUserStation(event, '${escapeHtml(st.id)}')">${escapeHtml(t('radio.delete'))}</button>
           </div>
         </div>
       `;
@@ -422,12 +443,13 @@
     const presets = getBuiltPresetStations();
 
     if (!presets.length) {
-      container.innerHTML = `<div class="empty-user-box">No hay playlists fijas configuradas en el código aún. Puedes agregarlas en <code>presetPlaylists</code> o usar el formulario de arriba.</div>`;
+      container.innerHTML = `<div class="empty-user-box">${escapeHtml(t('radio.empty_presets'))}</div>`;
       return;
     }
 
     container.innerHTML = `<div class="stations-grid">` + presets.map(st => {
       const active = currentStation && st.id === currentStation.id;
+      const actionLabel = active && isPlayingState ? t('radio.loaded') : t('radio.play');
       return `
         <div class="station-card ${active ? 'is-playing' : ''}" onclick='selectAndPlayStation(${JSON.stringify(st).replace(/'/g, "&#39;")}, true)'>
           <div class="station-top">
@@ -436,11 +458,11 @@
             </div>
             <div class="station-meta">
               <h4 class="station-name">${escapeHtml(st.name)}</h4>
-              <span class="station-lang preset">Playlist</span>
+              <span class="station-lang preset">${escapeHtml(t('radio.badge_playlist'))}</span>
             </div>
           </div>
           <div class="station-actions">
-            <span>${active && isPlayingState ? 'Cargado' : 'Reproducir'}</span>
+            <span>${escapeHtml(actionLabel)}</span>
             <span class="iconify" data-icon="mdi:play-circle" data-width="20" data-height="20" style="color:#6ea0ff;"></span>
           </div>
         </div>
@@ -458,7 +480,7 @@
     if (!parsed) {
       feedback.style.display = 'block';
       feedback.style.color = '#fca5a5';
-      feedback.textContent = 'Enlace inválido. Usa un enlace de playlist, álbum o canción de audiomack.com.';
+      feedback.textContent = t('radio.invalid_url');
       return;
     }
 
@@ -466,8 +488,8 @@
     const newStation = {
       id: 'am-' + Date.now(),
       name: cleanTitle,
-      badge: 'Guardada',
-      desc: 'Playlist de Audiomack',
+      badge: t('radio.badge_saved'),
+      desc: t('radio.default_desc'),
       embedUrl: parsed.embedUrl,
       webUrl: parsed.webUrl
     };
@@ -479,18 +501,34 @@
     urlInput.value = '';
     feedback.style.display = 'block';
     feedback.style.color = '#6ee7b7';
-    feedback.textContent = `"${cleanTitle}" agregada y cargada.`;
+    feedback.textContent = t('radio.added_loaded').replace('{name}', cleanTitle);
 
     selectAndPlayStation(newStation, true);
   });
 
-  // Inicializar listas
-  renderUserStations();
-  renderPresetStations();
-  const initialList = [...userStations, ...getBuiltPresetStations()];
-  if (initialList.length > 0) {
-    selectAndPlayStation(initialList[0], false);
+  function renderAllRadioLists() {
+    refreshPlayerStatusText();
+    renderUserStations();
+    renderPresetStations();
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.HikariI18n) {
+      window.HikariI18n.apply();
+    }
+    renderAllRadioLists();
+    const initialList = [...userStations, ...getBuiltPresetStations()];
+    if (initialList.length > 0) {
+      selectAndPlayStation(initialList[0], false);
+    }
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'hikariAppLang') {
+      if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+      renderAllRadioLists();
+    }
+  });
 </script>
 
 <script>
@@ -502,9 +540,5 @@
     });
   }
 </script>
-<script src="./js/auth.js"></script>
-<script src="./js/no-zoom.js"></script>
-<script src="./js/guia.js"></script>
-<script src="./js/i18n.js"></script>
 </body>
 </html>

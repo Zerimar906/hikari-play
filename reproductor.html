@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">  
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Reproductor Social - Hikari Play</title>
+<title data-i18n="player.page_title">Reproductor Social - Hikari Play</title>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -31,22 +31,22 @@
   <!-- Barra Superior con los controles en la esquina derecha -->
   <div class="player-top-bar">
     <div class="episode-title">
-      <a href="index.html" title="Inicio"><i class="bi bi-chevron-left"></i></a>
+      <a href="index.html" data-i18n-title="player.home_title" title="Inicio"><i class="bi bi-chevron-left"></i></a>
       <span id="topEpisodeTitle">Estamos muertos T1 E4</span>
     </div>
 
     <div class="top-right-controls">
-      <button type="button" class="player-icon-btn" onclick="toggleQuickPrefs()" title="Ajustes de reproducción">
+      <button type="button" class="player-icon-btn" onclick="toggleQuickPrefs()" data-i18n-title="player.quick_prefs_title" title="Ajustes de reproducción">
         <i class="bi bi-sliders"></i>
       </button>
-      <button type="button" class="player-icon-btn" onclick="toggleComments()" title="Comentarios del episodio">
+      <button type="button" class="player-icon-btn" onclick="toggleComments()" data-i18n-title="player.comments_title" title="Comentarios del episodio">
         <i class="bi bi-chat-dots"></i>
         <span id="commentCountBadge" class="comment-badge">0</span>
       </button>
-      <button type="button" class="player-icon-btn" onclick="shareCurrentEpisode()" title="Compartir">
+      <button type="button" class="player-icon-btn" onclick="shareCurrentEpisode()" data-i18n-title="player.share_title" title="Compartir">
         <i class="bi bi-share-fill"></i>
       </button>
-      <a href="ajustes.html" class="player-icon-btn" title="Ir a Ajustes">
+      <a href="ajustes.html" class="player-icon-btn" data-i18n-title="player.go_settings_title" title="Ir a Ajustes">
         <i class="bi bi-gear"></i>
       </a>
     </div>
@@ -56,56 +56,56 @@
   <div id="quickPrefsDrawer" class="comments-drawer" style="z-index: 1001;">
     <div class="drawer-header">
       <span id="lblQuickPrefsTitle" data-i18n="player.quick_prefs">Ajustes del Reproductor</span>
-      <button type="button" class="close-drawer" onclick="toggleQuickPrefs()"><i class="bi bi-x"></i></button>
+      <button type="button" class="close-drawer" onclick="toggleQuickPrefs()" data-i18n-title="player.close" title="Cerrar"><i class="bi bi-x"></i></button>
     </div>
 
     <div style="padding: 14px; display: flex; flex-direction: column; gap: 12px; color: #fff; font-size: 0.88rem; overflow-y: auto;">
       <div>
-        <label for="repQuality" id="lblRepQuality" style="display:block; margin-bottom:4px; color:#aaa;">Calidad de video</label>
+        <label for="repQuality" id="lblRepQuality" style="display:block; margin-bottom:4px; color:#aaa;" data-i18n="player.quality">Calidad de video</label>
         <select id="repQuality" onchange="savePlayerPrefs()" style="width:100%; padding:8px; border-radius:8px; background:#18181c; color:#fff; border:1px solid rgba(255,255,255,0.15);">
-          <option value="Automática">Automática</option>
-          <option value="1080p (Full HD)">1080p (Full HD)</option>
-          <option value="720p (HD)">720p (HD)</option>
-          <option value="480p (Datos bajos)">480p (Datos bajos)</option>
+          <option value="Automática" data-i18n="player.qual_auto">Automática</option>
+          <option value="1080p (Full HD)" data-i18n="player.qual_1080">1080p (Full HD)</option>
+          <option value="720p (HD)" data-i18n="player.qual_720">720p (HD)</option>
+          <option value="480p (Datos bajos)" data-i18n="player.qual_480">480p (Datos bajos)</option>
         </select>
       </div>
 
       <div>
-        <label for="repAudio" id="lblRepAudio" style="display:block; margin-bottom:4px; color:#aaa;">Idioma de audio</label>
+        <label for="repAudio" id="lblRepAudio" style="display:block; margin-bottom:4px; color:#aaa;" data-i18n="player.audio">Idioma de audio</label>
         <select id="repAudio" onchange="savePlayerPrefs()" style="width:100%; padding:8px; border-radius:8px; background:#18181c; color:#fff; border:1px solid rgba(255,255,255,0.15);">
-          <option value="Japonés (Original)">Japonés (Original)</option>
-          <option value="Español Latino">Español Latino</option>
-          <option value="Español España">Español España</option>
-          <option value="Inglés">Inglés</option>
-          <option value="Coreano">Coreano</option>
+          <option value="Japonés (Original)" data-i18n="player.audio_jp">Japonés (Original)</option>
+          <option value="Español Latino" data-i18n="player.audio_es_lat">Español Latino</option>
+          <option value="Español España" data-i18n="player.audio_es_es">Español España</option>
+          <option value="Inglés" data-i18n="player.audio_en">Inglés</option>
+          <option value="Coreano" data-i18n="player.audio_ko">Coreano</option>
         </select>
       </div>
 
       <div>
-        <label for="repSubs" id="lblRepSubs" style="display:block; margin-bottom:4px; color:#aaa;">Subtítulos</label>
+        <label for="repSubs" id="lblRepSubs" style="display:block; margin-bottom:4px; color:#aaa;" data-i18n="player.subtitles">Subtítulos</label>
         <select id="repSubs" onchange="savePlayerPrefs()" style="width:100%; padding:8px; border-radius:8px; background:#18181c; color:#fff; border:1px solid rgba(255,255,255,0.15);">
-          <option value="Español">Español</option>
-          <option value="English">English</option>
-          <option value="Desactivados">Desactivados</option>
+          <option value="Español" data-i18n="player.sub_es">Español</option>
+          <option value="English" data-i18n="player.sub_en">English</option>
+          <option value="Desactivados" data-i18n="player.sub_off">Desactivados</option>
         </select>
       </div>
 
       <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:4px;">
-        <span id="lblRepAutoplay">Siguiente episodio automático</span>
+        <span id="lblRepAutoplay" data-i18n="player.autoplay">Siguiente episodio automático</span>
         <input type="checkbox" id="repAutoplay" onchange="savePlayerPrefs()">
       </label>
 
       <label style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <span id="lblRepDataSaver">Ahorro de red / datos</span>
+        <span id="lblRepDataSaver" data-i18n="player.data_saver">Ahorro de red / datos</span>
         <input type="checkbox" id="repDataSaver" onchange="savePlayerPrefs()">
       </label>
 
       <label style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <span id="lblRepEnergySaver">Modo ahorro de energía</span>
+        <span id="lblRepEnergySaver" data-i18n="player.energy_saver">Modo ahorro de energía</span>
         <input type="checkbox" id="repEnergySaver" onchange="savePlayerPrefs()">
       </label>
 
-      <button type="button" id="btnTestAutoplay" onclick="simulateNextEpisode()" style="margin-top:6px; padding:10px; border:none; border-radius:8px; background:#e50914; color:#fff; font-weight:700; cursor:pointer;">
+      <button type="button" id="btnTestAutoplay" onclick="simulateNextEpisode()" style="margin-top:6px; padding:10px; border:none; border-radius:8px; background:#e50914; color:#fff; font-weight:700; cursor:pointer;" data-i18n="player.test_autoplay">
         Probar fin de episodio (Autoplay)
       </button>
     </div>
@@ -115,14 +115,14 @@
   <div id="commentsDrawer" class="comments-drawer">
     <div class="drawer-header">
       <span id="lblCommentsHeader" data-i18n="player.comments">Comentarios del Episodio</span>
-      <button type="button" class="close-drawer" onclick="toggleComments()"><i class="bi bi-x"></i></button>
+      <button type="button" class="close-drawer" onclick="toggleComments()" data-i18n-title="player.close" title="Cerrar"><i class="bi bi-x"></i></button>
     </div>
 
     <div id="commentsList" class="comments-list"></div>
 
     <form class="comment-input-box" onsubmit="postComment(event)">
       <input type="text" id="commentInput" data-i18n-placeholder="player.comment_placeholder" placeholder="Comenta algo del capítulo..." maxlength="150" required>
-      <button type="submit"><i class="bi bi-send-fill"></i></button>
+      <button type="submit" data-i18n-title="player.send" title="Enviar"><i class="bi bi-send-fill"></i></button>
     </form>
   </div>
 </div>
@@ -130,7 +130,7 @@
 <!-- Modal de Tarjeta Flotante al tocar un usuario -->
 <div id="miniProfileModal" class="mini-profile-modal" onclick="closeMiniProfile(event)">
   <div class="mini-card" onclick="event.stopPropagation()">
-    <button type="button" class="mini-close" onclick="document.getElementById('miniProfileModal').classList.remove('show')"><i class="bi bi-x"></i></button>
+    <button type="button" class="mini-close" onclick="document.getElementById('miniProfileModal').classList.remove('show')" data-i18n-title="player.close" title="Cerrar"><i class="bi bi-x"></i></button>
     <div id="miniBanner" class="mini-banner"></div>
     <div class="mini-content">
       <img id="miniAvatar" class="mini-avatar" src="img/Logo.png" alt="Avatar de usuario">
@@ -139,9 +139,9 @@
       <div id="miniBio" class="mini-bio">-</div>
       <div id="miniTags" class="mini-tags"></div>
       <div class="mini-actions">
-        <button type="button" id="btnMiniFriend" class="mini-btn" onclick="toggleMiniReaction('friend')"><i class="bi bi-person-plus"></i> Amigo</button>
-        <button type="button" id="btnMiniLike" class="mini-btn" onclick="toggleMiniReaction('like')"><i class="bi bi-heart"></i> Like</button>
-        <button type="button" class="mini-btn primary" onclick="showToast('Chat privado disponible pronto')"><i class="bi bi-chat"></i> Chat</button>
+        <button type="button" id="btnMiniFriend" class="mini-btn" onclick="toggleMiniReaction('friend')"><i class="bi bi-person-plus"></i> <span data-i18n="player.friend">Amigo</span></button>
+        <button type="button" id="btnMiniLike" class="mini-btn" onclick="toggleMiniReaction('like')"><i class="bi bi-heart"></i> <span data-i18n="player.like">Like</span></button>
+        <button type="button" class="mini-btn primary" onclick="showToast(t('player.private_chat_soon'))"><i class="bi bi-chat"></i> <span data-i18n="player.chat">Chat</span></button>
       </div>
     </div>
   </div>
@@ -149,28 +149,35 @@
 
 <div id="playerToast" style="position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:rgba(18,18,22,0.95); color:#fff; padding:9px 16px; border-radius:999px; font-size:0.84rem; border:1px solid rgba(255,255,255,0.15); opacity:0; pointer-events:none; transition:opacity .2s; z-index:2000;"></div>
 
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/settings-sync.js"></script>
 <script src="./js/i18n.js"></script>
 <script>
+function t(key) {
+  return window.HikariI18n ? window.HikariI18n.t(key) : key;
+}
+
 const sampleUsers = {
   sakura_chan: {
     fullname: "Sakura Chan",
     username: "sakura_chan",
     avatar: "img/Logo.png",
-    bio: "Fan de series de supervivencia y anime.",
+    bioKey: "player.sample_sakura_bio",
     tags: ["Thriller", "Drama", "Anime"]
   },
   kenji_kun: {
     fullname: "Kenji Kun",
     username: "kenji_kun",
     avatar: "img/Logo.png",
-    bio: "Comentando cada episodio en Hikari Play.",
+    bioKey: "player.sample_kenji_bio",
     tags: ["Acción", "Series"]
   }
 };
 
 const defaultComments = [
-  { userKey: "sakura_chan", text: "¡Esa escena del pasillo estuvo cardíaca!" },
-  { userKey: "kenji_kun", text: "El mejor capítulo de la temporada sin duda." }
+  { userKey: "sakura_chan", textKey: "player.default_comment_1" },
+  { userKey: "kenji_kun", textKey: "player.default_comment_2" }
 ];
 
 const episodePlaylist = [
@@ -181,45 +188,6 @@ const episodePlaylist = [
 let currentEpIdx = 0;
 let activeMiniUserKey = null;
 
-const playerTexts = {
-  "Español": {
-    comments: "Comentarios del Episodio",
-    placeholder: "Comenta algo del capítulo...",
-    playing: "Reproduciendo",
-    repQuality: "Calidad de video",
-    repAudio: "Idioma de audio",
-    repSubs: "Subtítulos",
-    repAutoplay: "Siguiente episodio automático",
-    repDataSaver: "Ahorro de red / datos",
-    repEnergySaver: "Modo ahorro de energía",
-    testAutoplay: "Probar fin de episodio (Autoplay)"
-  },
-  "English": {
-    comments: "Episode Comments",
-    placeholder: "Comment on this episode...",
-    playing: "Now playing",
-    repQuality: "Video quality",
-    repAudio: "Audio language",
-    repSubs: "Subtitles",
-    repAutoplay: "Autoplay next episode",
-    repDataSaver: "Network / data saver",
-    repEnergySaver: "Battery saver mode",
-    testAutoplay: "Test end of episode (Autoplay)"
-  },
-  "日本語": {
-    comments: "エピソードのコメント",
-    placeholder: "エピソードの感想を書く...",
-    playing: "再生中",
-    repQuality: "画質",
-    repAudio: "音声言語",
-    repSubs: "字幕",
-    repAutoplay: "次のエピソードを自動再生",
-    repDataSaver: "通信データ節約",
-    repEnergySaver: "省電力モード",
-    testAutoplay: "エピソード終了テスト（自動再生）"
-  }
-};
-
 function getEpisodeCommentsKey() {
   const ep = episodePlaylist[currentEpIdx] || episodePlaylist[0];
   return "hikariComments_" + encodeURIComponent(ep.title);
@@ -228,11 +196,11 @@ function getEpisodeCommentsKey() {
 function getEpisodeComments() {
   try {
     const raw = localStorage.getItem(getEpisodeCommentsKey());
-    if (!raw) return [...defaultComments];
+    if (!raw) return defaultComments.map(item => ({ ...item }));
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [...defaultComments];
+    return Array.isArray(parsed) ? parsed : defaultComments.map(item => ({ ...item }));
   } catch {
-    return [...defaultComments];
+    return defaultComments.map(item => ({ ...item }));
   }
 }
 
@@ -254,10 +222,39 @@ function readAppSettings() {
   };
 }
 
+function formatQualityLabel(val) {
+  const map = {
+    "Automática": "player.qual_auto",
+    "1080p (Full HD)": "player.qual_1080",
+    "720p (HD)": "player.qual_720",
+    "480p (Datos bajos)": "player.qual_480"
+  };
+  return map[val] ? t(map[val]) : val;
+}
+
+function formatAudioLabel(val) {
+  const map = {
+    "Japonés (Original)": "player.audio_jp",
+    "Español Latino": "player.audio_es_lat",
+    "Español España": "player.audio_es_es",
+    "Inglés": "player.audio_en",
+    "Coreano": "player.audio_ko"
+  };
+  return map[val] ? t(map[val]) : val;
+}
+
+function formatSubLabel(val) {
+  const map = {
+    "Español": "player.sub_es",
+    "English": "player.sub_en",
+    "Desactivados": "player.sub_off"
+  };
+  return map[val] ? t(map[val]) : val;
+}
+
 function applyAllSettings() {
   const s = readAppSettings();
   const ep = episodePlaylist[currentEpIdx] || episodePlaylist[0];
-  const t = playerTexts[s.appLang] || playerTexts["Español"];
 
   if (window.HikariI18n) {
     window.HikariI18n.apply(s.appLang);
@@ -274,22 +271,18 @@ function applyAllSettings() {
   document.getElementById("repDataSaver").checked = s.dataSaver;
   document.getElementById("repEnergySaver").checked = s.energySaver;
 
-  document.getElementById("topEpisodeTitle").textContent = ep.title;
-  document.getElementById("simPlayingText").textContent = `${t.playing}: ${ep.title}`;
-  document.getElementById("simPrefsSummary").textContent =
-    `${s.videoQuality} · Audio: ${s.audioLang} · Sub: ${s.subLang} · Autoplay: ${s.autoplay ? "ON" : "OFF"}` +
-    (s.dataSaver ? " · Ahorro red" : "") +
-    (s.energySaver ? " · Ahorro energía" : "");
+  const qualityText = formatQualityLabel(s.videoQuality);
+  const audioText = formatAudioLabel(s.audioLang);
+  const subText = formatSubLabel(s.subLang);
+  const autoplayState = s.autoplay ? t("player.on") : t("player.off");
 
-  document.getElementById("lblCommentsHeader").textContent = t.comments;
-  document.getElementById("commentInput").placeholder = t.placeholder;
-  document.getElementById("lblRepQuality").textContent = t.repQuality;
-  document.getElementById("lblRepAudio").textContent = t.repAudio;
-  document.getElementById("lblRepSubs").textContent = t.repSubs;
-  document.getElementById("lblRepAutoplay").textContent = t.repAutoplay;
-  document.getElementById("lblRepDataSaver").textContent = t.repDataSaver;
-  document.getElementById("lblRepEnergySaver").textContent = t.repEnergySaver;
-  document.getElementById("btnTestAutoplay").textContent = t.testAutoplay;
+  document.getElementById("topEpisodeTitle").textContent = ep.title;
+  document.getElementById("simPlayingText").textContent = `${t("player.playing")}: ${ep.title}`;
+
+  let summary = `${qualityText} · ${t("player.summary_audio")}: ${audioText} · ${t("player.summary_sub")}: ${subText} · ${t("player.summary_autoplay")}: ${autoplayState}`;
+  if (s.dataSaver) summary += ` · ${t("player.summary_data_saver")}`;
+  if (s.energySaver) summary += ` · ${t("player.summary_energy_saver")}`;
+  document.getElementById("simPrefsSummary").textContent = summary;
 
   const video = document.getElementById("mainVideo");
   const placeholder = document.getElementById("videoPlaceholder");
@@ -320,6 +313,9 @@ function applyAllSettings() {
   }
 
   renderComments();
+  if (activeMiniUserKey && document.getElementById("miniProfileModal").classList.contains("show")) {
+    openUserCard(activeMiniUserKey);
+  }
 }
 
 function savePlayerPrefs() {
@@ -330,21 +326,21 @@ function savePlayerPrefs() {
   localStorage.setItem("hikariDataSaver", String(document.getElementById("repDataSaver").checked));
   localStorage.setItem("hikariEnergySaver", String(document.getElementById("repEnergySaver").checked));
   applyAllSettings();
-  showToast("Ajustes sincronizados");
+  showToast(t("player.settings_synced"));
 }
 
 function simulateNextEpisode() {
   const s = readAppSettings();
   if (!s.autoplay) {
-    showToast("Siguiente episodio automático está desactivado en Ajustes");
+    showToast(t("player.autoplay_disabled"));
     return;
   }
   if (currentEpIdx + 1 < episodePlaylist.length) {
     currentEpIdx += 1;
     applyAllSettings();
-    showToast(`Autoplay: ${episodePlaylist[currentEpIdx].title}`);
+    showToast(`${t("player.summary_autoplay")}: ${episodePlaylist[currentEpIdx].title}`);
   } else {
-    showToast("Fin de la lista de episodios");
+    showToast(t("player.end_of_playlist"));
   }
 }
 
@@ -360,9 +356,11 @@ function toggleComments() {
 
 function shareCurrentEpisode() {
   const ep = episodePlaylist[currentEpIdx] || episodePlaylist[0];
-  const msg = `Viendo ${ep.title} en Hikari Play`;
+  const msg = t("player.share_msg").replace("{title}", ep.title);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(msg).then(() => showToast("Enlace copiado")).catch(() => showToast(msg));
+    navigator.clipboard.writeText(msg)
+      .then(() => showToast(t("player.link_copied")))
+      .catch(() => showToast(msg));
   } else {
     showToast(msg);
   }
@@ -379,13 +377,17 @@ function getStoredLikes() {
 
 function getUserProfile(userKey) {
   if (sampleUsers[userKey]) {
-    return sampleUsers[userKey];
+    const base = sampleUsers[userKey];
+    return {
+      ...base,
+      bio: base.bioKey ? t(base.bioKey) : (base.bio || "")
+    };
   }
   return {
-    fullname: localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername") || "Tú",
+    fullname: localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername") || t("player.you"),
     username: localStorage.getItem("hikariUsername") || "usuario",
     avatar: localStorage.getItem("hikariAvatar") || "img/Logo.png",
-    bio: localStorage.getItem("hikariBio") || "Miembro de Hikari Play.",
+    bio: localStorage.getItem("hikariBio") || t("player.default_member_bio"),
     tags: getStoredLikes()
   };
 }
@@ -397,12 +399,13 @@ function renderComments() {
   const comments = getEpisodeComments();
   list.innerHTML = comments.map(c => {
     const u = getUserProfile(c.userKey);
+    const commentBody = c.textKey ? t(c.textKey) : (c.text || "");
     return `
       <div class="comment-item">
-        <img src="${u.avatar}" class="comment-avatar" alt="${escapeHtml(u.fullname)}" onclick="openUserCard('${escapeHtml(c.userKey)}')">
+        <img src="${escapeHtml(u.avatar)}" class="comment-avatar" alt="${escapeHtml(u.fullname)}" onclick="openUserCard('${escapeHtml(c.userKey)}')">
         <div class="comment-body">
           <span class="comment-user" onclick="openUserCard('${escapeHtml(c.userKey)}')">${escapeHtml(u.fullname)}</span>
-          <div class="comment-text">${escapeHtml(c.text)}</div>
+          <div class="comment-text">${escapeHtml(commentBody)}</div>
         </div>
       </div>
     `;
@@ -419,7 +422,7 @@ function postComment(e) {
   if (!text) return;
 
   const comments = getEpisodeComments();
-  comments.push({ userKey: "currentUser", text: text });
+  comments.push({ userKey: "currentUser", text });
   saveEpisodeComments(comments);
 
   input.value = "";
@@ -461,7 +464,7 @@ function openUserCard(userKey) {
   document.getElementById("miniUser").textContent = "@" + u.username;
   document.getElementById("miniAvatar").src = u.avatar;
   document.getElementById("miniBio").textContent = u.bio;
-  document.getElementById("miniTags").innerHTML = u.tags.map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("");
+  document.getElementById("miniTags").innerHTML = u.tags.map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join("");
 
   syncMiniReactionButtons(userKey);
   document.getElementById("miniProfileModal").classList.add("show");
@@ -511,9 +514,5 @@ window.addEventListener("storage", applyAllSettings);
     });
   }
 </script>
-<script src="./js/auth.js"></script>
-<script src="./js/no-zoom.js"></script>
-<script src="./js/settings-sync.js"></script>
-<script src="./js/i18n.js"></script>
 </body>
 </html>

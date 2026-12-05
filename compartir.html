@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Compartir Hikari Play</title>
+<title data-i18n="share.page_title">Compartir Hikari Play</title>
 <link rel="icon" href="./img/Logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -19,21 +19,21 @@
     <a href="index.html" class="header-icon-btn" aria-label="Cerrar">
       <i class="fas fa-times"></i>
     </a>
-    <h1 class="header-title">Compartir la app</h1>
+    <h1 class="header-title" data-i18n="share.header_title">Compartir la app</h1>
   </header>
 
   <main class="share-main">
     <section class="promo-card">
       <div class="promo-badge">
-        <i class="fas fa-sparkles"></i> Invita a tus amigos
+        <i class="fas fa-sparkles"></i> <span data-i18n="share.badge">Invita a tus amigos</span>
       </div>
 
       <div class="logo-ring">
         <img src="img/Logo.png" alt="Hikari Play">
       </div>
 
-      <h2 class="promo-title">Disfruta <span>Hikari Play</span> en compañía</h2>
-      <p class="promo-desc">
+      <h2 class="promo-title"><span data-i18n="share.promo_prefix">Disfruta</span> <span>Hikari Play</span> <span data-i18n="share.promo_suffix">en compañía</span></h2>
+      <p class="promo-desc" data-i18n="share.promo_desc">
         Comparte el enlace directo para que tus amigos entren y exploren animes, series y películas contigo.
       </p>
 
@@ -41,21 +41,21 @@
     </section>
 
     <section class="actions-section">
-      <div class="actions-label">Compartir mediante</div>
+      <div class="actions-label" data-i18n="share.actions_label">Compartir mediante</div>
 
       <div class="actions-grid">
         <button type="button" class="action-item" onclick="shareViaApps()">
           <span class="action-circle circle-apps">
             <i class="fas fa-share-nodes"></i>
           </span>
-          <span class="action-text">Apps</span>
+          <span class="action-text" data-i18n="share.apps">Apps</span>
         </button>
 
         <button type="button" class="action-item" onclick="copyShareLink()">
           <span class="action-circle circle-copy">
             <i class="fas fa-link"></i>
           </span>
-          <span class="action-text">Copiar link</span>
+          <span class="action-text" data-i18n="share.copy_link">Copiar link</span>
         </button>
       </div>
     </section>
@@ -63,22 +63,32 @@
 
   <div id="toastMsg" class="toast-msg"></div>
 
+  <script src="./js/no-zoom.js"></script>
+  <script src="./js/settings-sync.js"></script>
+  <script src="./js/i18n.js"></script>
   <script>
     const SHARE_URL = "https://zerimar906.github.io/hikari-play/";
     const SHARE_TITLE = "Hikari Play";
-    const SHARE_TEXT = "Mira animes, series y películas en Hikari Play:";
+
+    function t(key) {
+      return window.HikariI18n ? window.HikariI18n.t(key) : key;
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       const box = document.getElementById("shareUrlBox");
       if (box) box.textContent = SHARE_URL;
+      if (window.HikariI18n) {
+        window.HikariI18n.apply();
+      }
     });
 
     async function shareViaApps() {
+      const shareText = t("share.share_text");
       if (navigator.share) {
         try {
           await navigator.share({
             title: SHARE_TITLE,
-            text: SHARE_TEXT,
+            text: shareText,
             url: SHARE_URL
           });
         } catch (err) {
@@ -86,12 +96,12 @@
         }
       } else {
         // Respaldo si el navegador de escritorio no tiene menú nativo de apps
-        copyShareLink();
-        showToast("Tu navegador no soporta menú de apps; enlace copiado");
+        await copyShareLink(false);
+        showToast(t("share.no_native_share"));
       }
     }
 
-    async function copyShareLink() {
+    async function copyShareLink(notifySuccess = true) {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(SHARE_URL);
@@ -103,9 +113,11 @@
           document.execCommand("copy");
           document.body.removeChild(tempInput);
         }
-        showToast("Enlace copiado al portapapeles");
+        if (notifySuccess) {
+          showToast(t("share.copied"));
+        }
       } catch {
-        showToast("No se pudo copiar el enlace");
+        showToast(t("share.copy_error"));
       }
     }
 
@@ -119,8 +131,5 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
   </script>
-  <script src="./js/no-zoom.js"></script>
-  <script src="./js/settings-sync.js"></script>
-  <script src="./js/i18n.js"></script>
 </body>
 </html>
