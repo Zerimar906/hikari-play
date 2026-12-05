@@ -377,6 +377,7 @@ function toggleMode(e) {
 function redirectToOfficialOAuth(provider) {
   const config = OAUTH_CONFIG[provider];
   sessionStorage.setItem("pendingOAuthProvider", provider);
+  localStorage.setItem("hikariPendingOAuthProvider", provider);
 
   const encodedRedirect = encodeURIComponent(GITHUB_REDIRECT_URI);
   const targetUrl = `${config.authUrl}?client_id=${config.clientId}&redirect_uri=${encodedRedirect}&response_type=${config.responseType}&scope=${encodeURIComponent(config.scope)}`;
@@ -385,29 +386,25 @@ function redirectToOfficialOAuth(provider) {
 }
 
 window.addEventListener("DOMContentLoaded", async () => {
-  const hash = window.location.hash;
-  const search = window.location.search;
+  const hash = window.location.hash || "";
+  const search = window.location.search || "";
   const urlParams = new URLSearchParams(search);
-  const pendingProvider = sessionStorage.getItem("pendingOAuthProvider");
-  const hasOAuthCallback = Boolean(pendingProvider && (hash.includes("access_token=") || search.includes("code=")));
 
-  // Si ya hay sesión iniciada y no venimos de un callback OAuth ni de restablecer contraseña, ir a index.html
-  if (localStorage.getItem("hikariUserLoggedIn") === "true" && !hasOAuthCallback && urlParams.get("reset") !== "1") {
-    window.location.replace("index.html");
-    return;
+  let pendingProvider =
+    sessionStorage.getItem("pendingOAuthProvider") ||
+    localStorage.getItem("hikariPendingOAuthProvider") ||
+    "";
+
+  const hasTokenInHash = hash.includes("access_token=");
+  const hasCodeInSearch = search.includes("code=");
+
+  if (!pendingProvider && hasTokenInHash) {
+    pendingProvider = "Google";
+  } else if (!pendingProvider && hasCodeInSearch) {
+    pendingProvider = "GitHub";
   }
 
-  // Asegurar que el correo quede vacío si no hay sesión activa ni correo en enlace de restablecimiento
-  if (urlParams.get("reset") !== "1") {
-    const savedEmail = (localStorage.getItem("hikariCurrentEmail") || "").trim();
-    if (!savedEmail) {
-      document.getElementById("email").value = "";
-    }
-  }
-
-  if (urlParams.get("mode") === "login" && isRegistering) {
-    toggleMode();
-  }
+  const hasOAuthCallback = Boolean(pendingProvider && (hasTokenInHash || hasCodeInSearch));
 
   if (urlParams.get("reset") === "1") {
     const emailFromLink = urlParams.get("email") || "";
@@ -419,16 +416,31 @@ window.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  if (hasOAuthCallback) {
-    sessionStorage.removeItem("pendingOAuthProvider");
+  if (!hasOAuthCallback && localStorage.getItem("hikariUserLoggedIn") === "true") {
+    window.location.replace("index.html");
+    return;
+  }
 
+  const savedEmail = (localStorage.getItem("hikariCurrentEmail") || "").trim();
+  if (!savedEmail) {
+    document.getElementById("email").value = "";
+  }
+
+  if (urlParams.get("mode") === "login" && isRegistering) {
+    toggleMode();
+  }
+
+  if (hasOAuthCallback) {
     let accessToken = "";
-    if (hash.includes("access_token=")) {
-      const params = new URLSearchParams(hash.substring(1));
-      accessToken = params.get("access_token");
+    if (hasTokenInHash) {
+      const cleanHash = hash.startsWith("#") ? hash.substring(1) : hash;
+      const params = new URLSearchParams(cleanHash);
+      accessToken = params.get("access_token") || "";
     }
 
-    window.history.replaceState({}, document.title, window.location.pathname);
+    sessionStorage.removeItem("pendingOAuthProvider");
+    localStorage.removeItem("hikariPendingOAuthProvider");
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
 
     let realEmail = "";
     let realUsername = "";
@@ -444,7 +456,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         if (googleUser && googleUser.email) {
           realEmail = googleUser.email.toLowerCase();
-          realUsername = googleUser.email.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "");
+          realUsername = googleUser.email.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "") || "usuario_google";
           realFullname = googleUser.name || "Usuario Google";
           if (googleUser.picture) {
             realAvatar = googleUser.picture;
@@ -463,7 +475,7 @@ window.addEventListener("DOMContentLoaded", async () => {
         const discordUser = await res.json();
 
         if (discordUser && discordUser.id) {
-          realUsername = discordUser.username.toLowerCase().replace(/[^a-z0-9_]/g, "");
+          realUsername = discordUser.username.toLowerCase().replace(/[^a-z0-9_]/g, "") || "usuario_discord";
           realEmail = discordUser.email ? discordUser.email.toLowerCase() : `${realUsername}_discord@oauth.local`;
           realFullname = discordUser.global_name || discordUser.username;
           if (discordUser.avatar) {
@@ -475,7 +487,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
-    if (pendingProvider === "GitHub" && search.includes("code=")) {
+    if (pendingProvider === "GitHub" && hasCodeInSearch) {
       realUsername = "gh_user_" + Math.floor(Math.random() * 9000 + 1000);
       realEmail = `${realUsername}@github.oauth.local`;
       realFullname = "Usuario GitHub";
