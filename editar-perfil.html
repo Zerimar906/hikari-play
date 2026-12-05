@@ -339,6 +339,13 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPills();
 });
 
+window.addEventListener("hikari:lang-changed", () => {
+  if (window.HikariI18n) window.HikariI18n.apply();
+  refreshDeleteModalDescription();
+  renderDropdown();
+  renderPills();
+});
+
 function toggleSecurityPanel(panelId) {
   ["changeEmailPanel", "changePasswordPanel"].forEach(id => {
     const panel = document.getElementById(id);

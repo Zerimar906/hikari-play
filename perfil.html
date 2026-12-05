@@ -190,6 +190,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   await syncCloudProfileIntoView();
 });
 
+window.addEventListener("hikari:lang-changed", () => {
+  if (window.HikariI18n) window.HikariI18n.apply();
+  renderProfileFromStorage();
+});
+
 window.addEventListener("storage", (e) => {
   if (e.key === "hikariAppLang") {
     if (window.HikariI18n) window.HikariI18n.apply(e.newValue);

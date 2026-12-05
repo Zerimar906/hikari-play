@@ -398,6 +398,11 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+window.addEventListener("hikari:lang-changed", () => {
+  if (window.HikariI18n) window.HikariI18n.apply();
+  syncModeTexts();
+});
+
 window.addEventListener("storage", (e) => {
   if (e.key === "hikariAppLang") {
     if (window.HikariI18n) window.HikariI18n.apply(e.newValue);

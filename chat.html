@@ -102,7 +102,7 @@
                 <li class='br'>
                   <a class='a' href='index.html' itemprop='url'>
                     <span class="iconify" data-icon="entypo:home" data-width="24" data-height="24"></span>
-                    <span class='n' itemprop='name' data-i18n="nav.home">Home</span>
+                    <span class='n' itemprop='name' data-i18n="nav.home">Inicio</span>
                   </a>
                 </li>
                 <li class='br'>
@@ -1088,6 +1088,13 @@
     if (isPickerOpen && !popover.contains(e.target) && !toggleBtn.contains(e.target)) {
       closeWaPicker();
     }
+  });
+
+  window.addEventListener("hikari:lang-changed", () => {
+    if (window.HikariI18n) window.HikariI18n.apply();
+    renderMessages();
+    renderUserSearchResults();
+    if (activeModalUserKey) openUserCard(activeModalUserKey);
   });
 
   window.addEventListener("storage", (e) => {

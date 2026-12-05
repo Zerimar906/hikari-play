@@ -241,6 +241,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function refreshSearchLanguage() {
+      if (window.HikariI18n) {
+        window.HikariI18n.apply();
+      }
+      filtrarAnime();
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const wrap = document.getElementById("genreDropdownWrap");
       const trigger = document.getElementById("genreTrigger");
@@ -274,16 +281,14 @@
         document.getElementById("myInput").value = qParam;
       }
 
-      if (window.HikariI18n) {
-        window.HikariI18n.apply();
-      }
-      filtrarAnime();
+      refreshSearchLanguage();
     });
 
+    window.addEventListener("hikari:lang-changed", refreshSearchLanguage);
+    window.addEventListener("pageshow", refreshSearchLanguage);
     window.addEventListener("storage", (e) => {
       if (e.key === "hikariAppLang") {
-        if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
-        filtrarAnime();
+        refreshSearchLanguage();
       }
     });
   </script>
