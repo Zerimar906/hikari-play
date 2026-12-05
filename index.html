@@ -39,34 +39,6 @@
 </script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
 
-<!-- Intro propia estilo Netflix - Hikari Play (3 segundos cada vez que se abre) -->
-<div id="hpIntro" class="hp-intro" aria-hidden="true">
-  <img src="./img/Logo3.png" alt="Hikari Play" class="hp-intro-logo" decoding="sync">
-  <div class="hp-intro-line"></div>
-</div>
-
-<script>
-(function initAnimatedIntro() {
-  const intro = document.getElementById("hpIntro");
-  if (!intro) return;
-
-  let closed = false;
-  function finishIntro() {
-    if (closed) return;
-    closed = true;
-    intro.classList.add("is-out");
-    setTimeout(() => {
-      if (intro && intro.parentNode) {
-        intro.remove();
-      }
-    }, 580);
-  }
-
-  // Duración total visible de la intro antes de desvanecerse (3200 ms = 3.2 s)
-  setTimeout(finishIntro, 3200);
-})();
-</script>
-
 <input class='prfI hidden' id='offPrf' type='checkbox' />
 <input class='navI hidden' id='offNav' type='checkbox' />
 
@@ -316,5 +288,6 @@
 <script src="./js/auth.js"></script>
 <script src="./js/no-zoom.js"></script>
 <script src="./js/guia.js"></script>
+<script src="./js/intro.js"></script>
 </body>
 </html>
