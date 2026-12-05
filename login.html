@@ -513,13 +513,17 @@ window.addEventListener("DOMContentLoaded", async () => {
         email: realEmail,
         username: existingAccount.username || realUsername,
         fullname: existingAccount.fullname || realFullname,
-        avatar: existingAccount.avatar || realAvatar || DEFAULT_AVATAR
+        avatar: existingAccount.avatar || realAvatar || DEFAULT_AVATAR,
+        provider: existingAccount.provider || pendingProvider
       };
       applyProfileToLocalStorage(realEmail, mergedProfile);
+      localStorage.setItem("hikariUserLoggedIn", "true");
+      localStorage.setItem("hikariHasEnteredApp", "true");
+      localStorage.setItem("hikariAuthProvider", pendingProvider);
       await safeSaveCloudProfile(realEmail, mergedProfile);
 
       alert(`Bienvenido de nuevo. Sesión iniciada con ${pendingProvider}.`);
-      window.location.href = "index.html";
+      window.location.replace("index.html");
     } else {
       if (usernamesList.includes(realUsername)) {
         realUsername = realUsername + "_" + Math.floor(Math.random() * 999);
@@ -538,10 +542,13 @@ window.addEventListener("DOMContentLoaded", async () => {
       usernamesList.push(realUsername);
       localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
       applyProfileToLocalStorage(realEmail, newProfile);
+      localStorage.setItem("hikariUserLoggedIn", "true");
+      localStorage.setItem("hikariHasEnteredApp", "true");
+      localStorage.setItem("hikariAuthProvider", pendingProvider);
       await safeSaveCloudProfile(realEmail, newProfile);
 
       alert(`Cuenta vinculada con ${pendingProvider}. Completa tu perfil para terminar.`);
-      window.location.href = "editar-perfil.html";
+      window.location.replace("editar-perfil.html");
     }
   }
 });
@@ -612,13 +619,12 @@ document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { 
 
 <script>
   if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      navigator.serviceWorker.register('./js/sw.js')
-      .then((reg) => console.log("Service Worker registrado con éxito:", reg.scope))
-      .catch((err) => console.log("Error al registrar el Service Worker:", err));
-  });
-}
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./js/sw.js")
+        .then((reg) => console.log("Service Worker registrado con éxito:", reg.scope))
+        .catch((err) => console.log("Error al registrar el Service Worker:", err));
+    });
+  }
 </script>
 <script src="./js/auth.js"></script>
 <script src="./js/no-zoom.js"></script>
