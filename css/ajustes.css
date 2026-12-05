@@ -481,3 +481,16 @@ body.energy-saver * {
 .toast-msg.show {
   opacity: 1;
 }
+
+/*--------------------
+   Modo Ahorro de Energía
+   --------------------*/
+   
+body.energy-saver *,
+body.energy-saver *::before,
+body.energy-saver *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
