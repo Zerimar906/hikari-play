@@ -1,5 +1,5 @@
 /* =========================================================
-   Hikari Play - css/anime.css
+   Hikari Play - css/reproductor.css
    ========================================================= */
 
 *, *::before, *::after {
@@ -11,10 +11,9 @@
   margin: 0;
   padding: 0;
   font-family: 'PT Sans', 'Nunito', sans-serif;
-  -webkit-tap-highlight-color: transparent;
 }
 
-input, textarea, [contenteditable="true"] {
+input, textarea, select, [contenteditable="true"] {
   -webkit-user-select: text;
   user-select: text;
   -webkit-touch-callout: default;
@@ -33,27 +32,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Contenedor del Reproductor */
+/* Contenedor principal del Reproductor */
 .player-wrapper {
   position: relative;
   width: 100vw;
   height: 100vh;
   background: #0a0a0a;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .video-placeholder {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   background: radial-gradient(circle, #1a1d26 0%, #050505 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #555;
+  color: #9aa2b1;
+  padding: 72px 18px 28px;
+  text-align: center;
 }
 
 /* Barra Superior del Reproductor */
@@ -62,32 +64,49 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 16px 22px;
+  padding: 14px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+  gap: 10px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.35), transparent);
   z-index: 20;
 }
 
 .episode-title {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 1.05rem;
-  font-weight: bold;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.episode-title span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .episode-title a {
   color: #fff;
   text-decoration: none;
   touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
 }
 
 .top-right-controls {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .player-icon-btn {
@@ -98,17 +117,22 @@ body {
   height: 38px;
   border-radius: 50%;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 1rem;
+  text-decoration: none;
   position: relative;
   touch-action: manipulation;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s;
 }
 
 .player-icon-btn:hover {
   background: #4079ff;
+}
+
+.player-icon-btn:active {
+  transform: scale(0.95);
 }
 
 .comment-badge {
@@ -118,26 +142,27 @@ body {
   background: #4079ff;
   color: #fff;
   font-size: 0.65rem;
-  font-weight: bold;
+  font-weight: 700;
   padding: 2px 5px;
   border-radius: 10px;
+  line-height: 1.1;
 }
 
-/* Panel Lateral Deslizante de Comentarios (Estilo TikTok) */
+/* Paneles Laterales Deslizantes (Comentarios y Ajustes Rápidos) */
 .comments-drawer {
   position: absolute;
   top: 0;
-  right: -360px; /* Oculto por defecto */
+  right: -360px;
   width: 340px;
-  max-width: 85vw;
+  max-width: 88vw;
   height: 100%;
-  background: rgba(18, 20, 27, 0.96);
+  background: rgba(18, 20, 27, 0.97);
   backdrop-filter: blur(12px);
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   z-index: 30;
   display: flex;
   flex-direction: column;
-  transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: right 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .comments-drawer.open {
@@ -150,17 +175,28 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
 .close-drawer {
-  background: none;
+  background: rgba(255, 255, 255, 0.06);
   border: none;
-  color: #aaa;
+  color: #ccc;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.close-drawer:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
 }
 
 .comments-list {
@@ -193,7 +229,7 @@ body {
 }
 
 .comment-body {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   padding: 8px 12px;
   border-radius: 12px;
   flex: 1;
@@ -201,7 +237,7 @@ body {
 
 .comment-user {
   font-size: 0.8rem;
-  font-weight: bold;
+  font-weight: 700;
   color: #6ea0ff;
   cursor: pointer;
   margin-bottom: 3px;
@@ -211,8 +247,9 @@ body {
 
 .comment-text {
   font-size: 0.86rem;
-  color: #e0e0e0;
+  color: #e6e8ee;
   line-height: 1.35;
+  word-break: break-word;
 }
 
 /* Caja para escribir comentario */
@@ -221,18 +258,23 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   gap: 8px;
+  background: rgba(12, 14, 19, 0.9);
 }
 
 .comment-input-box input {
   flex: 1;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   padding: 8px 14px;
   color: #fff;
   font-size: 0.85rem;
   outline: none;
   touch-action: manipulation;
+}
+
+.comment-input-box input:focus {
+  border-color: #4079ff;
 }
 
 .comment-input-box button {
@@ -242,7 +284,11 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
   touch-action: manipulation;
 }
 
@@ -250,10 +296,11 @@ body {
 .mini-profile-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.68);
   display: none;
   align-items: center;
   justify-content: center;
+  padding: 16px;
   z-index: 50;
 }
 
@@ -262,7 +309,8 @@ body {
 }
 
 .mini-card {
-  width: 310px;
+  width: 100%;
+  max-width: 310px;
   background: #15171e;
   border-radius: 16px;
   overflow: hidden;
@@ -288,6 +336,9 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -309,7 +360,7 @@ body {
 
 .mini-name {
   font-size: 1.1rem;
-  font-weight: bold;
+  font-weight: 700;
   margin-top: 6px;
 }
 
@@ -355,11 +406,21 @@ body {
   background: #1f232e;
   color: #fff;
   font-size: 0.8rem;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .mini-btn.primary {
   background: #4079ff;
+}
+
+/* Modo ahorro de energía */
+body.energy-saver *,
+body.energy-saver *::before,
+body.energy-saver *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
