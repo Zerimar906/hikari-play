@@ -26,17 +26,44 @@
 .hp-tour-card {
   position: fixed;
   left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  width: min(360px, calc(100vw - 28px));
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 28px));
   background: #151922;
-  border: 1px solid rgba(64, 121, 255, 0.45);
+  border: 1px solid rgba(64, 121, 255, 0.5);
   border-radius: 16px;
-  padding: 16px 18px;
+  padding: 15px 16px;
   color: #f3f5f9;
   font-family: 'Nunito', 'Noto Sans', sans-serif;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
   z-index: 99992;
+  transition: top 0.22s ease, left 0.22s ease;
+}
+
+/* Flechita cuando la tarjeta va DEBAJO del elemento (apunta hacia arriba) */
+.hp-tour-card.arrow-top::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #151922;
+  filter: drop-shadow(0 -2px 0 rgba(64, 121, 255, 0.5));
+}
+
+/* Flechita cuando la tarjeta va ARRIBA del elemento (apunta hacia abajo) */
+.hp-tour-card.arrow-bottom::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #151922;
+  filter: drop-shadow(0 2px 0 rgba(64, 121, 255, 0.5));
 }
 
 .hp-tour-head {
@@ -63,6 +90,10 @@
   font-weight: 700;
   cursor: pointer;
   padding: 4px 6px;
+}
+
+.hp-tour-skip:hover {
+  color: #ffffff;
 }
 
 .hp-tour-title {
@@ -102,4 +133,8 @@
 .hp-tour-btn--next {
   background: #2c62e6;
   color: #ffffff;
+}
+
+.hp-tour-btn--next:hover {
+  background: #4079ff;
 }

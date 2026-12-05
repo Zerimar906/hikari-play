@@ -66,6 +66,50 @@
     return "index";
   }
 
+  function positionCard(targetEl, cardEl) {
+    cardEl.classList.remove("arrow-top", "arrow-bottom");
+    if (!targetEl) {
+      cardEl.style.left = "50%";
+      cardEl.style.top = "50%";
+      cardEl.style.transform = "translate(-50%, -50%)";
+      return;
+    }
+
+    const rect = targetEl.getBoundingClientRect();
+    const cardRect = cardEl.getBoundingClientRect();
+    const margin = 14;
+    const gap = 12;
+
+    const targetCenterX = rect.left + rect.width / 2;
+    const halfW = cardRect.width / 2;
+    const clampedCenterX = Math.min(
+      window.innerWidth - margin - halfW,
+      Math.max(margin + halfW, targetCenterX)
+    );
+
+    const arrowLeft = Math.min(
+      cardRect.width - 24,
+      Math.max(24, targetCenterX - (clampedCenterX - halfW))
+    );
+    cardEl.style.setProperty("--arrow-left", `${arrowLeft}px`);
+
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const placeBelow = spaceBelow >= cardRect.height + gap + 12 || rect.top < 170;
+
+    let topPos;
+    if (placeBelow) {
+      topPos = Math.min(window.innerHeight - cardRect.height - margin, rect.bottom + gap);
+      cardEl.classList.add("arrow-top");
+    } else {
+      topPos = Math.max(margin, rect.top - cardRect.height - gap);
+      cardEl.classList.add("arrow-bottom");
+    }
+
+    cardEl.style.left = `${clampedCenterX}px`;
+    cardEl.style.top = `${topPos}px`;
+    cardEl.style.transform = "translateX(-50%)";
+  }
+
   window.startHikariTour = function (sectionKey, force = false) {
     const key = sectionKey || detectSection();
     const storageKey = "hp_tour_done_" + key;
@@ -76,6 +120,7 @@
 
     let current = 0;
     let activeEl = null;
+    let scrollTimer = null;
 
     const backdrop = document.createElement("div");
     backdrop.className = "hp-tour-backdrop";
@@ -87,7 +132,17 @@
     document.body.appendChild(card);
     requestAnimationFrame(() => backdrop.classList.add("is-active"));
 
+    const onReposition = () => {
+      if (activeEl) positionCard(activeEl, card);
+    };
+
+    window.addEventListener("resize", onReposition);
+    window.addEventListener("scroll", onReposition, { passive: true });
+
     function cleanup() {
+      clearTimeout(scrollTimer);
+      window.removeEventListener("resize", onReposition);
+      window.removeEventListener("scroll", onReposition);
       if (activeEl) activeEl.classList.remove("hp-tour-highlight");
       backdrop.remove();
       card.remove();
@@ -95,14 +150,10 @@
     }
 
     function renderStep(index) {
+      clearTimeout(scrollTimer);
       if (activeEl) activeEl.classList.remove("hp-tour-highlight");
       const step = steps[index];
       activeEl = document.querySelector(step.selector);
-
-      if (activeEl) {
-        activeEl.classList.add("hp-tour-highlight");
-        activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
 
       card.innerHTML = `
         <div class="hp-tour-head">
@@ -118,6 +169,14 @@
           </button>
         </div>
       `;
+
+      if (activeEl) {
+        activeEl.classList.add("hp-tour-highlight");
+        activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      positionCard(activeEl, card);
+      scrollTimer = setTimeout(() => positionCard(activeEl, card), 350);
 
       card.querySelector(".hp-tour-skip").onclick = cleanup;
       const prevBtn = card.querySelector(".hp-tour-btn--prev");
@@ -136,7 +195,6 @@
   };
 
   window.addEventListener("load", () => {
-    // Espera 3.4s en index para no cruzarse con la intro animada (#hpIntro)
     const delay = detectSection() === "index" ? 3400 : 500;
     setTimeout(() => window.startHikariTour(), delay);
   });
