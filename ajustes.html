@@ -4,7 +4,7 @@
 <meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Ajustes y Cuenta - Hikari Play</title>
+<title data-i18n="settings.page_title">Ajustes y Cuenta - Hikari Play</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ajustes.css">
@@ -14,10 +14,10 @@
 <main class="account-wrap">
   <div class="top-bar">
     <a href="perfil.html" class="back-link">
-      <i class="fas fa-arrow-left"></i> Perfil
+      <i class="fas fa-arrow-left"></i> <span data-i18n="settings.profile">Perfil</span>
     </a>
     <a href="index.html" class="back-link">
-      <i class="fas fa-home"></i> Inicio
+      <i class="fas fa-home"></i> <span data-i18n="settings.home">Inicio</span>
     </a>
   </div>
 
@@ -25,7 +25,7 @@
     <div class="hero-user">
       <img id="accAvatar" class="hero-avatar" src="img/Logo.png" alt="Avatar">
       <div class="hero-meta">
-        <h1 id="accTitle" class="hero-name">Invitado Hikari</h1>
+        <h1 id="accTitle" class="hero-name" data-i18n="settings.guest">Invitado Hikari</h1>
         <div id="accId" class="hero-id">ID: 00000000</div>
       </div>
     </div>
@@ -34,7 +34,7 @@
       <button type="button" class="hero-icon-btn share-ico" title="Compartir" onclick="window.location.href='compartir.html'">
         <i class="fas fa-share-alt"></i>
       </button>
-      <button type="button" class="hero-icon-btn" title="Notificaciones" onclick="showToast('No tienes notificaciones nuevas')">
+      <button type="button" class="hero-icon-btn" title="Notificaciones" onclick="showToast(t('settings.no_notifications'))">
         <i class="far fa-bell"></i>
       </button>
     </div>
@@ -43,7 +43,7 @@
   <!-- Carril de Favoritos -->
   <section id="favoritosSec">
     <div class="section-head">
-      <h2 class="section-title">Favoritos</h2>
+      <h2 class="section-title" data-i18n="settings.favorites">Favoritos</h2>
       <span id="favRailCount" class="section-link">0 guardados</span>
     </div>
     <div id="favoritesRail" class="rail-row"></div>
@@ -52,19 +52,19 @@
   <!-- Carril de Historial reciente -->
   <section id="historialSec">
     <div class="section-head">
-      <h2 class="section-title">Historial reciente</h2>
-      <a href="anime.html" class="section-link">Explorar &gt;</a>
+      <h2 class="section-title" data-i18n="settings.history">Historial reciente</h2>
+      <a href="anime.html" class="section-link" data-i18n="settings.explore">Explorar &gt;</a>
     </div>
     <div id="historyList" class="rail-row">
       <div class="rail-card">
-        <div class="rail-poster">Sin historial reciente</div>
-        <div class="rail-title">Empieza a ver algo</div>
+        <div class="rail-poster" data-i18n="settings.no_history">Sin historial reciente</div>
+        <div class="rail-title" data-i18n="settings.start_watching">Empieza a ver algo</div>
       </div>
     </div>
   </section>
 
   <div class="section-head">
-    <h2 class="section-title">Ajustes y funciones</h2>
+    <h2 class="section-title" data-i18n="settings.section_title">Ajustes y funciones</h2>
   </div>
 
   <section class="settings-group">
@@ -72,8 +72,8 @@
       <span class="setting-left">
         <i class="fas fa-user-cog"></i>
         <span>
-          Gestión de cuenta
-          <span class="setting-sub">Editar perfil, avatar, banner o gustos</span>
+          <span data-i18n="settings.account_mgmt">Gestión de cuenta</span>
+          <span class="setting-sub" data-i18n="settings.account_sub">Editar perfil, avatar, banner o gustos</span>
         </span>
       </span>
       <i class="fas fa-chevron-right setting-chevron"></i>
@@ -84,7 +84,7 @@
       <span class="setting-left">
         <i class="fas fa-language"></i>
         <span>
-          Idiomas
+          <span data-i18n="settings.languages">Idiomas</span>
           <span id="summaryIdiomas" class="setting-sub">App · Audio · Subtítulos</span>
         </span>
       </span>
@@ -92,7 +92,7 @@
     </button>
     <div id="panelIdiomas" class="sub-panel">
       <div class="sub-field">
-        <label class="sub-label" for="selAppLang">Idioma de la app</label>
+        <label class="sub-label" for="selAppLang" data-i18n="settings.app_lang">Idioma de la app</label>
         <select id="selAppLang" class="select-dark" onchange="saveLangs()">
           <option value="Español">Español</option>
           <option value="English">English</option>
@@ -100,7 +100,7 @@
         </select>
       </div>
       <div class="sub-field">
-        <label class="sub-label" for="selAudioLang">Idioma de audio de películas y series</label>
+        <label class="sub-label" for="selAudioLang" data-i18n="settings.audio_lang">Idioma de audio de películas y series</label>
         <select id="selAudioLang" class="select-dark" onchange="saveLangs()">
           <option value="Japonés (Original)">Japonés (Original)</option>
           <option value="Español Latino">Español Latino</option>
@@ -110,7 +110,7 @@
         </select>
       </div>
       <div class="sub-field">
-        <label class="sub-label" for="selSubLang">Idioma de subtítulos de películas y series</label>
+        <label class="sub-label" for="selSubLang" data-i18n="settings.sub_lang">Idioma de subtítulos de películas y series</label>
         <select id="selSubLang" class="select-dark" onchange="saveLangs()">
           <option value="Español">Español</option>
           <option value="English">English</option>
@@ -124,7 +124,7 @@
       <span class="setting-left">
         <i class="fas fa-sliders-h"></i>
         <span>
-          Calidad y datos
+          <span data-i18n="settings.quality_data">Calidad y datos</span>
           <span id="summaryCalidad" class="setting-sub">Video · Ahorro de energía · Ahorro de red</span>
         </span>
       </span>
@@ -132,7 +132,7 @@
     </button>
     <div id="panelCalidad" class="sub-panel">
       <div class="sub-field">
-        <label class="sub-label" for="selVideoQuality">Calidad preferida de video</label>
+        <label class="sub-label" for="selVideoQuality" data-i18n="settings.video_quality">Calidad preferida de video</label>
         <select id="selVideoQuality" class="select-dark" onchange="saveQualitySettings()">
           <option value="Automática">Automática</option>
           <option value="1080p (Full HD)">1080p (Full HD)</option>
@@ -143,8 +143,8 @@
 
       <div class="toggle-line">
         <div>
-          <div class="toggle-line-title">Modo ahorro de energía</div>
-          <div class="toggle-line-desc">Reduce animaciones y transiciones para cuidar la batería</div>
+          <div class="toggle-line-title" data-i18n="settings.energy_saver">Modo ahorro de energía</div>
+          <div class="toggle-line-desc" data-i18n="settings.energy_saver_desc">Reduce animaciones y transiciones para cuidar la batería</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkEnergySaver" onchange="saveQualitySettings()">
@@ -154,8 +154,8 @@
 
       <div class="toggle-line">
         <div>
-          <div class="toggle-line-title">Ahorro de red / datos móviles</div>
-          <div class="toggle-line-desc">Evita descargas pesadas y prioriza menor consumo de datos</div>
+          <div class="toggle-line-title" data-i18n="settings.data_saver">Ahorro de red / datos móviles</div>
+          <div class="toggle-line-desc" data-i18n="settings.data_saver_desc">Evita descargas pesadas y prioriza menor consumo de datos</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkDataSaver" onchange="saveQualitySettings()">
@@ -165,8 +165,8 @@
 
       <div class="toggle-line">
         <div>
-          <div class="toggle-line-title">Siguiente episodio automático</div>
-          <div class="toggle-line-desc">Reproduce el siguiente capítulo al terminar</div>
+          <div class="toggle-line-title" data-i18n="settings.autoplay">Siguiente episodio automático</div>
+          <div class="toggle-line-desc" data-i18n="settings.autoplay_desc">Reproduce el siguiente capítulo al terminar</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="chkAutoplay" onchange="saveQualitySettings()">
@@ -180,8 +180,8 @@
       <span class="setting-left">
         <i class="fas fa-shield-alt"></i>
         <span>
-          Ayuda, privacidad y legal
-          <span class="setting-sub">Centro de ayuda · Aviso de privacidad · Aviso legal</span>
+          <span data-i18n="settings.legal_group">Ayuda, privacidad y legal</span>
+          <span class="setting-sub" data-i18n="settings.legal_sub">Centro de ayuda · Aviso de privacidad · Aviso legal</span>
         </span>
       </span>
       <i class="fas fa-chevron-right setting-chevron"></i>
@@ -197,8 +197,8 @@
           <span class="setting-left">
             <i class="far fa-question-circle"></i>
             <span>
-              Ayuda y soporte
-              <span class="setting-sub">Envíanos un correo para asistencia directa</span>
+              <span data-i18n="settings.support">Ayuda y soporte</span>
+              <span class="setting-sub" data-i18n="settings.support_sub">Envíanos un correo para asistencia directa</span>
             </span>
           </span>
           <i class="fas fa-envelope setting-chevron"></i>
@@ -210,8 +210,8 @@
           <span class="setting-left">
             <i class="fas fa-user-shield"></i>
             <span>
-              Aviso de privacidad
-              <span class="setting-sub">Uso de datos, preferencias y aviso legal de Hikari Play</span>
+              <span data-i18n="settings.privacy">Aviso de privacidad</span>
+              <span class="setting-sub" data-i18n="settings.privacy_sub">Uso de datos, preferencias y aviso legal de Hikari Play</span>
             </span>
           </span>
           <i class="fas fa-chevron-right setting-chevron"></i>
@@ -223,8 +223,13 @@
 
 <div id="toastMsg" class="toast-msg"></div>
 
+<script src="./js/i18n.js"></script>
 <script>
   const SUPPORT_EMAIL = "hikariplay038@gmail.com";
+
+  function t(key) {
+    return window.HikariI18n ? window.HikariI18n.t(key) : key;
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
@@ -246,7 +251,6 @@
     }
     document.getElementById("accId").textContent = "ID: " + userId;
 
-    // Construye dinámicamente el enlace de correo con los datos del usuario
     const supportLink = document.getElementById("supportMailLink");
     if (supportLink) {
       const subject = encodeURIComponent("Soporte Hikari Play");
@@ -266,15 +270,19 @@
     document.getElementById("selAppLang").value = localStorage.getItem("hikariAppLang") || "Español";
     document.getElementById("selAudioLang").value = localStorage.getItem("hikariAudioLang") || "Japonés (Original)";
     document.getElementById("selSubLang").value = localStorage.getItem("hikariSubLang") || "Español";
-    updateLangSummary();
 
     document.getElementById("selVideoQuality").value = localStorage.getItem("hikariVideoQuality") || "Automática";
     document.getElementById("chkEnergySaver").checked = localStorage.getItem("hikariEnergySaver") === "true";
     document.getElementById("chkDataSaver").checked = localStorage.getItem("hikariDataSaver") === "true";
     document.getElementById("chkAutoplay").checked = localStorage.getItem("hikariAutoplay") !== "false";
+
+    if (window.HikariI18n) {
+      window.HikariI18n.apply();
+    }
+
+    updateLangSummary();
     applyEnergyClass();
     updateQualitySummary();
-
     renderFavoritesRail();
   });
 
@@ -284,11 +292,19 @@
   }
 
   function saveLangs() {
-    localStorage.setItem("hikariAppLang", document.getElementById("selAppLang").value);
+    const appLang = document.getElementById("selAppLang").value;
+    localStorage.setItem("hikariAppLang", appLang);
     localStorage.setItem("hikariAudioLang", document.getElementById("selAudioLang").value);
     localStorage.setItem("hikariSubLang", document.getElementById("selSubLang").value);
+
+    if (window.HikariI18n) {
+      window.HikariI18n.apply(appLang);
+    }
+
     updateLangSummary();
-    showToast("Preferencias de idioma guardadas");
+    updateQualitySummary();
+    renderFavoritesRail();
+    showToast(t("settings.toast_lang_saved"));
   }
 
   function updateLangSummary() {
@@ -305,7 +321,7 @@
     localStorage.setItem("hikariAutoplay", String(document.getElementById("chkAutoplay").checked));
     applyEnergyClass();
     updateQualitySummary();
-    showToast("Calidad y ahorro guardados");
+    showToast(t("settings.toast_quality_saved"));
   }
 
   function applyEnergyClass() {
@@ -314,8 +330,12 @@
 
   function updateQualitySummary() {
     const q = document.getElementById("selVideoQuality").value;
-    const energy = document.getElementById("chkEnergySaver").checked ? "Ahorro energía ON" : "Energía normal";
-    const net = document.getElementById("chkDataSaver").checked ? "Ahorro red ON" : "Red normal";
+    const energy = document.getElementById("chkEnergySaver").checked
+      ? t("settings.energy_on")
+      : t("settings.energy_off");
+    const net = document.getElementById("chkDataSaver").checked
+      ? t("settings.net_on")
+      : t("settings.net_off");
     document.getElementById("summaryCalidad").textContent = `${q} · ${energy} · ${net}`;
   }
 
@@ -335,7 +355,7 @@
   function removeFavoriteById(id) {
     const list = getFavorites().filter(item => String(item.id) !== String(id));
     setFavorites(list);
-    showToast("Quitado de Favoritos");
+    showToast(t("settings.toast_fav_removed"));
   }
 
   function copyRecommendation(id) {
@@ -344,12 +364,12 @@
     const text = `Te recomiendo ${item.title} (${item.type}) en Hikari Play`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast("Recomendación copiada");
+        showToast(t("settings.toast_rec_copied"));
       }).catch(() => {
         showToast(text);
       });
     } else {
-      showToast("Recomendación lista");
+      showToast(t("settings.toast_rec_ready"));
     }
   }
 
@@ -360,14 +380,15 @@
 
     const list = getFavorites();
     if (counter) {
-      counter.textContent = `${list.length} guardado${list.length === 1 ? "" : "s"}`;
+      const unit = list.length === 1 ? t("settings.saved_one") : t("settings.saved_many");
+      counter.textContent = `${list.length} ${unit}`;
     }
 
     if (!list.length) {
       rail.innerHTML = `
         <div class="rail-card">
-          <div class="rail-poster">Sin favoritos aún</div>
-          <div class="rail-title">Guarda desde una ficha</div>
+          <div class="rail-poster">${escapeHtml(t("settings.no_favorites"))}</div>
+          <div class="rail-title">${escapeHtml(t("settings.save_from_card"))}</div>
         </div>
       `;
       return;
@@ -424,5 +445,6 @@
 <script src="./js/auth.js"></script>
 <script src="./js/no-zoom.js"></script>
 <script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
 </body>
 </html>
