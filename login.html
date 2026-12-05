@@ -166,9 +166,10 @@ async function waitForHikariCloud(timeoutMs = 2500) {
 
 function applyProfileToLocalStorage(email, profile) {
   if (!profile) return;
+  const cleanEmail = (email || "").trim().toLowerCase();
   localStorage.setItem("hikariUserLoggedIn", "true");
   localStorage.setItem("hikariHasEnteredApp", "true");
-  localStorage.setItem("hikariCurrentEmail", email);
+  localStorage.setItem("hikariCurrentEmail", cleanEmail);
   if (profile.username) localStorage.setItem("hikariUsername", profile.username);
   if (profile.fullname) localStorage.setItem("hikariFullname", profile.fullname);
   localStorage.setItem("hikariAvatar", profile.avatar || DEFAULT_AVATAR);
@@ -178,13 +179,15 @@ function applyProfileToLocalStorage(email, profile) {
   if (profile.joinDate) localStorage.setItem("hikariJoinDate", profile.joinDate);
   if (profile.likes) localStorage.setItem("hikariLikes", JSON.stringify(profile.likes));
 
-  const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
-  usersDb[email] = {
-    ...(usersDb[email] || {}),
-    ...profile,
-    email
-  };
-  localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+  if (cleanEmail) {
+    const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+    usersDb[cleanEmail] = {
+      ...(usersDb[cleanEmail] || {}),
+      ...profile,
+      email: cleanEmail
+    };
+    localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+  }
 }
 
 async function safeLoadCloudProfile(email) {
@@ -385,6 +388,22 @@ window.addEventListener("DOMContentLoaded", async () => {
   const hash = window.location.hash;
   const search = window.location.search;
   const urlParams = new URLSearchParams(search);
+  const pendingProvider = sessionStorage.getItem("pendingOAuthProvider");
+  const hasOAuthCallback = Boolean(pendingProvider && (hash.includes("access_token=") || search.includes("code=")));
+
+  // Si ya hay sesión iniciada y no venimos de un callback OAuth ni de restablecer contraseña, ir a index.html
+  if (localStorage.getItem("hikariUserLoggedIn") === "true" && !hasOAuthCallback && urlParams.get("reset") !== "1") {
+    window.location.replace("index.html");
+    return;
+  }
+
+  // Asegurar que el correo quede vacío si no hay sesión activa ni correo en enlace de restablecimiento
+  if (urlParams.get("reset") !== "1") {
+    const savedEmail = (localStorage.getItem("hikariCurrentEmail") || "").trim();
+    if (!savedEmail) {
+      document.getElementById("email").value = "";
+    }
+  }
 
   if (urlParams.get("mode") === "login" && isRegistering) {
     toggleMode();
@@ -400,9 +419,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  const pendingProvider = sessionStorage.getItem("pendingOAuthProvider");
-
-  if (pendingProvider && (hash.includes("access_token=") || search.includes("code="))) {
+  if (hasOAuthCallback) {
     sessionStorage.removeItem("pendingOAuthProvider");
 
     let accessToken = "";

@@ -9,20 +9,20 @@ document.addEventListener("DOMContentLoaded", function() {
     const perfilHref = isSubfolder ? "../perfil.html" : "perfil.html";
     const loginHref = isSubfolder ? "../login.html" : "login.html";
 
-    // Si no ha iniciado sesión y abre la página principal por primera vez en el navegador,
-    // lo enviamos directamente al registro (sin bucle si viene desde login.html o ya lo vio).
+    // Si no ha iniciado sesión y abre la página principal, lo enviamos a login.html
+    // (evitando bucle si ya viene directamente de login.html)
     const isHomePage = !isSubfolder && /(?:^\/|\/index\.html$|hikari-play\/?$)/i.test(window.location.pathname);
-    const hasSeenOnboarding = localStorage.getItem("hikariOnboardingSeen") === "true";
     const cameFromLogin = Boolean(document.referrer && document.referrer.includes("login.html"));
 
-    if (!isLoggedIn && isHomePage && !hasSeenOnboarding && !cameFromLogin) {
-        localStorage.setItem("hikariOnboardingSeen", "true");
-        window.location.replace(loginHref);
-        return;
-    }
+    if (!isLoggedIn) {
+        sessionStorage.removeItem("hikariJustLoggedIn");
+        localStorage.removeItem("hikariHasEnteredApp");
 
-    // Si ya inició sesión o viene de iniciar sesión, dejamos la señal para la bienvenida
-    if (isLoggedIn || cameFromLogin) {
+        if (isHomePage && !cameFromLogin) {
+            window.location.replace(loginHref);
+            return;
+        }
+    } else {
         sessionStorage.setItem("hikariJustLoggedIn", "1");
     }
 
