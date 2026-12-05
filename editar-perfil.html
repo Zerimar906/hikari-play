@@ -806,33 +806,99 @@ function checkConfirmText() {
   }
 }
 
-function executeAccountDeletion() {
+async function executeAccountDeletion() {
   if (document.getElementById("confirmDeleteInput").value.trim() !== "CONFIRMAR") return;
 
-  const currentUsername = (localStorage.getItem("hikariUsername") || "").toLowerCase();
+  const confirmBtn = document.getElementById("btnConfirmDelete");
+  if (confirmBtn) {
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = "Eliminando...";
+  }
 
-  let usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
-  usernamesList = usernamesList.filter(u => u !== currentUsername);
-  localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
+  const currentEmail = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
+  const currentUsername = (localStorage.getItem("hikariUsername") || "").trim().toLowerCase();
 
   let usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
-  for (let emailKey in usersDb) {
-    if (usersDb[emailKey].username === currentUsername) {
-      delete usersDb[emailKey];
-      break;
+  let emailToDelete = currentEmail;
+
+  if (!emailToDelete && currentUsername) {
+    for (const emailKey in usersDb) {
+      if ((usersDb[emailKey]?.username || "").toLowerCase() === currentUsername) {
+        emailToDelete = emailKey;
+        break;
+      }
+    }
+  }
+
+  const deletedUserObj = emailToDelete ? usersDb[emailToDelete] : null;
+  const usernameToRemove = (currentUsername || deletedUserObj?.username || "").toLowerCase();
+
+  if (usernameToRemove) {
+    let usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
+    usernamesList = usernamesList.filter((u) => (u || "").toLowerCase() !== usernameToRemove);
+    localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
+  }
+
+  if (emailToDelete && usersDb[emailToDelete]) {
+    delete usersDb[emailToDelete];
+  } else if (usernameToRemove) {
+    for (const emailKey in usersDb) {
+      if ((usersDb[emailKey]?.username || "").toLowerCase() === usernameToRemove) {
+        delete usersDb[emailKey];
+        if (!emailToDelete) emailToDelete = emailKey;
+        break;
+      }
     }
   }
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
 
-  const keysToRemove = [
-    "hikariUserLoggedIn", "hikariAuthProvider", "hikariCurrentEmail", "hikariUsername",
-    "hikariFullname", "hikariAge", "hikariHideAge", "hikariBio",
-    "hikariLikes", "hikariAvatar", "hikariBanner", "hikariJoinDate",
-    "hikariLastNameChange", "hikariIsLiked", "hikariIsFriend"
-  ];
-  keysToRemove.forEach(k => localStorage.removeItem(k));
+  try {
+    const cloud = await waitForHikariCloud(1200);
+    if (cloud && emailToDelete) {
+      if (typeof cloud.deleteProfile === "function") {
+        await cloud.deleteProfile(emailToDelete);
+      } else if (typeof cloud.removeUser === "function") {
+        await cloud.removeUser(emailToDelete);
+      } else if (typeof cloud.deleteUser === "function") {
+        await cloud.deleteUser(emailToDelete);
+      }
+    }
+  } catch (err) {
+    console.warn("No se pudo eliminar el perfil en la nube:", err);
+  }
 
-  window.location.href = "index.html";
+  try {
+    if (typeof window.logout === "function") {
+      await window.logout({ redirect: false });
+    } else if (window.HikariAuth && typeof window.HikariAuth.logout === "function") {
+      await window.HikariAuth.logout({ redirect: false });
+    }
+  } catch (err) {
+    console.warn("No se pudo ejecutar logout previo:", err);
+  }
+
+  const keysToRemove = [
+    "hikariUserLoggedIn",
+    "hikariHasEnteredApp",
+    "hikariAuthProvider",
+    "hikariCurrentEmail",
+    "hikariUsername",
+    "hikariFullname",
+    "hikariAge",
+    "hikariHideAge",
+    "hikariBio",
+    "hikariLikes",
+    "hikariAvatar",
+    "hikariBanner",
+    "hikariJoinDate",
+    "hikariLastNameChange",
+    "hikariIsLiked",
+    "hikariIsFriend"
+  ];
+  keysToRemove.forEach((k) => localStorage.removeItem(k));
+  sessionStorage.clear();
+
+  window.location.replace("https://zerimar906.github.io/hikari-play/login.html");
 }
 </script>
 

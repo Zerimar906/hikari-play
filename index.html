@@ -24,9 +24,9 @@
 (function checkFirstVisitLogin() {
   const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
   const hasSessionEmail = Boolean((localStorage.getItem("hikariCurrentEmail") || "").trim());
-  const alreadyPassedAuth = localStorage.getItem("hikariHasEnteredApp") === "true";
 
-  if (!isLoggedIn && !hasSessionEmail && !alreadyPassedAuth) {
+  if (!isLoggedIn && !hasSessionEmail) {
+    localStorage.removeItem("hikariHasEnteredApp");
     const now = Date.now();
     const lastRedirect = parseInt(sessionStorage.getItem("hikariFirstLoginTs") || "0", 10);
 
