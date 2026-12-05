@@ -933,12 +933,13 @@ async function executeAccountDeletion() {
 </script>
 
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./js/sw.js')
-        .then((reg) => console.log('Service Worker registrado con éxito:', reg.scope))
-        .catch((err) => console.log('Error al registrar el Service Worker:', err));
-    });
+  if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./js/sw.js", { scope: "./" })
+      .then((reg) => console.log("Service Worker registrado con éxito:", reg.scope))
+      .catch((err) => console.log("Error al registrar el Service Worker:", err));
+  });
   }
 </script>
 <script src="./js/auth.js"></script>
