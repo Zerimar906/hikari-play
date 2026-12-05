@@ -226,6 +226,7 @@
 <script src="./js/auth.js"></script>
 <script src="./js/no-zoom.js"></script>
 <script src="./js/settings-sync.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
 <script src="./js/i18n.js"></script>
 <script>
   const SUPPORT_EMAIL = "hikariplay038@gmail.com";
@@ -234,15 +235,20 @@
     return window.HikariI18n ? window.HikariI18n.t(key) : key;
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function applyUserNameIfLoggedIn() {
+    const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+    const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
+    if (loggedIn && name) {
+      document.getElementById("accTitle").textContent = name;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
     const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
     const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
     const email = localStorage.getItem("hikariCurrentEmail") || "";
     const avatar = localStorage.getItem("hikariAvatar");
 
-    if (loggedIn && name) {
-      document.getElementById("accTitle").textContent = name;
-    }
     if (avatar) {
       document.getElementById("accAvatar").src = avatar;
     }
@@ -280,8 +286,12 @@
     document.getElementById("chkDataSaver").checked = localStorage.getItem("hikariDataSaver") === "true";
     document.getElementById("chkAutoplay").checked = localStorage.getItem("hikariAutoplay") !== "false";
 
-    if (window.HikariI18n) {
-      window.HikariI18n.apply(savedAppLang);
+    if (window.HikariI18n && typeof window.HikariI18n.setLanguage === "function") {
+      await window.HikariI18n.setLanguage(savedAppLang);
+    }
+
+    if (loggedIn && name) {
+      applyUserNameIfLoggedIn();
     }
 
     updateLangSummary();
@@ -295,16 +305,17 @@
     document.getElementById(btnId).classList.toggle("open");
   }
 
-  function saveLangs() {
+  async function saveLangs() {
     const appLang = document.getElementById("selAppLang").value;
     localStorage.setItem("hikariAppLang", appLang);
     localStorage.setItem("hikariAudioLang", document.getElementById("selAudioLang").value);
     localStorage.setItem("hikariSubLang", document.getElementById("selSubLang").value);
 
-    if (window.HikariI18n) {
-      window.HikariI18n.apply(appLang);
+    if (window.HikariI18n && typeof window.HikariI18n.setLanguage === "function") {
+      await window.HikariI18n.setLanguage(appLang);
     }
 
+    applyUserNameIfLoggedIn();
     updateLangSummary();
     updateQualitySummary();
     renderFavoritesRail();
