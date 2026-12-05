@@ -1,7 +1,7 @@
 // js/cloud-profile.js
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDCOtNveH9gx600h43eh_qqCulXdp_5-v0",
@@ -22,6 +22,13 @@ try {
   }
 } catch (_) {
   // Se omite si el navegador bloquea Analytics
+}
+
+async function deleteProfileByEmail(email) {
+  const cleanEmail = (email || "").trim().toLowerCase();
+  if (!cleanEmail) return;
+
+  await deleteDoc(doc(db, "hikari_users", cleanEmail));
 }
 
 window.HikariCloud = {
@@ -46,5 +53,9 @@ window.HikariCloud = {
 
     const snap = await getDoc(doc(db, "hikari_users", cleanEmail));
     return snap.exists() ? snap.data() : null;
-  }
+  },
+
+  deleteProfile: deleteProfileByEmail,
+  removeUser: deleteProfileByEmail,
+  deleteUser: deleteProfileByEmail
 };

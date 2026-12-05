@@ -881,7 +881,16 @@ async function executeAccountDeletion() {
     console.warn("No se pudo ejecutar logout previo:", err);
   }
 
-  // 5. Borrar todos los datos locales de la cuenta y dejar el correo vacío
+// 5. Registrar cuenta eliminada para evitar reconexión automática
+  const deletedRegistry = JSON.parse(localStorage.getItem("hikariDeletedAccounts") || "[]");
+  if (emailToDelete && !deletedRegistry.includes(emailToDelete)) {
+    deletedRegistry.push(emailToDelete);
+  }
+  if (usernameToRemove && !deletedRegistry.includes(usernameToRemove)) {
+    deletedRegistry.push(usernameToRemove);
+  }
+
+  // 6. Borrar todos los datos locales de la cuenta y dejar el correo vacío
   const keysToRemove = [
     "hikariUserLoggedIn",
     "hikariHasEnteredApp",
@@ -904,10 +913,21 @@ async function executeAccountDeletion() {
     "hikariDeletedProfilesArchive"
   ];
   keysToRemove.forEach((k) => localStorage.removeItem(k));
+  localStorage.setItem("hikariDeletedAccounts", JSON.stringify(deletedRegistry));
   localStorage.setItem("hikariCurrentEmail", "");
   sessionStorage.clear();
 
-  // 6. Redirigir directo a login.html
+  // 7. Limpiar cachés si el navegador/SW almacena vistas antiguas
+  if ("caches" in window) {
+    try {
+      const cacheNames = await caches.keys();
+      await Promise.all(cacheNames.map((name) => caches.delete(name)));
+    } catch (err) {
+      console.warn("No se pudieron limpiar las cachés:", err);
+    }
+  }
+
+  // 8. Redirigir directo a login.html
   window.location.replace("https://zerimar906.github.io/hikari-play/login.html");
 }
 </script>
