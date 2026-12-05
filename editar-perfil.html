@@ -833,12 +833,14 @@ async function executeAccountDeletion() {
   const deletedUserObj = emailToDelete ? usersDb[emailToDelete] : null;
   const usernameToRemove = (currentUsername || deletedUserObj?.username || "").toLowerCase();
 
+  // 1. Quitar el usuario de la lista de nombres de usuario
   if (usernameToRemove) {
     let usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
     usernamesList = usernamesList.filter((u) => (u || "").toLowerCase() !== usernameToRemove);
     localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
   }
 
+  // 2. Eliminar por completo el registro del usuario en hikariUsersDatabase
   if (emailToDelete && usersDb[emailToDelete]) {
     delete usersDb[emailToDelete];
   } else if (usernameToRemove) {
@@ -852,6 +854,7 @@ async function executeAccountDeletion() {
   }
   localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
 
+  // 3. Borrar perfil en la nube si existe el método
   try {
     const cloud = await waitForHikariCloud(1200);
     if (cloud && emailToDelete) {
@@ -867,6 +870,7 @@ async function executeAccountDeletion() {
     console.warn("No se pudo eliminar el perfil en la nube:", err);
   }
 
+  // 4. Cerrar sesión en auth si existe
   try {
     if (typeof window.logout === "function") {
       await window.logout({ redirect: false });
@@ -877,11 +881,11 @@ async function executeAccountDeletion() {
     console.warn("No se pudo ejecutar logout previo:", err);
   }
 
+  // 5. Borrar todos los datos locales de la cuenta y dejar el correo vacío
   const keysToRemove = [
     "hikariUserLoggedIn",
     "hikariHasEnteredApp",
     "hikariAuthProvider",
-    "hikariCurrentEmail",
     "hikariUsername",
     "hikariFullname",
     "hikariAge",
@@ -893,11 +897,14 @@ async function executeAccountDeletion() {
     "hikariJoinDate",
     "hikariLastNameChange",
     "hikariIsLiked",
-    "hikariIsFriend"
+    "hikariIsFriend",
+    "hikariDeletedProfilesArchive"
   ];
   keysToRemove.forEach((k) => localStorage.removeItem(k));
+  localStorage.setItem("hikariCurrentEmail", "");
   sessionStorage.clear();
 
+  // 6. Redirigir directo a login.html
   window.location.replace("https://zerimar906.github.io/hikari-play/login.html");
 }
 </script>
