@@ -55,20 +55,6 @@
       <a href="#" id="toggleModeBtn" onclick="toggleMode(event)">¿Ya tienes cuenta? Inicia sesión</a>
       <a href="#" id="forgotPassBtn" style="display:none;" onclick="handleForgotPassword(event)">¿Olvidaste tu contraseña?</a>
     </div>
-
-    <div class="divider">o conéctate con</div>
-
-    <div class="oauth-providers">
-      <button type="button" onclick="redirectToOfficialOAuth('Google')" class="btn-oauth btn-google">
-        <i class="fab fa-google"></i> Continuar con Google
-      </button>
-      <button type="button" onclick="redirectToOfficialOAuth('Discord')" class="btn-oauth btn-discord">
-        <i class="fab fa-discord"></i> Continuar con Discord
-      </button>
-      <button type="button" onclick="redirectToOfficialOAuth('GitHub')" class="btn-oauth btn-github">
-        <i class="fab fa-github"></i> Continuar con GitHub
-      </button>
-    </div>
   </div>
 
   <!-- VISTA DE RESTABLECER CONTRASEÑA (DESDE EL ENLACE DEL CORREO) -->
@@ -113,7 +99,7 @@
 
 <script type="module" src="./js/cloud-profile.js"></script>
 <script>
-const GITHUB_REDIRECT_URI = "https://zerimar906.github.io/hikari-play/login.html";
+const REDIRECT_BASE_URL = "https://zerimar906.github.io/hikari-play/login.html";
 const DEFAULT_AVATAR = "img/Logo.png";
 
 const EMAILJS_CONFIG = {
@@ -125,27 +111,6 @@ const EMAILJS_CONFIG = {
 if (window.emailjs && EMAILJS_CONFIG.publicKey && !EMAILJS_CONFIG.publicKey.startsWith("TU_")) {
   emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
 }
-
-const OAUTH_CONFIG = {
-  Google: {
-    clientId: "423629295215-oa4fno446h78cm90npn4031dnqa3ernc.apps.googleusercontent.com",
-    authUrl: "https://accounts.google.com/o/oauth2/v2/auth",
-    scope: "email profile",
-    responseType: "token"
-  },
-  Discord: {
-    clientId: "1570716113753608293",
-    authUrl: "https://discord.com/api/oauth2/authorize",
-    scope: "identify email",
-    responseType: "token"
-  },
-  GitHub: {
-    clientId: "Ov23li71mySA9Id9XLPs",
-    authUrl: "https://github.com/login/oauth/authorize",
-    scope: "user:email",
-    responseType: "code"
-  }
-};
 
 // Inicia en modo Registro por defecto
 let isRegistering = true;
@@ -270,7 +235,7 @@ async function handleForgotPassword(e) {
   const resetToken = Math.random().toString(36).substring(2) + Date.now().toString(36);
   localStorage.setItem("hikariPendingReset_" + emailInput, resetToken);
 
-  const recoveryLink = `${GITHUB_REDIRECT_URI}?reset=1&email=${encodeURIComponent(emailInput)}&token=${encodeURIComponent(resetToken)}`;
+  const recoveryLink = `${REDIRECT_BASE_URL}?reset=1&email=${encodeURIComponent(emailInput)}&token=${encodeURIComponent(resetToken)}`;
 
   const originalBtnText = forgotBtn.textContent;
   forgotBtn.textContent = "Enviando enlace...";
@@ -374,37 +339,8 @@ function toggleMode(e) {
   }
 }
 
-function redirectToOfficialOAuth(provider) {
-  const config = OAUTH_CONFIG[provider];
-  sessionStorage.setItem("pendingOAuthProvider", provider);
-  localStorage.setItem("hikariPendingOAuthProvider", provider);
-
-  const encodedRedirect = encodeURIComponent(GITHUB_REDIRECT_URI);
-  const targetUrl = `${config.authUrl}?client_id=${config.clientId}&redirect_uri=${encodedRedirect}&response_type=${config.responseType}&scope=${encodeURIComponent(config.scope)}`;
-
-  window.location.href = targetUrl;
-}
-
-window.addEventListener("DOMContentLoaded", async () => {
-  const hash = window.location.hash || "";
-  const search = window.location.search || "";
-  const urlParams = new URLSearchParams(search);
-
-  let pendingProvider =
-    sessionStorage.getItem("pendingOAuthProvider") ||
-    localStorage.getItem("hikariPendingOAuthProvider") ||
-    "";
-
-  const hasTokenInHash = hash.includes("access_token=");
-  const hasCodeInSearch = search.includes("code=");
-
-  if (!pendingProvider && hasTokenInHash) {
-    pendingProvider = "Google";
-  } else if (!pendingProvider && hasCodeInSearch) {
-    pendingProvider = "GitHub";
-  }
-
-  const hasOAuthCallback = Boolean(pendingProvider && (hasTokenInHash || hasCodeInSearch));
+window.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
 
   if (urlParams.get("reset") === "1") {
     const emailFromLink = urlParams.get("email") || "";
@@ -416,7 +352,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  if (!hasOAuthCallback && localStorage.getItem("hikariUserLoggedIn") === "true") {
+  if (localStorage.getItem("hikariUserLoggedIn") === "true") {
     window.location.replace("index.html");
     return;
   }
@@ -429,185 +365,70 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (urlParams.get("mode") === "login" && isRegistering) {
     toggleMode();
   }
-
-  if (hasOAuthCallback) {
-    let accessToken = "";
-    if (hasTokenInHash) {
-      const cleanHash = hash.startsWith("#") ? hash.substring(1) : hash;
-      const params = new URLSearchParams(cleanHash);
-      accessToken = params.get("access_token") || "";
-    }
-
-    sessionStorage.removeItem("pendingOAuthProvider");
-    localStorage.removeItem("hikariPendingOAuthProvider");
-    window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
-
-    let realEmail = "";
-    let realUsername = "";
-    let realFullname = "";
-    let realAvatar = DEFAULT_AVATAR;
-
-    if (pendingProvider === "Google" && accessToken) {
-      try {
-        const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
-          headers: { Authorization: `Bearer ${accessToken}` }
-        });
-        const googleUser = await res.json();
-
-        if (googleUser && googleUser.email) {
-          realEmail = googleUser.email.toLowerCase();
-          realUsername = googleUser.email.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "") || "usuario_google";
-          realFullname = googleUser.name || "Usuario Google";
-          if (googleUser.picture) {
-            realAvatar = googleUser.picture;
-          }
-        }
-      } catch (err) {
-        console.error("Error leyendo perfil de Google:", err);
-      }
-    }
-
-    if (pendingProvider === "Discord" && accessToken) {
-      try {
-        const res = await fetch("https://discord.com/api/users/@me", {
-          headers: { Authorization: `Bearer ${accessToken}` }
-        });
-        const discordUser = await res.json();
-
-        if (discordUser && discordUser.id) {
-          realUsername = discordUser.username.toLowerCase().replace(/[^a-z0-9_]/g, "") || "usuario_discord";
-          realEmail = discordUser.email ? discordUser.email.toLowerCase() : `${realUsername}_discord@oauth.local`;
-          realFullname = discordUser.global_name || discordUser.username;
-          if (discordUser.avatar) {
-            realAvatar = `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.png`;
-          }
-        }
-      } catch (err) {
-        console.error("Error leyendo perfil de Discord:", err);
-      }
-    }
-
-    if (pendingProvider === "GitHub" && hasCodeInSearch) {
-      realUsername = "gh_user_" + Math.floor(Math.random() * 9000 + 1000);
-      realEmail = `${realUsername}@github.oauth.local`;
-      realFullname = "Usuario GitHub";
-    }
-
-    if (!realEmail) {
-      realUsername = pendingProvider.toLowerCase() + "_" + Math.floor(Math.random() * 9000 + 1000);
-      realEmail = `${realUsername}@${pendingProvider.toLowerCase()}.oauth`;
-      realFullname = "Usuario " + pendingProvider;
-    }
-
-    const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
-    const usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
-
-    const cloudProfile = await safeLoadCloudProfile(realEmail);
-    const existingAccount = cloudProfile || usersDb[realEmail] || null;
-
-    localStorage.setItem("hikariAuthProvider", pendingProvider);
-
-    if (existingAccount) {
-      const mergedProfile = {
-        ...existingAccount,
-        email: realEmail,
-        username: existingAccount.username || realUsername,
-        fullname: existingAccount.fullname || realFullname,
-        avatar: existingAccount.avatar || realAvatar || DEFAULT_AVATAR,
-        provider: existingAccount.provider || pendingProvider
-      };
-      applyProfileToLocalStorage(realEmail, mergedProfile);
-      localStorage.setItem("hikariUserLoggedIn", "true");
-      localStorage.setItem("hikariHasEnteredApp", "true");
-      localStorage.setItem("hikariAuthProvider", pendingProvider);
-      await safeSaveCloudProfile(realEmail, mergedProfile);
-
-      alert(`Bienvenido de nuevo. Sesión iniciada con ${pendingProvider}.`);
-      window.location.replace("index.html");
-    } else {
-      if (usernamesList.includes(realUsername)) {
-        realUsername = realUsername + "_" + Math.floor(Math.random() * 999);
-      }
-
-      const joinDate = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      const newProfile = {
-        email: realEmail,
-        username: realUsername,
-        fullname: realFullname,
-        avatar: realAvatar,
-        provider: pendingProvider,
-        joinDate: joinDate
-      };
-
-      usernamesList.push(realUsername);
-      localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
-      applyProfileToLocalStorage(realEmail, newProfile);
-      localStorage.setItem("hikariUserLoggedIn", "true");
-      localStorage.setItem("hikariHasEnteredApp", "true");
-      localStorage.setItem("hikariAuthProvider", pendingProvider);
-      await safeSaveCloudProfile(realEmail, newProfile);
-
-      alert(`Cuenta vinculada con ${pendingProvider}. Completa tu perfil para terminar.`);
-      window.location.replace("editar-perfil.html");
-    }
-  }
 });
 
 document.getElementById("authForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   clearErrors();
 
+  const submitBtn = document.getElementById("submitBtn");
   const emailInput = document.getElementById("email").value.trim().toLowerCase();
   const passwordInput = document.getElementById("password").value;
   const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
   const usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
 
-  if (isRegistering) {
-    const usernameInput = document.getElementById("regUsername").value.trim().toLowerCase().replace(/^@+/, "");
-    const cloudExisting = await safeLoadCloudProfile(emailInput);
+  if (submitBtn) submitBtn.disabled = true;
 
-    if (usersDb[emailInput] || cloudExisting) {
-      document.getElementById("emailExistsError").style.display = "block";
-      return;
+  try {
+    if (isRegistering) {
+      const usernameInput = document.getElementById("regUsername").value.trim().toLowerCase().replace(/^@+/, "");
+      const cloudExisting = await safeLoadCloudProfile(emailInput);
+
+      if (usersDb[emailInput] || cloudExisting) {
+        document.getElementById("emailExistsError").style.display = "block";
+        return;
+      }
+
+      if (!usernameInput || usernamesList.includes(usernameInput)) {
+        document.getElementById("usernameTakenError").style.display = "block";
+        return;
+      }
+
+      const joinDate = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      const newUser = {
+        email: emailInput,
+        username: usernameInput,
+        fullname: usernameInput,
+        avatar: DEFAULT_AVATAR,
+        password: passwordInput,
+        joinDate: joinDate
+      };
+
+      usernamesList.push(usernameInput);
+      localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
+      applyProfileToLocalStorage(emailInput, newUser);
+      await safeSaveCloudProfile(emailInput, newUser);
+
+      window.location.replace("editar-perfil.html");
+    } else {
+      const cloudUser = await safeLoadCloudProfile(emailInput);
+      const userData = cloudUser || usersDb[emailInput];
+
+      if (!userData) {
+        document.getElementById("emailError").style.display = "block";
+        return;
+      }
+
+      if (userData.password && userData.password !== passwordInput) {
+        alert("Contraseña incorrecta. Revisa tus datos o usa '¿Olvidaste tu contraseña?'.");
+        return;
+      }
+
+      applyProfileToLocalStorage(emailInput, userData);
+      window.location.replace("index.html");
     }
-
-    if (!usernameInput || usernamesList.includes(usernameInput)) {
-      document.getElementById("usernameTakenError").style.display = "block";
-      return;
-    }
-
-    const joinDate = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-    const newUser = {
-      email: emailInput,
-      username: usernameInput,
-      fullname: usernameInput,
-      avatar: DEFAULT_AVATAR,
-      password: passwordInput,
-      joinDate: joinDate
-    };
-
-    usernamesList.push(usernameInput);
-    localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
-    applyProfileToLocalStorage(emailInput, newUser);
-    await safeSaveCloudProfile(emailInput, newUser);
-
-    window.location.href = "editar-perfil.html";
-  } else {
-    const cloudUser = await safeLoadCloudProfile(emailInput);
-    const userData = cloudUser || usersDb[emailInput];
-
-    if (!userData) {
-      document.getElementById("emailError").style.display = "block";
-      return;
-    }
-
-    if (userData.password && userData.password !== passwordInput) {
-      alert("Contraseña incorrecta. Revisa tus datos o usa '¿Olvidaste tu contraseña?'.");
-      return;
-    }
-
-    applyProfileToLocalStorage(emailInput, userData);
-    window.location.href = "index.html";
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 });
 
