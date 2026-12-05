@@ -49,7 +49,6 @@ body.search-page li::marker,
 
 body.search-page img {
   -webkit-user-drag: none;
-  user-drag: none;
 }
 
 .search-page a {
@@ -57,7 +56,6 @@ body.search-page img {
   color: inherit;
   touch-action: manipulation;
   -webkit-user-drag: none;
-  user-drag: none;
 }
 
 /* Barra superior fija */

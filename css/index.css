@@ -69,14 +69,12 @@ img {
   max-width: 100%;
   height: auto;
   -webkit-user-drag: none;
-  user-drag: none;
 }
 
 a {
   text-decoration: none;
   color: inherit;
   -webkit-user-drag: none;
-  user-drag: none;
 }
 
 /* Cabecera fija */
