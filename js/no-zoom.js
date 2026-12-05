@@ -35,4 +35,31 @@
       e.preventDefault();
     }
   }, { passive: false });
+
+  // =========================================================
+  // Bloquear selección al dejar pulsado, menú contextual y arrastre
+  // =========================================================
+  const isEditable = (el) =>
+    el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
+
+  // Evitar selección de texto al mantener pulsado
+  document.addEventListener("selectstart", function (e) {
+    if (!isEditable(e.target)) {
+      e.preventDefault();
+    }
+  });
+
+  // Evitar menú emergente al dejar pulsado en móvil (copiar/guardar imagen) o clic derecho
+  document.addEventListener("contextmenu", function (e) {
+    if (!isEditable(e.target)) {
+      e.preventDefault();
+    }
+  });
+
+  // Evitar arrastrar pósters o enlaces al deslizar
+  document.addEventListener("dragstart", function (e) {
+    if (!isEditable(e.target)) {
+      e.preventDefault();
+    }
+  });
 })();

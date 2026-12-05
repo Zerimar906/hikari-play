@@ -18,6 +18,17 @@ body.search-page {
   padding-top: 76px !important;
   padding-bottom: 28px !important;
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.search-page input,
+body.search-page textarea,
+body.search-page [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 body.search-page ul,
@@ -36,10 +47,17 @@ body.search-page li::marker,
   display: none !important;
 }
 
+body.search-page img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
 .search-page a {
   text-decoration: none;
   color: inherit;
   touch-action: manipulation;
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 /* Barra superior fija */

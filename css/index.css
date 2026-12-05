@@ -18,6 +18,15 @@
 *, *::before, *::after {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 html, body {
@@ -59,11 +68,15 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+  -webkit-user-drag: none;
+  user-drag: none;
 }
 
 /* Cabecera fija */
