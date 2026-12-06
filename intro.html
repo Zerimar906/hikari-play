@@ -176,7 +176,10 @@
         setTimeout(() => {
           intro.classList.add("is-out");
           setTimeout(() => {
+            sessionStorage.setItem("hikariActiveSession", "1");
+            localStorage.setItem("hikariSessionAlive", "1");
             localStorage.removeItem("hikariNeedsIntro");
+            localStorage.removeItem("hikariHiddenAt");
             window.location.replace(targetUrl);
           }, FADE_OUT_MS);
         }, INTRO_DURATION_MS);
