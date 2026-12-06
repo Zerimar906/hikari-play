@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title data-i18n="settings.page_title">Ajustes y Cuenta - Hikari Play</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ajustes.css">
+</head>
+<body>
+
+<main class="account-wrap">
+  <div class="top-bar">
+    <a href="perfil.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> <span data-i18n="settings.profile">Perfil</span>
+    </a>
+    <a href="index.html" class="back-link">
+      <i class="fas fa-home"></i> <span data-i18n="settings.home">Inicio</span>
+    </a>
+  </div>
+
+  <section class="account-hero">
+    <div class="hero-user">
+      <img id="accAvatar" class="hero-avatar" src="img/Logo.png" alt="Avatar" data-i18n-alt="profile.avatar_alt">
+      <div class="hero-meta">
+        <h1 id="accTitle" class="hero-name" data-i18n="settings.guest">Invitado Hikari</h1>
+        <div id="accId" class="hero-id">ID: 00000000</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button type="button" class="hero-icon-btn share-ico" title="Compartir" data-i18n-title="settings.share_btn" onclick="window.location.href='compartir.html'">
+        <i class="fas fa-share-alt"></i>
+      </button>
+      <button type="button" class="hero-icon-btn" title="Notificaciones" data-i18n-title="settings.notifications_btn" onclick="showToast(t('settings.no_notifications'))">
+        <i class="far fa-bell"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Carril de Favoritos -->
+  <section id="favoritosSec">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="settings.favorites">Favoritos</h2>
+      <span id="favRailCount" class="section-link">0 guardados</span>
+    </div>
+    <div id="favoritesRail" class="rail-row"></div>
+  </section>
+
+  <!-- Carril de Historial reciente -->
+  <section id="historialSec">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="settings.history">Historial reciente</h2>
+      <a href="anime.html" class="section-link" data-i18n="settings.explore">Explorar &gt;</a>
+    </div>
+    <div id="historyList" class="rail-row">
+      <div class="rail-card">
+        <div class="rail-poster" data-i18n="settings.no_history">Sin historial reciente</div>
+        <div class="rail-title" data-i18n="settings.start_watching">Empieza a ver algo</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title" data-i18n="settings.section_title">Ajustes y funciones</h2>
+  </div>
+
+  <section class="settings-group">
+    <button type="button" class="setting-row" onclick="window.location.href='editar-perfil.html'">
+      <span class="setting-left">
+        <i class="fas fa-user-cog"></i>
+        <span>
+          <span data-i18n="settings.account_mgmt">Gestión de cuenta</span>
+          <span class="setting-sub" data-i18n="settings.account_sub">Editar perfil, avatar, banner o gustos</span>
+        </span>
+      </span>
+      <i class="fas fa-chevron-right setting-chevron"></i>
+    </button>
+
+    <!-- Subsección de Idiomas -->
+    <button type="button" id="btnSubIdiomas" class="setting-row" onclick="toggleSubPanel('panelIdiomas', 'btnSubIdiomas')">
+      <span class="setting-left">
+        <i class="fas fa-language"></i>
+        <span>
+          <span data-i18n="settings.languages">Idiomas</span>
+          <span id="summaryIdiomas" class="setting-sub">App · Audio · Subtítulos</span>
+        </span>
+      </span>
+      <i class="fas fa-chevron-right setting-chevron"></i>
+    </button>
+    <div id="panelIdiomas" class="sub-panel">
+      <div class="sub-field">
+        <label class="sub-label" for="selAppLang" data-i18n="settings.app_lang">Idioma de la app</label>
+        <select id="selAppLang" class="select-dark" onchange="saveLangs()">
+          <option value="Español">Español</option>
+          <option value="English">English</option>
+          <option value="日本語">日本語</option>
+        </select>
+      </div>
+      <div class="sub-field">
+        <label class="sub-label" for="selAudioLang" data-i18n="settings.audio_lang">Idioma de audio de películas y series</label>
+        <select id="selAudioLang" class="select-dark" onchange="saveLangs()">
+          <option value="Japonés (Original)">Japonés (Original)</option>
+          <option value="Español Latino">Español Latino</option>
+          <option value="Español España">Español España</option>
+          <option value="Inglés">Inglés</option>
+          <option value="Coreano">Coreano</option>
+        </select>
+      </div>
+      <div class="sub-field">
+        <label class="sub-label" for="selSubLang" data-i18n="settings.sub_lang">Idioma de subtítulos de películas y series</label>
+        <select id="selSubLang" class="select-dark" onchange="saveLangs()">
+          <option value="Español">Español</option>
+          <option value="English">English</option>
+          <option value="Desactivados">Desactivados</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Subsección de Calidad y Datos -->
+    <button type="button" id="btnSubCalidad" class="setting-row" onclick="toggleSubPanel('panelCalidad', 'btnSubCalidad')">
+      <span class="setting-left">
+        <i class="fas fa-sliders-h"></i>
+        <span>
+          <span data-i18n="settings.quality_data">Calidad y datos</span>
+          <span id="summaryCalidad" class="setting-sub">Video · Ahorro de energía · Ahorro de red</span>
+        </span>
+      </span>
+      <i class="fas fa-chevron-right setting-chevron"></i>
+    </button>
+    <div id="panelCalidad" class="sub-panel">
+      <div class="sub-field">
+        <label class="sub-label" for="selVideoQuality" data-i18n="settings.video_quality">Calidad preferida de video</label>
+        <select id="selVideoQuality" class="select-dark" onchange="saveQualitySettings()">
+          <option value="Automática">Automática</option>
+          <option value="1080p (Full HD)">1080p (Full HD)</option>
+          <option value="720p (HD)">720p (HD)</option>
+          <option value="480p (Datos bajos)">480p (Datos bajos)</option>
+        </select>
+      </div>
+
+      <div class="toggle-line">
+        <div>
+          <div class="toggle-line-title" data-i18n="settings.energy_saver">Modo ahorro de energía</div>
+          <div class="toggle-line-desc" data-i18n="settings.energy_saver_desc">Reduce animaciones y transiciones para cuidar la batería</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkEnergySaver" onchange="saveQualitySettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-line">
+        <div>
+          <div class="toggle-line-title" data-i18n="settings.data_saver">Ahorro de red / datos móviles</div>
+          <div class="toggle-line-desc" data-i18n="settings.data_saver_desc">Evita descargas pesadas y prioriza menor consumo de datos</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkDataSaver" onchange="saveQualitySettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-line">
+        <div>
+          <div class="toggle-line-title" data-i18n="settings.autoplay">Siguiente episodio automático</div>
+          <div class="toggle-line-desc" data-i18n="settings.autoplay_desc">Reproduce el siguiente capítulo al terminar</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkAutoplay" onchange="saveQualitySettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Subsección de Ayuda, Privacidad y Legal -->
+    <button type="button" id="btnSubLegal" class="setting-row" onclick="toggleSubPanel('panelLegal', 'btnSubLegal')">
+      <span class="setting-left">
+        <i class="fas fa-shield-alt"></i>
+        <span>
+          <span data-i18n="settings.legal_group">Ayuda, privacidad y legal</span>
+          <span class="setting-sub" data-i18n="settings.legal_sub">Centro de ayuda · Aviso de privacidad · Aviso legal</span>
+        </span>
+      </span>
+      <i class="fas fa-chevron-right setting-chevron"></i>
+    </button>
+    <div id="panelLegal" class="sub-panel">
+      <div class="sub-field">
+        <a
+          id="supportMailLink"
+          href="mailto:hikariplay038@gmail.com?subject=Soporte%20Hikari%20Play"
+          class="setting-row"
+          style="text-decoration:none; color:inherit;"
+        >
+          <span class="setting-left">
+            <i class="far fa-question-circle"></i>
+            <span>
+              <span data-i18n="settings.support">Ayuda y soporte</span>
+              <span class="setting-sub" data-i18n="settings.support_sub">Envíanos un correo para asistencia directa</span>
+            </span>
+          </span>
+          <i class="fas fa-envelope setting-chevron"></i>
+        </a>
+      </div>
+
+      <div class="sub-field">
+        <a href="aviso-de-privacidad.html" class="setting-row" style="text-decoration:none; color:inherit;">
+          <span class="setting-left">
+            <i class="fas fa-user-shield"></i>
+            <span>
+              <span data-i18n="settings.privacy">Aviso de privacidad</span>
+              <span class="setting-sub" data-i18n="settings.privacy_sub">Uso de datos, preferencias y aviso legal de Hikari Play</span>
+            </span>
+          </span>
+          <i class="fas fa-chevron-right setting-chevron"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
+<script>
+  const SUPPORT_EMAIL = "hikariplay038@gmail.com";
+
+  function t(key) {
+    return window.HikariLang ? window.HikariLang.t(key) : key;
+  }
+
+  function applyUserNameIfLoggedIn() {
+    const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+    const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
+    if (loggedIn && name) {
+      document.getElementById("accTitle").textContent = name;
+    }
+  }
+
+  function refreshAllDynamicSettingsUI() {
+    applyUserNameIfLoggedIn();
+    updateLangSummary();
+    updateQualitySummary();
+    renderFavoritesRail();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
+    const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
+    const email = localStorage.getItem("hikariCurrentEmail") || "";
+    const avatar = localStorage.getItem("hikariAvatar");
+
+    if (avatar) {
+      document.getElementById("accAvatar").src = avatar;
+    }
+
+    let userId = localStorage.getItem("hikariUserId");
+    if (!userId) {
+      userId = String(Math.floor(10000000 + Math.random() * 90000000));
+      localStorage.setItem("hikariUserId", userId);
+    }
+    document.getElementById("accId").textContent = "ID: " + userId;
+
+    const supportLink = document.getElementById("supportMailLink");
+    if (supportLink) {
+      const subject = encodeURIComponent("Soporte Hikari Play");
+      const bodyLines = [
+        "Hola, necesito ayuda con mi cuenta en Hikari Play.",
+        "",
+        "ID de usuario: " + userId,
+        name ? "Usuario: " + name : "",
+        email ? "Correo: " + email : "",
+        "",
+        "Describe tu consulta aquí:"
+      ].filter(Boolean).join("\n");
+
+      supportLink.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+    }
+
+    const savedAppLang = localStorage.getItem("hikariAppLang") || "Español";
+    document.getElementById("selAppLang").value = savedAppLang;
+    document.getElementById("selAudioLang").value = localStorage.getItem("hikariAudioLang") || "Japonés (Original)";
+    document.getElementById("selSubLang").value = localStorage.getItem("hikariSubLang") || "Español";
+
+    document.getElementById("selVideoQuality").value = localStorage.getItem("hikariVideoQuality") || "Automática";
+    document.getElementById("chkEnergySaver").checked = localStorage.getItem("hikariEnergySaver") === "true";
+    document.getElementById("chkDataSaver").checked = localStorage.getItem("hikariDataSaver") === "true";
+    document.getElementById("chkAutoplay").checked = localStorage.getItem("hikariAutoplay") !== "false";
+
+    if (window.HikariLang) {
+      window.HikariLang.apply(savedAppLang);
+    }
+    if (loggedIn && name) {
+      applyUserNameIfLoggedIn();
+    }
+
+    updateLangSummary();
+    applyEnergyClass();
+    updateQualitySummary();
+    renderFavoritesRail();
+  });
+
+  window.addEventListener("hikari:lang-changed", (e) => {
+    const lang = (e.detail && e.detail.lang) || localStorage.getItem("hikariAppLang") || "Español";
+    document.getElementById("selAppLang").value = lang;
+    if (window.HikariLang) {
+      window.HikariLang.apply(lang);
+    }
+    refreshAllDynamicSettingsUI();
+  });
+
+  function toggleSubPanel(panelId, btnId) {
+    document.getElementById(panelId).classList.toggle("open");
+    document.getElementById(btnId).classList.toggle("open");
+  }
+
+  function saveLangs() {
+    const appLang = document.getElementById("selAppLang").value;
+    localStorage.setItem("hikariAudioLang", document.getElementById("selAudioLang").value);
+    localStorage.setItem("hikariSubLang", document.getElementById("selSubLang").value);
+
+    if (window.HikariLang) {
+      window.HikariLang.setLanguage(appLang);
+    } else {
+      localStorage.setItem("hikariAppLang", appLang);
+      refreshAllDynamicSettingsUI();
+    }
+
+    showToast(t("settings.toast_lang_saved"));
+  }
+
+  function updateLangSummary() {
+    const appLang = document.getElementById("selAppLang").value;
+    const audioLang = document.getElementById("selAudioLang").value;
+    const subLang = document.getElementById("selSubLang").value;
+    document.getElementById("summaryIdiomas").textContent = `App: ${appLang} · Audio: ${audioLang} · Sub: ${subLang}`;
+  }
+
+  function saveQualitySettings() {
+    localStorage.setItem("hikariVideoQuality", document.getElementById("selVideoQuality").value);
+    localStorage.setItem("hikariEnergySaver", String(document.getElementById("chkEnergySaver").checked));
+    localStorage.setItem("hikariDataSaver", String(document.getElementById("chkDataSaver").checked));
+    localStorage.setItem("hikariAutoplay", String(document.getElementById("chkAutoplay").checked));
+    applyEnergyClass();
+    updateQualitySummary();
+    showToast(t("settings.toast_quality_saved"));
+  }
+
+  function applyEnergyClass() {
+    document.body.classList.toggle("energy-saver", document.getElementById("chkEnergySaver").checked);
+  }
+
+  function updateQualitySummary() {
+    const q = document.getElementById("selVideoQuality").value;
+    const energy = document.getElementById("chkEnergySaver").checked
+      ? t("settings.energy_on")
+      : t("settings.energy_off");
+    const net = document.getElementById("chkDataSaver").checked
+      ? t("settings.net_on")
+      : t("settings.net_off");
+    document.getElementById("summaryCalidad").textContent = `${q} · ${energy} · ${net}`;
+  }
+
+  function getFavorites() {
+    try {
+      return JSON.parse(localStorage.getItem("hikariFavorites") || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function setFavorites(list) {
+    localStorage.setItem("hikariFavorites", JSON.stringify(list));
+    renderFavoritesRail();
+  }
+
+  function removeFavoriteById(id) {
+    const list = getFavorites().filter(item => String(item.id) !== String(id));
+    setFavorites(list);
+    showToast(t("settings.toast_fav_removed"));
+  }
+
+  function copyRecommendation(id) {
+    const item = getFavorites().find(f => String(f.id) === String(id));
+    if (!item) return;
+    const tpl = t("settings.rec_template");
+    const text = tpl !== "settings.rec_template"
+      ? tpl.replace("{title}", item.title).replace("{type}", item.type)
+      : `Te recomiendo ${item.title} (${item.type}) en Hikari Play`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(t("settings.toast_rec_copied"));
+      }).catch(() => {
+        showToast(text);
+      });
+    } else {
+      showToast(t("settings.toast_rec_ready"));
+    }
+  }
+
+  function renderFavoritesRail() {
+    const rail = document.getElementById("favoritesRail");
+    const counter = document.getElementById("favRailCount");
+    if (!rail) return;
+
+    const list = getFavorites();
+    if (counter) {
+      const unit = list.length === 1 ? t("settings.saved_one") : t("settings.saved_many");
+      counter.textContent = `${list.length} ${unit}`;
+    }
+
+    if (!list.length) {
+      rail.innerHTML = `
+        <div class="rail-card">
+          <div class="rail-poster">${escapeHtml(t("settings.no_favorites"))}</div>
+          <div class="rail-title">${escapeHtml(t("settings.save_from_card"))}</div>
+        </div>
+      `;
+      return;
+    }
+
+    rail.innerHTML = list.map(item => {
+      const posterContent = item.poster
+        ? `<img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}">`
+        : `<span>${escapeHtml(item.type)}</span>`;
+
+      const openTagStart = item.url ? `<a href="${escapeHtml(item.url)}" style="text-decoration:none; color:inherit;">` : `<div>`;
+      const openTagEnd = item.url ? `</a>` : `</div>`;
+
+      return `
+        <div class="rail-card">
+          ${openTagStart}
+            <div class="rail-poster">
+              <span class="rail-badge">${escapeHtml(item.type)}</span>
+              ${posterContent}
+            </div>
+            <div class="rail-title">${escapeHtml(item.title)}</div>
+          ${openTagEnd}
+          <div class="rail-actions">
+            <button type="button" class="rail-mini-btn" title="Copiar recomendación" data-i18n-title="settings.copy_rec_btn" onclick="copyRecommendation('${escapeHtml(String(item.id))}')">
+              <i class="fas fa-share"></i>
+            </button>
+            <button type="button" class="rail-mini-btn" title="Quitar" data-i18n-title="settings.remove_fav_btn" onclick="removeFavoriteById('${escapeHtml(String(item.id))}')">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toastMsg");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+</script>
+</body>
+</html>

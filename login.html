@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html dir='ltr' lang='es' translate='no'>
+<head>
+<meta name="google" content="notranslate">
+<meta charset='UTF-8' />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title data-i18n="auth.page_title">Registro y Acceso - Hikari Play</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/Logo.png">
+<link rel="stylesheet" href="./css/login.css">
+<meta name="theme-color" content="#0b0c10">
+</head>
+<body>
+
+<div class="login-card">
+  <div class="login-title">Hikari<span>Play</span></div>
+
+  <!-- VISTA PRINCIPAL (INICIA EN REGISTRO) -->
+  <div id="loginSection">
+    <div class="reset-subtitle" id="authSubtitle" data-i18n="auth.subtitle_register">Crea tu cuenta para empezar</div>
+
+    <form id="authForm">
+      <div class="form-group" id="usernameGroup" style="display:block;">
+        <label for="regUsername" data-i18n="auth.username_label">Nombre de Usuario Único (@user)</label>
+        <input type="text" id="regUsername" required data-i18n-placeholder="auth.username_placeholder" placeholder="ej: usuario01" autocomplete="username">
+        <div id="usernameTakenError" class="error-msg" data-i18n="auth.username_taken">Este usuario no es válido, parece que está ocupado. Intenta con otro.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email" data-i18n="auth.email_label">Correo electrónico</label>
+        <input type="email" id="email" required data-i18n-placeholder="auth.email_placeholder" placeholder="tu@correo.com" autocomplete="email">
+        <div id="emailError" class="error-msg" data-i18n="auth.email_not_found">Este correo no existe. Regístrate y vuelve a intentarlo.</div>
+        <div id="emailExistsError" class="error-msg" data-i18n="auth.email_exists">Este correo ya tiene una cuenta registrada. Inicia sesión.</div>
+        <div id="resetInfoMsg" class="info-msg"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password" data-i18n="auth.password_label">Contraseña</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" required minlength="6" placeholder="••••••••" autocomplete="new-password">
+          <button type="button" class="btn-toggle-pass" id="togglePasswordBtn" onclick="togglePasswordVisibility('password', 'passwordEyeIcon')" data-i18n-title="auth.toggle_pass" data-i18n-aria-label="auth.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
+            <i class="fas fa-eye" id="passwordEyeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-submit" data-i18n="auth.btn_register">Registrarse</button>
+    </form>
+
+    <div class="extra-links">
+      <a href="#" id="toggleModeBtn" onclick="toggleMode(event)" data-i18n="auth.have_account">¿Ya tienes cuenta? Inicia sesión</a>
+      <a href="#" id="forgotPassBtn" style="display:none;" onclick="handleForgotPassword(event)" data-i18n="auth.forgot_pass">¿Olvidaste tu contraseña?</a>
+    </div>
+  </div>
+
+  <!-- VISTA DE RESTABLECER CONTRASEÑA (DESDE EL ENLACE DEL CORREO) -->
+  <div id="resetPasswordSection" style="display:none;">
+    <div class="reset-subtitle" data-i18n="auth.reset_title">Restablecer contraseña</div>
+    <form id="resetPasswordForm">
+      <div class="form-group">
+        <label for="resetEmailInput" data-i18n="auth.email_label">Correo electrónico</label>
+        <input type="email" id="resetEmailInput" required data-i18n-placeholder="auth.email_placeholder" placeholder="tu@correo.com">
+        <div id="resetEmailNotFoundError" class="error-msg" data-i18n="auth.reset_email_mismatch">Este correo no coincide con el enlace o no está registrado.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="newPasswordInput" data-i18n="auth.new_password_label">Nueva contraseña</label>
+        <div class="password-wrapper">
+          <input type="password" id="newPasswordInput" required minlength="6" data-i18n-placeholder="auth.min_6_chars" placeholder="Mínimo 6 caracteres">
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEyeIcon')" data-i18n-title="auth.toggle_pass" data-i18n-aria-label="auth.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
+            <i class="fas fa-eye" id="newPassEyeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmNewPasswordInput" data-i18n="auth.confirm_password_label">Confirmar nueva contraseña</label>
+        <div class="password-wrapper">
+          <input type="password" id="confirmNewPasswordInput" required minlength="6" data-i18n-placeholder="auth.repeat_password" placeholder="Repite tu contraseña">
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmNewPasswordInput', 'confirmPassEyeIcon')" data-i18n-title="auth.toggle_pass" data-i18n-aria-label="auth.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
+            <i class="fas fa-eye" id="confirmPassEyeIcon"></i>
+          </button>
+        </div>
+        <div id="passwordMismatchError" class="error-msg" data-i18n="auth.password_mismatch">Las contraseñas no coinciden.</div>
+      </div>
+
+      <button type="submit" class="btn-submit" data-i18n="auth.save_new_password">Guardar nueva contraseña</button>
+    </form>
+
+    <div class="extra-links" style="justify-content:center;">
+      <a href="#" onclick="exitResetView(event)" data-i18n="auth.back_to_login">Volver a iniciar sesión</a>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/cloud-profile.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
+<script>
+const REDIRECT_BASE_URL = "https://zerimar906.github.io/hikari-play/login.html";
+const DEFAULT_AVATAR = "img/Logo.png";
+
+const EMAILJS_CONFIG = {
+  publicKey: "FS0bgMDeemgaOliNd",
+  serviceId: "service_qar8cgj",
+  templateId: "template_r7xv0gl"
+};
+
+if (window.emailjs && EMAILJS_CONFIG.publicKey && !EMAILJS_CONFIG.publicKey.startsWith("TU_")) {
+  emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+}
+
+function t(key) {
+  return window.HikariI18n ? window.HikariI18n.t(key) : key;
+}
+
+function getDateLocale() {
+  const lang = localStorage.getItem("hikariAppLang") || "Español";
+  if (lang === "English") return "en-US";
+  if (lang === "日本語") return "ja-JP";
+  return "es-ES";
+}
+
+// Inicia en modo Registro por defecto
+let isRegistering = true;
+
+function syncModeTexts() {
+  const subtitle = document.getElementById("authSubtitle");
+  const submitBtn = document.getElementById("submitBtn");
+  const toggleBtn = document.getElementById("toggleModeBtn");
+
+  if (isRegistering) {
+    subtitle.textContent = t("auth.subtitle_register");
+    submitBtn.textContent = t("auth.btn_register");
+    toggleBtn.textContent = t("auth.have_account");
+  } else {
+    subtitle.textContent = t("auth.subtitle_login");
+    submitBtn.textContent = t("auth.btn_login");
+    toggleBtn.textContent = t("auth.no_account");
+  }
+}
+
+async function waitForHikariCloud(timeoutMs = 2500) {
+  if (window.HikariCloud && typeof window.HikariCloud.loadProfile === "function") {
+    return window.HikariCloud;
+  }
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 50));
+    if (window.HikariCloud && typeof window.HikariCloud.loadProfile === "function") {
+      return window.HikariCloud;
+    }
+  }
+  return null;
+}
+
+function applyProfileToLocalStorage(email, profile) {
+  if (!profile) return;
+  const cleanEmail = (email || "").trim().toLowerCase();
+  localStorage.setItem("hikariUserLoggedIn", "true");
+  localStorage.setItem("hikariHasEnteredApp", "true");
+  localStorage.setItem("hikariCurrentEmail", cleanEmail);
+  if (profile.username) localStorage.setItem("hikariUsername", profile.username);
+  if (profile.fullname) localStorage.setItem("hikariFullname", profile.fullname);
+  localStorage.setItem("hikariAvatar", profile.avatar || DEFAULT_AVATAR);
+  if (profile.banner) localStorage.setItem("hikariBanner", profile.banner);
+  if (profile.bio) localStorage.setItem("hikariBio", profile.bio);
+  if (profile.age) localStorage.setItem("hikariAge", profile.age);
+  if (profile.joinDate) localStorage.setItem("hikariJoinDate", profile.joinDate);
+  if (profile.likes) localStorage.setItem("hikariLikes", JSON.stringify(profile.likes));
+
+  if (cleanEmail) {
+    const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+    usersDb[cleanEmail] = {
+      ...(usersDb[cleanEmail] || {}),
+      ...profile,
+      email: cleanEmail
+    };
+    localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+  }
+}
+
+async function safeLoadCloudProfile(email) {
+  const cloud = await waitForHikariCloud();
+  if (!cloud || typeof cloud.loadProfile !== "function") {
+    return null;
+  }
+  try {
+    return await cloud.loadProfile(email);
+  } catch (err) {
+    console.warn("No se pudo consultar perfil en la nube:", err);
+    return null;
+  }
+}
+
+async function safeSaveCloudProfile(email, data) {
+  const cloud = await waitForHikariCloud();
+  if (!cloud || typeof cloud.saveProfile !== "function") {
+    return;
+  }
+  try {
+    await cloud.saveProfile(email, data);
+  } catch (err) {
+    console.warn("No se pudo guardar perfil en la nube:", err);
+  }
+}
+
+function togglePasswordVisibility(inputId, iconId) {
+  const passInput = document.getElementById(inputId);
+  const eyeIcon = document.getElementById(iconId);
+  const isHidden = passInput.type === "password";
+
+  passInput.type = isHidden ? "text" : "password";
+  eyeIcon.classList.toggle("fa-eye", !isHidden);
+  eyeIcon.classList.toggle("fa-eye-slash", isHidden);
+}
+
+function exitResetView(e) {
+  if (e) e.preventDefault();
+  window.history.replaceState({}, document.title, window.location.pathname);
+  document.getElementById("resetPasswordSection").style.display = "none";
+  document.getElementById("loginSection").style.display = "block";
+  clearErrors();
+  syncModeTexts();
+}
+
+async function handleForgotPassword(e) {
+  e.preventDefault();
+  clearErrors();
+
+  const emailField = document.getElementById("email");
+  const resetMsg = document.getElementById("resetInfoMsg");
+  const forgotBtn = document.getElementById("forgotPassBtn");
+  const emailInput = emailField.value.trim().toLowerCase();
+
+  if (!emailInput) {
+    emailField.focus();
+    alert(t("auth.enter_email_first"));
+    return;
+  }
+
+  const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+  const cloudUser = await safeLoadCloudProfile(emailInput);
+  const existingUser = cloudUser || usersDb[emailInput];
+
+  if (!existingUser) {
+    document.getElementById("emailError").style.display = "block";
+    return;
+  }
+
+  if (
+    !window.emailjs ||
+    !EMAILJS_CONFIG.publicKey || EMAILJS_CONFIG.publicKey.startsWith("TU_") ||
+    !EMAILJS_CONFIG.serviceId || EMAILJS_CONFIG.serviceId.startsWith("TU_") ||
+    !EMAILJS_CONFIG.templateId || EMAILJS_CONFIG.templateId.startsWith("TU_")
+  ) {
+    alert(t("auth.emailjs_not_configured"));
+    return;
+  }
+
+  const resetToken = Math.random().toString(36).substring(2) + Date.now().toString(36);
+  localStorage.setItem("hikariPendingReset_" + emailInput, resetToken);
+
+  const recoveryLink = `${REDIRECT_BASE_URL}?reset=1&email=${encodeURIComponent(emailInput)}&token=${encodeURIComponent(resetToken)}`;
+
+  const originalBtnText = forgotBtn.textContent;
+  forgotBtn.textContent = t("auth.sending_link");
+  forgotBtn.style.pointerEvents = "none";
+
+  try {
+    await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+      to_email: emailInput,
+      email: emailInput,
+      username: existingUser.username || emailInput,
+      recovery_link: recoveryLink,
+      app_name: "Hikari Play"
+    });
+
+    resetMsg.textContent = t("auth.link_sent");
+    resetMsg.style.display = "block";
+  } catch (err) {
+    console.error("Error enviando correo con EmailJS:", err);
+    alert(t("auth.send_link_error"));
+  } finally {
+    forgotBtn.textContent = originalBtnText;
+    forgotBtn.style.pointerEvents = "auto";
+  }
+}
+
+document.getElementById("resetPasswordForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  clearErrors();
+
+  const emailVal = document.getElementById("resetEmailInput").value.trim().toLowerCase();
+  const newPass = document.getElementById("newPasswordInput").value;
+  const confirmPass = document.getElementById("confirmNewPasswordInput").value;
+  const urlParams = new URLSearchParams(window.location.search);
+  const linkEmail = (urlParams.get("email") || "").trim().toLowerCase();
+  const linkToken = urlParams.get("token") || "";
+
+  const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+  const cloudUser = await safeLoadCloudProfile(emailVal);
+  const targetUser = cloudUser || usersDb[emailVal];
+  const savedToken = localStorage.getItem("hikariPendingReset_" + emailVal);
+
+  if (!targetUser || (linkEmail && emailVal !== linkEmail) || !savedToken || savedToken !== linkToken) {
+    document.getElementById("resetEmailNotFoundError").style.display = "block";
+    return;
+  }
+
+  if (newPass !== confirmPass) {
+    document.getElementById("passwordMismatchError").style.display = "block";
+    return;
+  }
+
+  usersDb[emailVal] = { ...(targetUser || {}), password: newPass, email: emailVal };
+  localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+  localStorage.removeItem("hikariPendingReset_" + emailVal);
+  await safeSaveCloudProfile(emailVal, { password: newPass });
+
+  exitResetView();
+  if (isRegistering) toggleMode();
+  document.getElementById("email").value = emailVal;
+  const resetMsg = document.getElementById("resetInfoMsg");
+  resetMsg.textContent = t("auth.password_updated");
+  resetMsg.style.display = "block";
+});
+
+function clearErrors() {
+  document.querySelectorAll(".error-msg").forEach(el => el.style.display = "none");
+  const resetMsg = document.getElementById("resetInfoMsg");
+  if (resetMsg) resetMsg.style.display = "none";
+}
+
+function toggleMode(e) {
+  if (e) e.preventDefault();
+  isRegistering = !isRegistering;
+  clearErrors();
+
+  const userGroup = document.getElementById("usernameGroup");
+  const regUsernameInput = document.getElementById("regUsername");
+  const passwordInput = document.getElementById("password");
+  const forgotBtn = document.getElementById("forgotPassBtn");
+
+  if (isRegistering) {
+    userGroup.style.display = "block";
+    regUsernameInput.setAttribute("required", "true");
+    passwordInput.setAttribute("autocomplete", "new-password");
+    forgotBtn.style.display = "none";
+  } else {
+    userGroup.style.display = "none";
+    regUsernameInput.removeAttribute("required");
+    regUsernameInput.value = "";
+    passwordInput.setAttribute("autocomplete", "current-password");
+    forgotBtn.style.display = "inline";
+  }
+
+  syncModeTexts();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  if (window.HikariI18n) {
+    window.HikariI18n.apply();
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+
+  if (urlParams.get("reset") === "1") {
+    const emailFromLink = urlParams.get("email") || "";
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("resetPasswordSection").style.display = "block";
+    if (emailFromLink) {
+      document.getElementById("resetEmailInput").value = emailFromLink;
+    }
+    return;
+  }
+
+  if (localStorage.getItem("hikariUserLoggedIn") === "true") {
+    window.location.replace("index.html");
+    return;
+  }
+
+  const savedEmail = (localStorage.getItem("hikariCurrentEmail") || "").trim();
+  if (!savedEmail) {
+    document.getElementById("email").value = "";
+  }
+
+  if (urlParams.get("mode") === "login" && isRegistering) {
+    toggleMode();
+  } else {
+    syncModeTexts();
+  }
+});
+
+window.addEventListener("hikari:lang-changed", () => {
+  if (window.HikariI18n) window.HikariI18n.apply();
+  syncModeTexts();
+});
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "hikariAppLang") {
+    if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+    syncModeTexts();
+  }
+});
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  clearErrors();
+
+  const submitBtn = document.getElementById("submitBtn");
+  const emailInput = document.getElementById("email").value.trim().toLowerCase();
+  const passwordInput = document.getElementById("password").value;
+  const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+  const usernamesList = JSON.parse(localStorage.getItem("hikariAllUsernames") || "[]");
+
+  if (submitBtn) submitBtn.disabled = true;
+
+  try {
+    if (isRegistering) {
+      const usernameInput = document.getElementById("regUsername").value.trim().toLowerCase().replace(/^@+/, "");
+      const cloudExisting = await safeLoadCloudProfile(emailInput);
+
+      if (usersDb[emailInput] || cloudExisting) {
+        document.getElementById("emailExistsError").style.display = "block";
+        return;
+      }
+
+      if (!usernameInput || usernamesList.includes(usernameInput)) {
+        document.getElementById("usernameTakenError").style.display = "block";
+        return;
+      }
+
+      const joinDate = new Date().toLocaleDateString(getDateLocale(), { month: 'long', year: 'numeric' });
+      const newUser = {
+        email: emailInput,
+        username: usernameInput,
+        fullname: usernameInput,
+        avatar: DEFAULT_AVATAR,
+        password: passwordInput,
+        joinDate: joinDate
+      };
+
+      usernamesList.push(usernameInput);
+      localStorage.setItem("hikariAllUsernames", JSON.stringify(usernamesList));
+      applyProfileToLocalStorage(emailInput, newUser);
+      await safeSaveCloudProfile(emailInput, newUser);
+
+      window.location.replace("editar-perfil.html");
+    } else {
+      const cloudUser = await safeLoadCloudProfile(emailInput);
+      const userData = cloudUser || usersDb[emailInput];
+
+      if (!userData) {
+        document.getElementById("emailError").style.display = "block";
+        return;
+      }
+
+      if (userData.password && userData.password !== passwordInput) {
+        alert(t("auth.wrong_password"));
+        return;
+      }
+
+      applyProfileToLocalStorage(emailInput, userData);
+      window.location.replace("index.html");
+    }
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+});
+
+// Refuerzo anti-zoom en gestos táctiles y teclado
+document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./js/sw.js")
+        .then((reg) => console.log("Service Worker registrado con éxito:", reg.scope))
+        .catch((err) => console.log("Error al registrar el Service Worker:", err));
+    });
+  }
+</script>
+</body>
+</html>
