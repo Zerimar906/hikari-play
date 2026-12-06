@@ -36,11 +36,11 @@
           <span class="movie-section-title">Elfen Lied</span>
 
           <div class="movie-action-row">
-              <button type="button" id="btnMovieLike" class="like-counter-btn" onclick="toggleMovieLike()">
+              <button type="button" id="btnMovieLike" class="like-counter-btn" onclick="toggleMovieLike()" aria-label="Me gusta">
                   <i class="bi bi-hand-thumbs-up"></i>
                   <span id="movieLikeCount" class="like-count">0</span>
               </button>
-              <button type="button" id="btnMovieSail" class="sail-save-btn" onclick="toggleMovieFavorite()">
+              <button type="button" id="btnMovieSail" class="sail-save-btn" onclick="toggleMovieFavorite()" aria-label="Favoritos">
                   <i class="bi bi-bookmark"></i>
                   <span class="sail-label">Favoritos</span>
               </button>
@@ -50,9 +50,9 @@
 
   <div class="info-details">
       <div class="meta-grid">
-          <div class="meta-item"><span class="meta-label" data-i18n="card.year_label">Año:</span> <span>2004</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="card.status_label">Estado:</span> <span id="statusValue" class="status-badge">Finalizado</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="card.genres_label">Géneros:</span> <span id="genresValue">Acción • Gore</span></div>
+          <div class="meta-item"><span id="yearLabel" class="meta-label" data-i18n="card.year_label">Año:</span> <span>2004</span></div>
+          <div class="meta-item"><span id="statusLabel" class="meta-label" data-i18n="card.status_label">Estado:</span> <span id="statusValue" class="status-badge">Finalizado</span></div>
+          <div class="meta-item"><span id="genresLabel" class="meta-label" data-i18n="card.genres_label">Géneros:</span> <span id="genresValue">Acción • Gore</span></div>
       </div>
 
       <div id="synopsisWrap" class="synopsis-wrap collapsed">
@@ -170,6 +170,9 @@ function applyCardTranslations() {
     const pack = CARD_I18N[lang];
     document.documentElement.lang = lang === "English" ? "en" : (lang === "日本語" ? "ja" : "es");
 
+    document.getElementById("yearLabel").textContent = pack.yearLabel;
+    document.getElementById("statusLabel").textContent = pack.statusLabel;
+    document.getElementById("genresLabel").textContent = pack.genresLabel;
     document.getElementById("statusValue").textContent = pack.status;
     document.getElementById("genresValue").textContent = pack.genres;
     document.getElementById("synopsisLabel").textContent = pack.synopsisLabel;
@@ -178,7 +181,10 @@ function applyCardTranslations() {
 
     const wrap = document.getElementById("synopsisWrap");
     const isCollapsed = wrap && wrap.classList.contains("collapsed");
-    document.getElementById("synopsisToggleLabel").textContent = isCollapsed ? pack.readMore : pack.readLess;
+    const toggleLabel = isCollapsed ? pack.readMore : pack.readLess;
+    document.getElementById("synopsisToggleLabel").textContent = toggleLabel;
+    const toggleBtn = document.getElementById("btnSynopsisToggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-label", toggleLabel);
 
     document.querySelectorAll("#accordion .submenu a[data-ep]").forEach((link) => {
         const ep = link.getAttribute("data-ep");
@@ -225,9 +231,11 @@ function syncMovieActionsUI() {
     const btnSail = document.getElementById("btnMovieSail");
     if (btnSail) {
         btnSail.classList.toggle("saved", isSaved);
+        const favText = isSaved ? pack.saved : pack.fav;
+        btnSail.setAttribute("aria-label", favText);
         const label = btnSail.querySelector(".sail-label");
         if (label) {
-            label.textContent = isSaved ? pack.saved : pack.fav;
+            label.textContent = favText;
         }
     }
 }
@@ -282,8 +290,10 @@ function toggleSynopsis() {
     if (!wrap || !btn || !label) return;
 
     const isCollapsed = wrap.classList.toggle("collapsed");
+    const nextText = isCollapsed ? pack.readMore : pack.readLess;
     btn.setAttribute("aria-expanded", String(!isCollapsed));
-    label.textContent = isCollapsed ? pack.readMore : pack.readLess;
+    btn.setAttribute("aria-label", nextText);
+    label.textContent = nextText;
 }
 
 function initSynopsisToggle() {

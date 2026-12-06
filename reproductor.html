@@ -31,22 +31,22 @@
   <!-- Barra Superior con los controles en la esquina derecha -->
   <div class="player-top-bar">
     <div class="episode-title">
-      <a href="index.html" data-i18n-title="player.home_title" title="Inicio"><i class="bi bi-chevron-left"></i></a>
+      <a href="index.html" data-i18n-title="player.home_title" data-i18n-aria-label="player.home_title" title="Inicio" aria-label="Inicio"><i class="bi bi-chevron-left"></i></a>
       <span id="topEpisodeTitle">Estamos muertos T1 E4</span>
     </div>
 
     <div class="top-right-controls">
-      <button type="button" class="player-icon-btn" onclick="toggleQuickPrefs()" data-i18n-title="player.quick_prefs_title" title="Ajustes de reproducción">
+      <button type="button" class="player-icon-btn" onclick="toggleQuickPrefs()" data-i18n-title="player.quick_prefs_title" data-i18n-aria-label="player.quick_prefs_title" title="Ajustes de reproducción" aria-label="Ajustes de reproducción">
         <i class="bi bi-sliders"></i>
       </button>
-      <button type="button" class="player-icon-btn" onclick="toggleComments()" data-i18n-title="player.comments_title" title="Comentarios del episodio">
+      <button type="button" class="player-icon-btn" onclick="toggleComments()" data-i18n-title="player.comments_title" data-i18n-aria-label="player.comments_title" title="Comentarios del episodio" aria-label="Comentarios del episodio">
         <i class="bi bi-chat-dots"></i>
         <span id="commentCountBadge" class="comment-badge">0</span>
       </button>
-      <button type="button" class="player-icon-btn" onclick="shareCurrentEpisode()" data-i18n-title="player.share_title" title="Compartir">
+      <button type="button" class="player-icon-btn" onclick="shareCurrentEpisode()" data-i18n-title="player.share_title" data-i18n-aria-label="player.share_title" title="Compartir" aria-label="Compartir">
         <i class="bi bi-share-fill"></i>
       </button>
-      <a href="ajustes.html" class="player-icon-btn" data-i18n-title="player.go_settings_title" title="Ir a Ajustes">
+      <a href="ajustes.html" class="player-icon-btn" data-i18n-title="player.go_settings_title" data-i18n-aria-label="player.go_settings_title" title="Ir a Ajustes" aria-label="Ir a Ajustes">
         <i class="bi bi-gear"></i>
       </a>
     </div>
@@ -56,7 +56,7 @@
   <div id="quickPrefsDrawer" class="comments-drawer" style="z-index: 1001;">
     <div class="drawer-header">
       <span id="lblQuickPrefsTitle" data-i18n="player.quick_prefs">Ajustes del Reproductor</span>
-      <button type="button" class="close-drawer" onclick="toggleQuickPrefs()" data-i18n-title="player.close" title="Cerrar"><i class="bi bi-x"></i></button>
+      <button type="button" class="close-drawer" onclick="toggleQuickPrefs()" data-i18n-title="player.close" data-i18n-aria-label="player.close" title="Cerrar" aria-label="Cerrar"><i class="bi bi-x"></i></button>
     </div>
 
     <div style="padding: 14px; display: flex; flex-direction: column; gap: 12px; color: #fff; font-size: 0.88rem; overflow-y: auto;">
@@ -115,14 +115,14 @@
   <div id="commentsDrawer" class="comments-drawer">
     <div class="drawer-header">
       <span id="lblCommentsHeader" data-i18n="player.comments">Comentarios del Episodio</span>
-      <button type="button" class="close-drawer" onclick="toggleComments()" data-i18n-title="player.close" title="Cerrar"><i class="bi bi-x"></i></button>
+      <button type="button" class="close-drawer" onclick="toggleComments()" data-i18n-title="player.close" data-i18n-aria-label="player.close" title="Cerrar" aria-label="Cerrar"><i class="bi bi-x"></i></button>
     </div>
 
     <div id="commentsList" class="comments-list"></div>
 
     <form class="comment-input-box" onsubmit="postComment(event)">
       <input type="text" id="commentInput" data-i18n-placeholder="player.comment_placeholder" placeholder="Comenta algo del capítulo..." maxlength="150" required>
-      <button type="submit" data-i18n-title="player.send" title="Enviar"><i class="bi bi-send-fill"></i></button>
+      <button type="submit" data-i18n-title="player.send" data-i18n-aria-label="player.send" title="Enviar" aria-label="Enviar"><i class="bi bi-send-fill"></i></button>
     </form>
   </div>
 </div>
@@ -130,7 +130,7 @@
 <!-- Modal de Tarjeta Flotante al tocar un usuario -->
 <div id="miniProfileModal" class="mini-profile-modal" onclick="closeMiniProfile(event)">
   <div class="mini-card" onclick="event.stopPropagation()">
-    <button type="button" class="mini-close" onclick="document.getElementById('miniProfileModal').classList.remove('show')" data-i18n-title="player.close" title="Cerrar"><i class="bi bi-x"></i></button>
+    <button type="button" class="mini-close" onclick="document.getElementById('miniProfileModal').classList.remove('show')" data-i18n-title="player.close" data-i18n-aria-label="player.close" title="Cerrar" aria-label="Cerrar"><i class="bi bi-x"></i></button>
     <div id="miniBanner" class="mini-banner"></div>
     <div class="mini-content">
       <img id="miniAvatar" class="mini-avatar" src="img/Logo.png" alt="Avatar de usuario">
@@ -502,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyAllSettings();
 });
 
+window.addEventListener("hikari:lang-changed", applyAllSettings);
 window.addEventListener("storage", applyAllSettings);
 </script>
 

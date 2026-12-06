@@ -29,7 +29,7 @@
       </div>
 
       <div class="logo-ring">
-        <img src="img/Logo.png" alt="Hikari Play">
+        <img src="img/Logo.png" alt="Hikari Play" data-i18n-alt="share.logo_alt">
       </div>
 
       <h2 class="promo-title"><span data-i18n="share.promo_prefix">Disfruta</span> <span>Hikari Play</span> <span data-i18n="share.promo_suffix">en compañía</span></h2>
@@ -74,12 +74,18 @@
       return window.HikariI18n ? window.HikariI18n.t(key) : key;
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    function refreshShareLang() {
       const box = document.getElementById("shareUrlBox");
       if (box) box.textContent = SHARE_URL;
       if (window.HikariI18n) {
         window.HikariI18n.apply();
       }
+    }
+
+    document.addEventListener("DOMContentLoaded", refreshShareLang);
+    window.addEventListener("hikari:lang-changed", refreshShareLang);
+    window.addEventListener("storage", (e) => {
+      if (e.key === "hikariAppLang") refreshShareLang();
     });
 
     async function shareViaApps() {

@@ -42,7 +42,7 @@
         <label for="password" data-i18n="auth.password_label">Contraseña</label>
         <div class="password-wrapper">
           <input type="password" id="password" required minlength="6" placeholder="••••••••" autocomplete="new-password">
-          <button type="button" class="btn-toggle-pass" id="togglePasswordBtn" onclick="togglePasswordVisibility('password', 'passwordEyeIcon')" data-i18n-title="auth.toggle_pass" title="Mostrar u ocultar contraseña">
+          <button type="button" class="btn-toggle-pass" id="togglePasswordBtn" onclick="togglePasswordVisibility('password', 'passwordEyeIcon')" data-i18n-title="auth.toggle_pass" data-i18n-aria-label="auth.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
             <i class="fas fa-eye" id="passwordEyeIcon"></i>
           </button>
         </div>
@@ -71,7 +71,7 @@
         <label for="newPasswordInput" data-i18n="auth.new_password_label">Nueva contraseña</label>
         <div class="password-wrapper">
           <input type="password" id="newPasswordInput" required minlength="6" data-i18n-placeholder="auth.min_6_chars" placeholder="Mínimo 6 caracteres">
-          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEyeIcon')" data-i18n-title="auth.toggle_pass" title="Mostrar u ocultar contraseña">
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEyeIcon')" data-i18n-title="auth.toggle_pass" data-i18n-aria-label="auth.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
             <i class="fas fa-eye" id="newPassEyeIcon"></i>
           </button>
         </div>
@@ -81,7 +81,7 @@
         <label for="confirmNewPasswordInput" data-i18n="auth.confirm_password_label">Confirmar nueva contraseña</label>
         <div class="password-wrapper">
           <input type="password" id="confirmNewPasswordInput" required minlength="6" data-i18n-placeholder="auth.repeat_password" placeholder="Repite tu contraseña">
-          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmNewPasswordInput', 'confirmPassEyeIcon')" data-i18n-title="auth.toggle_pass" title="Mostrar u ocultar contraseña">
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmNewPasswordInput', 'confirmPassEyeIcon')" data-i18n-title="auth.toggle_pass" data-i18n-aria-label="auth.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
             <i class="fas fa-eye" id="confirmPassEyeIcon"></i>
           </button>
         </div>

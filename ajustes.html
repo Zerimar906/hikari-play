@@ -23,7 +23,7 @@
 
   <section class="account-hero">
     <div class="hero-user">
-      <img id="accAvatar" class="hero-avatar" src="img/Logo.png" alt="Avatar">
+      <img id="accAvatar" class="hero-avatar" src="img/Logo.png" alt="Avatar" data-i18n-alt="profile.avatar_alt">
       <div class="hero-meta">
         <h1 id="accTitle" class="hero-name" data-i18n="settings.guest">Invitado Hikari</h1>
         <div id="accId" class="hero-id">ID: 00000000</div>
@@ -31,10 +31,10 @@
     </div>
 
     <div class="hero-actions">
-      <button type="button" class="hero-icon-btn share-ico" title="Compartir" onclick="window.location.href='compartir.html'">
+      <button type="button" class="hero-icon-btn share-ico" title="Compartir" data-i18n-title="settings.share_btn" onclick="window.location.href='compartir.html'">
         <i class="fas fa-share-alt"></i>
       </button>
-      <button type="button" class="hero-icon-btn" title="Notificaciones" onclick="showToast(t('settings.no_notifications'))">
+      <button type="button" class="hero-icon-btn" title="Notificaciones" data-i18n-title="settings.notifications_btn" onclick="showToast(t('settings.no_notifications'))">
         <i class="far fa-bell"></i>
       </button>
     </div>
@@ -242,6 +242,13 @@
     }
   }
 
+  function refreshAllDynamicSettingsUI() {
+    applyUserNameIfLoggedIn();
+    updateLangSummary();
+    updateQualitySummary();
+    renderFavoritesRail();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
     const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
@@ -298,6 +305,15 @@
     renderFavoritesRail();
   });
 
+  window.addEventListener("hikari:lang-changed", (e) => {
+    const lang = (e.detail && e.detail.lang) || localStorage.getItem("hikariAppLang") || "Español";
+    document.getElementById("selAppLang").value = lang;
+    if (window.HikariLang) {
+      window.HikariLang.apply(lang);
+    }
+    refreshAllDynamicSettingsUI();
+  });
+
   function toggleSubPanel(panelId, btnId) {
     document.getElementById(panelId).classList.toggle("open");
     document.getElementById(btnId).classList.toggle("open");
@@ -312,12 +328,9 @@
       window.HikariLang.setLanguage(appLang);
     } else {
       localStorage.setItem("hikariAppLang", appLang);
+      refreshAllDynamicSettingsUI();
     }
 
-    applyUserNameIfLoggedIn();
-    updateLangSummary();
-    updateQualitySummary();
-    renderFavoritesRail();
     showToast(t("settings.toast_lang_saved"));
   }
 
@@ -375,7 +388,10 @@
   function copyRecommendation(id) {
     const item = getFavorites().find(f => String(f.id) === String(id));
     if (!item) return;
-    const text = `Te recomiendo ${item.title} (${item.type}) en Hikari Play`;
+    const tpl = t("settings.rec_template");
+    const text = tpl !== "settings.rec_template"
+      ? tpl.replace("{title}", item.title).replace("{type}", item.type)
+      : `Te recomiendo ${item.title} (${item.type}) en Hikari Play`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
         showToast(t("settings.toast_rec_copied"));
@@ -426,10 +442,10 @@
             <div class="rail-title">${escapeHtml(item.title)}</div>
           ${openTagEnd}
           <div class="rail-actions">
-            <button type="button" class="rail-mini-btn" title="Copiar recomendación" onclick="copyRecommendation('${escapeHtml(String(item.id))}')">
+            <button type="button" class="rail-mini-btn" title="Copiar recomendación" data-i18n-title="settings.copy_rec_btn" onclick="copyRecommendation('${escapeHtml(String(item.id))}')">
               <i class="fas fa-share"></i>
             </button>
-            <button type="button" class="rail-mini-btn" title="Quitar" onclick="removeFavoriteById('${escapeHtml(String(item.id))}')">
+            <button type="button" class="rail-mini-btn" title="Quitar" data-i18n-title="settings.remove_fav_btn" onclick="removeFavoriteById('${escapeHtml(String(item.id))}')">
               <i class="fas fa-times"></i>
             </button>
           </div>

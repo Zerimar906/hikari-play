@@ -1,14 +1,17 @@
 (function () {
-  const SETTINGS = {
-    appLang: localStorage.getItem("hikariAppLang") || "Español",
-    audioLang: localStorage.getItem("hikariAudioLang") || "Japonés (Original)",
-    subLang: localStorage.getItem("hikariSubLang") || "Español",
-    videoQuality: localStorage.getItem("hikariVideoQuality") || "Automática",
-    energySaver: localStorage.getItem("hikariEnergySaver") === "true",
-    dataSaver: localStorage.getItem("hikariDataSaver") === "true",
-    autoplay: localStorage.getItem("hikariAutoplay") !== "false"
-  };
+  function readSettings() {
+    return {
+      appLang: localStorage.getItem("hikariAppLang") || "Español",
+      audioLang: localStorage.getItem("hikariAudioLang") || "Japonés (Original)",
+      subLang: localStorage.getItem("hikariSubLang") || "Español",
+      videoQuality: localStorage.getItem("hikariVideoQuality") || "Automática",
+      energySaver: localStorage.getItem("hikariEnergySaver") === "true",
+      dataSaver: localStorage.getItem("hikariDataSaver") === "true",
+      autoplay: localStorage.getItem("hikariAutoplay") !== "false"
+    };
+  }
 
+  let SETTINGS = readSettings();
   window.HikariSettings = SETTINGS;
 
   function applyEnergySaver() {
@@ -20,14 +23,18 @@
     if (!SETTINGS.dataSaver) return;
 
     document.querySelectorAll("video").forEach((video) => {
-      video.preload = "none";
+      if (!video.getAttribute("src") && video.preload !== "none") {
+        video.preload = "none";
+      }
     });
 
     document.querySelectorAll("img").forEach((img) => {
       if (!img.hasAttribute("loading")) {
         img.setAttribute("loading", "lazy");
       }
-      img.setAttribute("decoding", "async");
+      if (!img.hasAttribute("decoding")) {
+        img.setAttribute("decoding", "async");
+      }
     });
   }
 
@@ -55,14 +62,15 @@
       });
     }
 
-    // 2. Calidad preferida (si tu reproductor expone setQuality o selectores con data-quality)
+    // 2. Calidad preferida (selectores con data-quality)
     const qualitySelectors = document.querySelectorAll("[data-quality]");
-    if (qualitySelectors.length && SETTINGS.videoQuality !== "Automática") {
-      const target = SETTINGS.videoQuality.split(" ")[0]; // ej. "1080p", "720p", "480p"
+    if (qualitySelectors.length) {
+      const target = SETTINGS.videoQuality !== "Automática"
+        ? SETTINGS.videoQuality.split(" ")[0]
+        : null;
+
       qualitySelectors.forEach((el) => {
-        if (el.dataset.quality === target) {
-          el.classList.add("is-preferred-quality");
-        }
+        el.classList.toggle("is-preferred-quality", Boolean(target && el.dataset.quality === target));
       });
     }
 
@@ -76,11 +84,15 @@
         (SETTINGS.subLang === "English" && (label.includes("en") || label.includes("english")))
       ) {
         track.mode = "showing";
+      } else {
+        track.mode = "hidden";
       }
     });
   }
 
   function runAll() {
+    SETTINGS = readSettings();
+    window.HikariSettings = SETTINGS;
     applyLanguageAttribute();
     applyEnergySaver();
     applyDataSaver();
@@ -92,4 +104,12 @@
   } else {
     runAll();
   }
+
+  window.addEventListener("hikari:lang-changed", runAll);
+  window.addEventListener("hikari:settings-changed", runAll);
+  window.addEventListener("storage", (e) => {
+    if (!e.key || e.key.startsWith("hikari")) {
+      runAll();
+    }
+  });
 })();

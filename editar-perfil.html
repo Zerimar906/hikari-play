@@ -17,10 +17,10 @@
 <body>
 
 <div class="social-card">
-  <a href="perfil.html" class="btn-back" data-i18n-title="edit_profile.back_to_profile" title="Volver al perfil" aria-label="Volver al perfil">
+  <a href="perfil.html" class="btn-back" data-i18n-title="edit_profile.back_to_profile" data-i18n-aria-label="edit_profile.back_to_profile" title="Volver al perfil" aria-label="Volver al perfil">
     <i class="fas fa-arrow-left"></i>
   </a>
-  <button type="button" class="btn-top-banner" onclick="document.getElementById('bannerFile').click()">
+  <button type="button" class="btn-top-banner" onclick="document.getElementById('bannerFile').click()" data-i18n-aria-label="edit_profile.banner_btn" aria-label="Fondo">
     <i class="fas fa-image"></i> <span data-i18n="edit_profile.banner_btn">Fondo</span>
   </button>
   <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none">
@@ -31,7 +31,7 @@
     <div class="avatar-row">
       <div class="avatar-box">
         <img id="avatarPreview" class="avatar-img" src="img/Logo2.png" alt="Avatar">
-        <label for="avatarFile" class="avatar-cam-badge" data-i18n-title="edit_profile.change_photo" title="Cambiar foto">
+        <label for="avatarFile" class="avatar-cam-badge" data-i18n-title="edit_profile.change_photo" data-i18n-aria-label="edit_profile.change_photo" title="Cambiar foto" aria-label="Cambiar foto">
           <i class="fas fa-camera"></i>
         </label>
         <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp,image/avif" style="display:none">
@@ -79,7 +79,7 @@
         <div class="field-group">
           <label data-i18n="edit_profile.likes_label">Intereses y Gustos (Máximo 3)</label>
           <div class="dropdown-wrapper">
-            <div class="dropdown-trigger" onclick="toggleDropdown()">
+            <div class="dropdown-trigger" onclick="toggleDropdown()" role="button" tabindex="0">
               <span id="dropdownLabel" data-i18n="edit_profile.select_likes">Seleccionar gustos...</span>
               <i class="fas fa-chevron-down" style="font-size:0.75rem; color:#7d8597;"></i>
             </div>
@@ -116,7 +116,7 @@
             <label for="currentPasswordInput" data-i18n="edit_profile.current_password_label">Contraseña actual</label>
             <div class="password-wrapper">
               <input type="password" id="currentPasswordInput" class="clean-input" data-i18n-placeholder="edit_profile.current_password_placeholder" placeholder="Escribe tu contraseña actual">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('currentPasswordInput', 'currentPassEye')" data-i18n-title="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('currentPasswordInput', 'currentPassEye')" data-i18n-title="edit_profile.toggle_pass" data-i18n-aria-label="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
                 <i class="fas fa-eye" id="currentPassEye"></i>
               </button>
             </div>
@@ -125,7 +125,7 @@
             <label for="newPasswordInput" data-i18n="edit_profile.new_password_label">Nueva contraseña</label>
             <div class="password-wrapper">
               <input type="password" id="newPasswordInput" class="clean-input" data-i18n-placeholder="edit_profile.new_password_placeholder" placeholder="Mínimo 6 caracteres">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEye')" data-i18n-title="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPasswordInput', 'newPassEye')" data-i18n-title="edit_profile.toggle_pass" data-i18n-aria-label="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
                 <i class="fas fa-eye" id="newPassEye"></i>
               </button>
             </div>
@@ -134,7 +134,7 @@
             <label for="confirmPasswordInput" data-i18n="edit_profile.confirm_password_label">Confirmar nueva contraseña</label>
             <div class="password-wrapper">
               <input type="password" id="confirmPasswordInput" class="clean-input" data-i18n-placeholder="edit_profile.confirm_password_placeholder" placeholder="Repite la contraseña">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPasswordInput', 'confirmPassEye')" data-i18n-title="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPasswordInput', 'confirmPassEye')" data-i18n-title="edit_profile.toggle_pass" data-i18n-aria-label="edit_profile.toggle_pass" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
                 <i class="fas fa-eye" id="confirmPassEye"></i>
               </button>
             </div>
@@ -312,7 +312,7 @@ function updateBioCounter() {
 
 document.addEventListener("DOMContentLoaded", () => {
   if (!ensureSessionOnReload()) {
-    window.location.href = "https://zerimar906.github.io/hikari-play/login.html";
+    window.location.href = "login.html";
     return;
   }
 
@@ -758,6 +758,10 @@ document.getElementById("profileForm").addEventListener("submit", async (e) => {
   const cleanAvatar = (base64Avatar && !base64Avatar.startsWith("data:image/gif")) ? base64Avatar : (localStorage.getItem("hikariAvatar") || "img/Logo2.png");
   const cleanBanner = (base64Banner && !base64Banner.startsWith("data:image/gif")) ? base64Banner : (localStorage.getItem("hikariBanner") || "");
 
+  if (saveBtn) {
+    saveBtn.disabled = true;
+  }
+
   localStorage.setItem("hikariUserLoggedIn", "true");
   localStorage.setItem("hikariUsername", newUsername);
   localStorage.setItem("hikariFullname", newFullname);
@@ -961,7 +965,7 @@ async function executeAccountDeletion() {
     }
   }
 
-  window.location.replace("https://zerimar906.github.io/hikari-play/login.html");
+  window.location.replace("login.html?mode=login");
 }
 
 window.addEventListener("storage", (e) => {
@@ -980,6 +984,3 @@ if ("serviceWorker" in navigator) {
       .catch((err) => console.log("Error al registrar el Service Worker:", err));
   });
 }
-</script>
-</body>
-</html>

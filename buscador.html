@@ -19,7 +19,7 @@
 
   <!-- Barra de búsqueda fija superior -->
   <header class="search-header">
-    <a href="index.html" class="back-btn" data-i18n-title="search.back_home" title="Volver al inicio" aria-label="Volver al inicio">
+    <a href="index.html" class="back-btn" data-i18n-title="search.back_home" data-i18n-aria-label="search.back_home" title="Volver al inicio" aria-label="Volver al inicio">
       <i class="fas fa-arrow-left"></i>
     </a>
     <div class="search-box">
@@ -29,12 +29,13 @@
         type="search"
         class="search-input"
         data-i18n-placeholder="search.input_placeholder"
+        data-i18n-aria-label="search.input_aria"
         placeholder="Buscar anime, serie o película..."
         id="myInput"
         oninput="filtrarAnime()"
         aria-label="Buscar anime"
       />
-      <button type="button" id="clearBtn" class="clear-btn" onclick="limpiarBusqueda()" data-i18n-title="search.clear" title="Limpiar" aria-label="Limpiar búsqueda">
+      <button type="button" id="clearBtn" class="clear-btn" onclick="limpiarBusqueda()" data-i18n-title="search.clear" data-i18n-aria-label="search.clear" title="Limpiar" aria-label="Limpiar búsqueda">
         <i class="fas fa-times"></i>
       </button>
     </div>
@@ -46,53 +47,53 @@
       <div class="results-meta">
         <div class="genre-filter-wrap" id="genreDropdownWrap">
           <input type="hidden" id="genreFilter" value="">
-          <button type="button" class="genre-trigger" id="genreTrigger" aria-expanded="false" aria-label="Filtrar por género">
+          <button type="button" class="genre-trigger" id="genreTrigger" aria-expanded="false" aria-label="Filtrar por género" data-i18n-aria-label="search.filter_genre_aria">
             <i class="fas fa-filter"></i>
             <span id="genreSelectedLabel" data-i18n="search.genres">Géneros</span>
             <i class="fas fa-chevron-down genre-chevron"></i>
           </button>
 
           <ul class="genre-menu" id="genreMenu" role="listbox">
-            <li class="genre-option active" data-value="" data-i18n="search.genres">Géneros</li>
-            <li class="genre-option" data-value="accion" data-i18n="genre.action">Acción</li>
-            <li class="genre-option" data-value="animacion" data-i18n="genre.animation">Animación</li>
-            <li class="genre-option" data-value="artes marciales" data-i18n="genre.martial_arts">Artes marciales</li>
-            <li class="genre-option" data-value="aventura" data-i18n="genre.adventure">Aventura</li>
-            <li class="genre-option" data-value="belica" data-i18n="genre.war">Bélica</li>
-            <li class="genre-option" data-value="biografia" data-i18n="genre.biography">Biografía</li>
-            <li class="genre-option" data-value="ciencia ficcion" data-i18n="genre.sci_fi">Ciencia ficción</li>
-            <li class="genre-option" data-value="comedia" data-i18n="genre.comedy">Comedia</li>
-            <li class="genre-option" data-value="crimen" data-i18n="genre.crime">Crimen</li>
-            <li class="genre-option" data-value="demonios" data-i18n="genre.demons">Demonios</li>
-            <li class="genre-option" data-value="deportes" data-i18n="genre.sports">Deportes</li>
-            <li class="genre-option" data-value="documental" data-i18n="genre.documentary">Documental</li>
-            <li class="genre-option" data-value="drama" data-i18n="genre.drama">Drama</li>
-            <li class="genre-option" data-value="ecchi" data-i18n="genre.ecchi">Ecchi</li>
-            <li class="genre-option" data-value="escolar" data-i18n="genre.school">Escolar</li>
-            <li class="genre-option" data-value="familia" data-i18n="genre.family">Familia</li>
-            <li class="genre-option" data-value="fantasia" data-i18n="genre.fantasy">Fantasía</li>
-            <li class="genre-option" data-value="gore" data-i18n="genre.gore">Gore</li>
-            <li class="genre-option" data-value="historico" data-i18n="genre.historical">Histórico</li>
-            <li class="genre-option" data-value="isekai" data-i18n="genre.isekai">Isekai</li>
-            <li class="genre-option" data-value="legal" data-i18n="genre.legal">Legal</li>
-            <li class="genre-option" data-value="magia" data-i18n="genre.magic">Magia</li>
-            <li class="genre-option" data-value="mecha" data-i18n="genre.mecha">Mecha</li>
-            <li class="genre-option" data-value="medico" data-i18n="genre.medical">Médico</li>
-            <li class="genre-option" data-value="melodrama" data-i18n="genre.melodrama">Melodrama</li>
-            <li class="genre-option" data-value="militar" data-i18n="genre.military">Militar</li>
-            <li class="genre-option" data-value="misterio" data-i18n="genre.mystery">Misterio</li>
-            <li class="genre-option" data-value="musical" data-i18n="genre.musical">Musical</li>
-            <li class="genre-option" data-value="negocios" data-i18n="genre.business">Negocios</li>
-            <li class="genre-option" data-value="policial" data-i18n="genre.police">Policial</li>
-            <li class="genre-option" data-value="psicologico" data-i18n="genre.psychological">Psicológico</li>
-            <li class="genre-option" data-value="recuentos de la vida" data-i18n="genre.slice_of_life">Recuentos de la vida</li>
-            <li class="genre-option" data-value="romance" data-i18n="genre.romance">Romance</li>
-            <li class="genre-option" data-value="romantica" data-i18n="genre.romantic">Romántica</li>
-            <li class="genre-option" data-value="sobrenatural" data-i18n="genre.supernatural">Sobrenatural</li>
-            <li class="genre-option" data-value="suspenso" data-i18n="genre.suspense">Suspenso</li>
-            <li class="genre-option" data-value="terror" data-i18n="genre.horror">Terror</li>
-            <li class="genre-option" data-value="thriller" data-i18n="genre.thriller">Thriller</li>
-            <li class="genre-option" data-value="western" data-i18n="genre.western">Western</li>
+            <li class="genre-option active" role="option" aria-selected="true" data-value="" data-i18n="search.genres">Géneros</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="accion" data-i18n="genre.action">Acción</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="animacion" data-i18n="genre.animation">Animación</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="artes marciales" data-i18n="genre.martial_arts">Artes marciales</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="aventura" data-i18n="genre.adventure">Aventura</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="belica" data-i18n="genre.war">Bélica</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="biografia" data-i18n="genre.biography">Biografía</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="ciencia ficcion" data-i18n="genre.sci_fi">Ciencia ficción</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="comedia" data-i18n="genre.comedy">Comedia</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="crimen" data-i18n="genre.crime">Crimen</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="demonios" data-i18n="genre.demons">Demonios</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="deportes" data-i18n="genre.sports">Deportes</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="documental" data-i18n="genre.documentary">Documental</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="drama" data-i18n="genre.drama">Drama</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="ecchi" data-i18n="genre.ecchi">Ecchi</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="escolar" data-i18n="genre.school">Escolar</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="familia" data-i18n="genre.family">Familia</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="fantasia" data-i18n="genre.fantasy">Fantasía</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="gore" data-i18n="genre.gore">Gore</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="historico" data-i18n="genre.historical">Histórico</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="isekai" data-i18n="genre.isekai">Isekai</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="legal" data-i18n="genre.legal">Legal</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="magia" data-i18n="genre.magic">Magia</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="mecha" data-i18n="genre.mecha">Mecha</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="medico" data-i18n="genre.medical">Médico</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="melodrama" data-i18n="genre.melodrama">Melodrama</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="militar" data-i18n="genre.military">Militar</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="misterio" data-i18n="genre.mystery">Misterio</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="musical" data-i18n="genre.musical">Musical</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="negocios" data-i18n="genre.business">Negocios</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="policial" data-i18n="genre.police">Policial</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="psicologico" data-i18n="genre.psychological">Psicológico</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="recuentos de la vida" data-i18n="genre.slice_of_life">Recuentos de la vida</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="romance" data-i18n="genre.romance">Romance</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="romantica" data-i18n="genre.romantic">Romántica</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="sobrenatural" data-i18n="genre.supernatural">Sobrenatural</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="suspenso" data-i18n="genre.suspense">Suspenso</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="terror" data-i18n="genre.horror">Terror</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="thriller" data-i18n="genre.thriller">Thriller</li>
+            <li class="genre-option" role="option" aria-selected="false" data-value="western" data-i18n="genre.western">Western</li>
           </ul>
         </div>
         <span class="results-count" id="resultsCount">0 títulos</span>
@@ -149,7 +150,9 @@
       labelEl.textContent = obtenerEtiquetaGeneroActual(hiddenInput.value);
 
       options.forEach((opt) => {
-        opt.classList.toggle("active", (opt.dataset.value || "") === (value || ""));
+        const isSelected = (opt.dataset.value || "") === (value || "");
+        opt.classList.toggle("active", isSelected);
+        opt.setAttribute("aria-selected", String(isSelected));
       });
 
       if (wrap && trigger) {
