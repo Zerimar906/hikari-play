@@ -493,8 +493,15 @@
       "edit_profile.deleting": "Eliminando...",
       "edit_profile.gif_blocked": "No se permiten archivos GIF en el avatar ni en el fondo del perfil.",
       "edit_profile.unsupported_avatar_format": "Formato de imagen no compatible para el avatar. Usa JPG, PNG, WebP o AVIF.",
-      "edit_profile.unsupported_banner_format": "Formato de imagen no compatible para el fondo. Usa JPG, PNG, WebP o AVIF."
+      "edit_profile.unsupported_banner_format": "Formato de imagen no compatible para el fondo. Usa JPG, PNG, WebP o AVIF.",
+
+      "intro.title": "Inicio - Hikari Play",
+      "intro.brand": "Hikari Play",
+      "intro.subtitle": "Preparando tu catálogo...",
+      "intro.logoAlt": "Hikari Play",
+
     },
+
 
     "English": {
       "settings.page_title": "Settings & Account - Hikari Play",
@@ -988,7 +995,12 @@
       "edit_profile.deleting": "Deleting...",
       "edit_profile.gif_blocked": "GIF files are not allowed for the avatar or profile banner.",
       "edit_profile.unsupported_avatar_format": "Unsupported image format for avatar. Use JPG, PNG, WebP, or AVIF.",
-      "edit_profile.unsupported_banner_format": "Unsupported image format for banner. Use JPG, PNG, WebP, or AVIF."
+      "edit_profile.unsupported_banner_format": "Unsupported image format for banner. Use JPG, PNG, WebP, or AVIF.",
+      "intro.title": "Welcome - Hikari Play",
+      "intro.brand": "Hikari Play",
+      "intro.subtitle": "Preparing your catalog...",
+      "intro.logoAlt": "Hikari Play"
+
     },
 
     "日本語": {
@@ -1483,9 +1495,14 @@
       "edit_profile.deleting": "削除中...",
       "edit_profile.gif_blocked": "アバターやプロフィール背景にGIFファイルは使用できません。",
       "edit_profile.unsupported_avatar_format": "アバターに対応していない画像形式です。JPG、PNG、WebP、またはAVIFを使用してください。",
-      "edit_profile.unsupported_banner_format": "背景に対応していない画像形式です。JPG、PNG、WebP、またはAVIFを使用してください。"
-    }
-  };
+      "edit_profile.unsupported_banner_format": "背景に対応していない画像形式です。JPG、PNG、WebP、またはAVIFを使用してください。",
+
+      "intro.title": "ホーム - Hikari Play",
+      "intro.brand": "Hikari Play",
+      "intro.subtitle": "カタログを準備中...",
+      "intro.logoAlt": "Hikari Play"
+  }
+};
 
   const HTML_LANG = {
     "Español": "es",

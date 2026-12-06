@@ -10,7 +10,9 @@
   <link rel="apple-touch-icon" href="img/Logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -111,6 +113,8 @@
     <div id="hpVersion" class="hp-intro-version">v1.0.0</div>
   </div>
 
+  <script src="./js/no-zoom.js"></script>
+  <script src="./js/i18n.js"></script>
   <script>
     (function () {
       const APP_VERSION = "v1.0.0";
@@ -149,7 +153,7 @@
 
       function goToTarget(url) {
         try {
-          window.location.replace(url);
+          window.location.assign(url);
         } catch (err) {
           window.location.href = url;
         }
@@ -178,11 +182,6 @@
           setTimeout(() => {
             goToTarget(targetUrl);
           }, FADE_OUT_MS);
-
-          // Respaldo por si el fade tarda más en algún dispositivo
-          setTimeout(() => {
-            goToTarget(targetUrl);
-          }, FADE_OUT_MS + 900);
         }
 
         setTimeout(finishIntro, INTRO_DURATION_MS);
@@ -191,7 +190,7 @@
       window.addEventListener("pagehide", armIntroForNextCycle);
 
       window.HikariIntro = {
-        armForNextCycle,
+        armForNextCycle: armIntroForNextCycle,
         play: mountAndRunIntro
       };
 
@@ -202,8 +201,5 @@
       }
     })();
   </script>
-  <script src="./js/auth.js"></script>
-  <script src="./js/no-zoom.js"></script>
-  <script src="./js/i18n.js"></script>
 </body>
 </html>
