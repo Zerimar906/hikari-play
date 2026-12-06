@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html dir='ltr' lang='es'>
+<head>
+<meta charset='UTF-8' />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta content='IE=edge' http-equiv='X-UA-Compatible' />
+<meta content='max-image-preview:large' name='robots' />
+<meta name="google" content="notranslate">
+<title data-i18n="chat.page_title">Chat - Hikari Play</title>
+
+<script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans&display=swap" rel="stylesheet">
+<link href='https://use.fontawesome.com/releases/v5.3.1/css/all.css' rel='stylesheet' />
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/Logo.png">
+<link rel="stylesheet" href="./css/chat.css">
+<meta name="theme-color" content="#0f0f0f">
+</head>
+<body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
+<script>localStorage.setItem('mode', 'darkmode');</script>
+
+<input class='prfI hidden' id='offPrf' type='checkbox' />
+<input class='navI hidden' id='offNav' type='checkbox' />
+
+<div class='mainWrp'>
+  <div class='no-items section' id='notif-widget'></div>
+  <header class='header' id='header'>
+    <div class='headCn'>
+      <div class='headD headL'>
+        <div class='headIc'>
+          <label class='tNav tIc bIc' for='offNav' aria-label="Abrir menú">
+            <svg class='line' viewBox='0 0 24 24'><line x1='3' x2='21' y1='12' y2='12'></line><line x1='3' x2='21' y1='5' y2='5'></line><line x1='3' x2='21' y1='19' y2='19'></line></svg>
+          </label>
+        </div>
+        <div class='headN section' id='header-title'>
+          <div class='widget Header' data-version='2' id='Header1'>
+            <div class='headInnr'>
+              <h1 class='headH'><bdi><span style="color:#4079ff;">Hikari</span> <span style="color:#ffffff;">Play</span></bdi></h1>
+            </div>
+            <div class='headDsc hidden' data-i18n="chat.header_desc">Hikari Play - Chat de la comunidad</div>
+          </div>
+        </div>
+      </div>
+
+      <div class='headD headR'>
+        <div class='headI'>
+          <div class='headS section' id='header-search'>
+            <div class='widget BlogSearch' data-version='2' id='BlogSearch1'></div>
+          </div>
+          <div class='headP section' id='header-icon'>
+            <div class='widget TextList' data-version='2' id='TextList000'>
+              <ul class='headIc'>
+                <li>
+                  <a href="buscador.html" aria-label='Search'>
+                    <span class='tSrch tIc bIc'>
+                      <svg class='line' viewBox='0 0 24 24'><g transform='translate(2.000000, 2.000000)'><circle cx='9.76659044' cy='9.76659044' r='8.9885584'></circle><line x1='16.0183067' x2='19.5423342' y1='16.4851259' y2='20.0000001'></line></g></svg>
+                    </span>
+                  </a>
+                </li>
+                <li id="auth-container">
+                  <a href="login.html" aria-label='Iniciar sesión'>
+                    <span class='tSrch tIc bIc'>
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12 2a5 5 0 1 0 5 5a5 5 0 0 0-5-5m0 8a3 3 0 1 1 3-3a3 3 0 0 1-3 3m9 11v-1a7 7 0 0 0-7-7h-4a7 7 0 0 0-7 7v1h2v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1z"/>
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class='widget Profile' data-version='2' id='Profile1'>
+              <div class='wPrf tm'></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class='mainIn'>
+    <div class='blogMn'>
+      <div class='mnBr'>
+        <div class='mnBrs'>
+          <div class='mnH'>
+          </div>
+          <div class='mnMob section' id='nav-widget-1'>
+            <div class='widget PageList' data-version='2' id='PageList002'>
+              <h1 class='headH'><bdi><span style="color:#4079ff;">Hikari</span> <span style="color:#ffffff;">Play</span></bdi></h1>    
+            </div>
+            <div class='widget LinkList' data-version='2' id='LinkList002'>
+              <div class='mNav'>
+                <label class='tIc bIc' for='offNav'>
+                  <svg viewBox='0 0 512 512'><path d='M417.4,224H288V94.6c0-16.9-14.3-30.6-32-30.6c-17.7,0-32,13.7-32,30.6V224H94.6C77.7,224,64,238.3,64,256 c0,17.7,13.7,32,30.6,32H224v129.4c0,16.9,14.3,30.6,32,30.6c17.7,0,32-13.7,32-30.6V288h129.4c16.9,0,30.6-14.3,30.6-32 C448,238.3,434.3,224,417.4,224z'></path></svg>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class='mnMen section' id='nav-widget-2'>
+            <div class='widget HTML' data-version='2' id='HTML000'>
+              <ul class='mnMn' itemscope='itemscope' itemtype='https://schema.org/SiteNavigationElement'>
+                <li class='drp br'></li>
+                <li class='br'>
+                  <a class='a' href='index.html' itemprop='url'>
+                    <span class="iconify" data-icon="entypo:home" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.home">Inicio</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a href="anime.html" class="a">
+                    <span class="bx-custom" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1em" height="1em" fill="#6586c9" aria-hidden="true">
+                        <path d="M31.535,56c0,0,2.326,0,2.465,0c8.175,0,14.927-5.902,15.875-13.535L54.61,41.2l4-1.06v-4v-7.48 c0-13.46-11.35-24.41-25.3-24.41c-0.52,0-4.68,0-4.68,0C15.26,4.25,4.39,15.2,4.39,28.66v11.21l10.777,2.875 C16.259,50.217,23.173,56,31.535,56z M34,52c-6.608,0-11.986-5.062-12-11.289l0.74-8.604l7.662,3.831l0.899-4.096l8.604,8.479 l1.658-8.972l4.43,9.698C45.791,47.119,40.489,52,34,52z M12.05,28.66c0-11.25,9.54-20.41,21.26-20.41 c11.72,0,21.25,9.16,21.25,20.41v8.553l-5.276,1.409l-9.349-20.471L37.344,32.18l-8.396-8.271l-1.351,6.154l-8.338-4.169 l-1.082,12.588L12.05,36.85V28.66z"/>
+                      </svg>
+                    </span>
+                    <span data-i18n="nav.anime">Anime</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a class='a' href='doramas.html' itemprop='url'>
+                    <span class="iconify" data-icon="mdi:heart-box-outline" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.doramas">Doramas</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a class='a' href='peliculas.html' itemprop='url'>
+                    <span class="iconify" data-icon="bx:bxs-film" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.movies">Películas</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a class='a' href='series.html' itemprop='url'>
+                    <span class="iconify" data-icon="ic:outline-live-tv" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.series">Series</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a class='a' href='chat.html' itemprop='url'>
+                    <span class="iconify" data-icon="ep:chat-dot-round" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.chat">Chat</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a class='a' href='radio.html' itemprop='url'>
+                    <span class="iconify" data-icon="ion:radio-sharp" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.radio">Radio</span>
+                  </a>
+                </li>
+                <li class='br'>
+                  <a class='a' href='aviso-de-privacidad.html' itemprop='url'>
+                    <span class="iconify" data-icon="ic:baseline-privacy-tip" data-width="24" data-height="24"></span>
+                    <span class='n' itemprop='name' data-i18n="nav.privacy">Aviso de privacidad</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <label class='fCls' for='offNav'></label>
+    </div>
+  </div>
+</div>
+
+<!-- Sección Fija del Chat Global / Privado -->
+<div class="chat-container">
+  <div class="chat-box-card">
+    <div class="chat-room-bar">
+      <div class="chat-room-title">
+        <i id="roomIcon" class="fas fa-comments" style="color:#4079ff;"></i>
+        <span id="roomTitleText" data-i18n="chat.global_room">Chat Global</span>
+      </div>
+      <button type="button" id="backToGlobalBtn" class="switch-room-btn" style="display:none;" onclick="openGlobalChat()">
+        <i class="fas fa-globe-americas"></i> <span data-i18n="chat.global_btn">Global</span>
+      </button>
+    </div>
+
+    <!-- Buscador compacto de usuarios por @usuario o nombre -->
+    <div class="chat-user-search-wrap">
+      <div class="chat-user-search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="chatUserSearchInput"
+          data-i18n-placeholder="chat.search_user_placeholder"
+          placeholder="Buscar usuario por @usuario o nombre (ej. @mmm)..."
+          autocomplete="off"
+          oninput="renderUserSearchResults()"
+        >
+        <button type="button" id="clearUserSearchBtn" class="chat-search-clear-btn" onclick="clearUserSearch()" data-i18n-title="chat.clear_search" data-i18n-aria-label="chat.clear_search" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="chatUserSearchResults" class="chat-search-results"></div>
+    </div>
+
+    <div id="friendsBar" class="friends-bar"></div>
+    <div id="modAlertBanner" class="mod-alert-banner"></div>
+    <div id="messagesArea" class="messages-area"></div>
+
+    <div id="waPickerPopover" class="wa-picker-popover">
+      <div class="wa-picker-tabs">
+        <button type="button" id="tabEmojisBtn" class="wa-tab-btn active" onclick="switchPickerTab('emojis')">
+          <i class="far fa-smile"></i> <span data-i18n="chat.tab_emojis">Emojis</span>
+        </button>
+        <button type="button" id="tabStickersBtn" class="wa-tab-btn" onclick="switchPickerTab('stickers')">
+          <i class="far fa-sticky-note"></i> <span data-i18n="chat.tab_stickers">Stickers</span>
+        </button>
+        <button type="button" id="tabGifsBtn" class="wa-tab-btn" onclick="switchPickerTab('gifs')">
+          <i class="fas fa-film"></i> <span data-i18n="chat.tab_gifs">GIFs</span>
+        </button>
+      </div>
+      <div id="waPickerGrid" class="wa-picker-grid"></div>
+    </div>
+
+    <form class="chat-input-bar" onsubmit="sendMessage(event)">
+      <button type="button" id="waPickerToggleBtn" class="tool-icon-btn" onclick="toggleWaPicker()" data-i18n-title="chat.picker_title" title="Emojis, stickers y GIFs">
+        <i class="far fa-smile"></i>
+      </button>
+
+      <input type="file" id="privatePhotoInput" accept="image/*" style="display:none;" onchange="handlePrivatePhoto(event)">
+      <button type="button" id="privatePhotoBtn" class="tool-icon-btn photo-btn" onclick="document.getElementById('privatePhotoInput').click()" data-i18n-title="chat.send_private_photo" title="Enviar foto en privado">
+        <i class="fas fa-image"></i>
+      </button>
+
+      <input type="text" id="chatInput" data-i18n-placeholder="chat.input_placeholder" placeholder="Escribe un mensaje o emoji..." maxlength="200" autocomplete="off" required>
+      <button type="submit" id="sendBtn" class="send-btn" data-i18n-title="chat.send_btn" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+</div>
+
+<!-- Ventanita Flotante Resumen de Perfil -->
+<div id="miniProfileModal" class="mini-profile-modal" onclick="closeMiniProfile(event)">
+  <div class="mini-card" onclick="event.stopPropagation()">
+    <div class="mini-banner-wrap">
+      <img id="miniBannerImg" class="mini-banner-img" src="img/Logo.png" data-i18n-alt="chat.banner_alt" alt="Fondo de perfil">
+      <div class="mini-banner-overlay"></div>
+      <a id="miniProfileLink" href="perfil.html" class="mini-view-profile-btn">
+        <i class="fas fa-user"></i> <span data-i18n="chat.view_profile">Ver perfil</span>
+      </a>
+      <button type="button" id="btnReportUser" class="mini-report-corner-btn" onclick="reportActiveUser()" data-i18n-title="chat.report_user" data-i18n-aria-label="chat.report_user" title="Reportar usuario" aria-label="Reportar usuario">
+        <i class="fas fa-flag"></i>
+      </button>
+      <button type="button" class="mini-close" onclick="closeMiniProfile()" data-i18n-title="chat.close" title="Cerrar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="mini-content">
+      <img id="miniAvatar" class="mini-avatar" src="img/Logo.png" alt="Avatar">
+      <div id="miniName" class="mini-name">-</div>
+      <div id="miniUser" class="mini-user">@-</div>
+      <div id="miniBio" class="mini-bio">-</div>
+      <div id="miniTags" class="mini-tags"></div>
+
+      <div class="mini-actions">
+        <button type="button" id="btnLikeUser" class="mini-action-btn" onclick="toggleLikeUser()">
+          <i class="fas fa-heart"></i>
+          <span id="labelLikeUser" data-i18n="chat.like_btn">Me gusta</span>
+        </button>
+        <button type="button" id="btnFriendUser" class="mini-action-btn" onclick="toggleFriendUser()">
+          <i class="fas fa-user-plus"></i>
+          <span id="labelFriendUser" data-i18n="chat.add_friend_btn">Agregar</span>
+        </button>
+        <button type="button" class="mini-action-btn dm-btn" onclick="startPrivateChat()">
+          <i class="fas fa-paper-plane"></i>
+          <span data-i18n="chat.message_btn">Mensaje</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./js/i18n.js"></script>
+<script>
+  function t(key) {
+    return window.HikariI18n ? window.HikariI18n.t(key) : key;
+  }
+
+  const ONE_HOUR_MS = 60 * 60 * 1000;
+  const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+  const REPORT_THRESHOLD = 5;
+
+  const QUICK_EMOJIS = [
+    '😀', '🤣', '😅', '😊', '😍', '😗', '😚', '🤗', '🫡', '😑', '😶‍🌫️', '🤐', '😫', '😜', '😒', '😕', '🫠', '☹️', '😞', '😢',
+    '😧', '🤯', '😰', '🥶', '🤪', '🥴', '🤬', '🤕', '🤧', '🥸', '🤠', '🫨', '🤫', '🫣', '😈', '👺', '👻', '🤖', '😸', '😼', '😿', '🙉', '🐶',
+    '🦁', '🦊', '🐷', '🐹', '🐻‍❄️', '🐸', '🐔', '🐾', '🦧', '🐩', '🐈‍⬛', '🐎', '🦏', '🐃', '🐏', '🐪', '🦘', '🦡', '🐁', '🐇', '🦎', '🦖', '🐬'
+  ];
+  const PRIVATE_STICKERS = ['😘', '😉', '💋', '🙈', '🥰', '😏', '💖', '🔥', '💘', '😻', '🥂', '🌹'];
+
+  function getPrivateGifs() {
+    return [
+      { id: "wink", label: t("chat.gif_wink"), url: "https://media.giphy.com/media/13CoXDiaCcCoyk/giphy.gif" },
+      { id: "hearts", label: t("chat.gif_hearts"), url: "https://media.giphy.com/media/l0amJzVHIAfl7jMDOS/giphy.gif" },
+      { id: "fire", label: t("chat.gif_fire"), url: "https://media.giphy.com/media/3o72FfM5HJydZafgUE/giphy.gif" },
+      { id: "laugh", label: t("chat.gif_laugh"), url: "https://media.giphy.com/media/10JhviFuU2gWD6/giphy.gif" },
+      { id: "party", label: t("chat.gif_party"), url: "https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" },
+      { id: "shock", label: t("chat.gif_shock"), url: "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif" }
+    ];
+  }
+
+  function getDemoProfiles() {
+    return {
+      "sakura_chan": {
+        fullname: "Sakura",
+        username: "sakura_chan",
+        avatar: "img/Logo.png",
+        banner: "img/Logo.png",
+        bio: t("chat.demo_sakura_bio"),
+        tags: [t("chat.tag_anime"), t("chat.tag_music")]
+      },
+      "kenji_kun": {
+        fullname: "Kenji",
+        username: "kenji_kun",
+        avatar: "img/Logo.png",
+        banner: "img/Logo.png",
+        bio: t("chat.demo_kenji_bio"),
+        tags: [t("chat.tag_series"), t("chat.tag_gaming")]
+      },
+      "mmm": {
+        fullname: "MMM",
+        username: "mmm",
+        avatar: "img/Logo.png",
+        banner: "img/Logo.png",
+        bio: t("chat.demo_mmm_bio"),
+        tags: [t("chat.tag_anime"), t("chat.tag_dramas")]
+      }
+    };
+  }
+
+  function getDefaultMessages() {
+    return [
+      {
+        id: 1,
+        userKey: "sakura_chan",
+        fullname: "Sakura",
+        username: "sakura_chan",
+        avatar: "img/Logo.png",
+        text: t("chat.default_msg_1"),
+        time: "19:10",
+        isOwn: false
+      },
+      {
+        id: 2,
+        userKey: "kenji_kun",
+        fullname: "Kenji",
+        username: "kenji_kun",
+        avatar: "img/Logo.png",
+        text: t("chat.default_msg_2"),
+        time: "19:12",
+        isOwn: false
+      }
+    ];
+  }
+
+  let activeModalUserKey = null;
+  let activePrivateUserKey = null;
+  let activePickerTab = 'emojis';
+  let isPickerOpen = false;
+  let moderationInterval = null;
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[tag]));
+  }
+
+  function normalizeHandle(str) {
+    return String(str || "").trim().toLowerCase().replace(/^@+/, "");
+  }
+
+  function containsURL(text) {
+    const urlRegex = /(https?:\/\/|www\.|ftp:\/\/|[a-z0-9-]+\.(com|net|org|io|gg|me|ly|to|xyz|info|biz|co|app|dev|tv|site|online|store|link|click|tk|ml|ga|cf|gq)(\/|\s|$|[?#]))/i;
+    return urlRegex.test(text);
+  }
+
+  function getModerationState() {
+    const raw = JSON.parse(localStorage.getItem("hikariGlobalMod") || '{"warnings":0,"mutedUntil":0}');
+    if (raw.mutedUntil && Date.now() >= raw.mutedUntil) {
+      raw.mutedUntil = 0;
+      raw.warnings = 0;
+      localStorage.setItem("hikariGlobalMod", JSON.stringify(raw));
+    }
+    return raw;
+  }
+
+  function saveModerationState(state) {
+    localStorage.setItem("hikariGlobalMod", JSON.stringify(state));
+  }
+
+  function formatRemainingTime(ms) {
+    const totalSec = Math.max(1, Math.ceil(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return t("chat.remaining_time_format")
+      .replace("{mins}", String(mins))
+      .replace("{secs}", secs.toString().padStart(2, '0'));
+  }
+
+  function updateModerationUI(customAlertMsg = null) {
+    const banner = document.getElementById("modAlertBanner");
+    const input = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const pickerToggleBtn = document.getElementById("waPickerToggleBtn");
+    const mod = getModerationState();
+    const isGlobalMuted = !activePrivateUserKey && mod.mutedUntil && Date.now() < mod.mutedUntil;
+
+    if (isGlobalMuted) {
+      const rem = formatRemainingTime(mod.mutedUntil - Date.now());
+      banner.textContent = t("chat.muted_banner").replace("{time}", rem);
+      banner.classList.add("show");
+      input.disabled = true;
+      sendBtn.disabled = true;
+      pickerToggleBtn.disabled = true;
+      closeWaPicker();
+    } else {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      pickerToggleBtn.disabled = false;
+
+      if (customAlertMsg) {
+        banner.textContent = customAlertMsg;
+        banner.classList.add("show");
+      } else {
+        banner.textContent = "";
+        banner.classList.remove("show");
+      }
+    }
+  }
+
+  function registerUrlViolation() {
+    if (activePrivateUserKey) {
+      updateModerationUI(t("chat.url_forbidden_any"));
+      return;
+    }
+
+    const mod = getModerationState();
+    mod.warnings = (mod.warnings || 0) + 1;
+
+    if (mod.warnings >= 2) {
+      mod.mutedUntil = Date.now() + ONE_HOUR_MS;
+      mod.warnings = 0;
+      saveModerationState(mod);
+      updateModerationUI();
+    } else {
+      saveModerationState(mod);
+      updateModerationUI(t("chat.url_warning_1"));
+    }
+  }
+
+  function pruneExpiredReportsMap(rawMap, now = Date.now()) {
+    const cleaned = {};
+    let changed = false;
+
+    Object.entries(rawMap || {}).forEach(([userKey, entry]) => {
+      if (!entry || typeof entry !== "object") {
+        changed = true;
+        return;
+      }
+
+      const rawTimestamps = Array.isArray(entry.reports) ? entry.reports : [];
+      const activeTimestamps = rawTimestamps.filter(ts => typeof ts === "number" && (now - ts) < ONE_MONTH_MS);
+
+      if (activeTimestamps.length !== rawTimestamps.length) {
+        changed = true;
+      }
+
+      if (activeTimestamps.length > 0) {
+        const stillPending = activeTimestamps.length >= REPORT_THRESHOLD && Boolean(entry.pendingStaffReview);
+        const stillNotified = activeTimestamps.length >= REPORT_THRESHOLD && Boolean(entry.thresholdNotified);
+        if (stillPending !== Boolean(entry.pendingStaffReview) || stillNotified !== Boolean(entry.thresholdNotified)) {
+          changed = true;
+        }
+        cleaned[userKey] = {
+          ...entry,
+          reports: activeTimestamps,
+          count: activeTimestamps.length,
+          lastReportAt: new Date(activeTimestamps[activeTimestamps.length - 1]).toISOString(),
+          pendingStaffReview: stillPending,
+          thresholdNotified: stillNotified
+        };
+      } else if (rawTimestamps.length > 0 || (entry.count || 0) > 0) {
+        changed = true;
+      }
+    });
+
+    return { map: cleaned, changed };
+  }
+
+  function getReportsMap() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("hikariUserReports") || "{}");
+      const { map, changed } = pruneExpiredReportsMap(parsed, Date.now());
+      if (changed) {
+        localStorage.setItem("hikariUserReports", JSON.stringify(map));
+      }
+      return map;
+    } catch {
+      return {};
+    }
+  }
+
+  function saveReportsMap(map) {
+    const { map: cleaned } = pruneExpiredReportsMap(map, Date.now());
+    localStorage.setItem("hikariUserReports", JSON.stringify(cleaned));
+  }
+
+  function pushSettingsNotification(notifItem) {
+    try {
+      const list = JSON.parse(localStorage.getItem("hikariNotifications") || "[]");
+      list.unshift({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        read: false,
+        createdAt: new Date().toISOString(),
+        ...notifItem
+      });
+      localStorage.setItem("hikariNotifications", JSON.stringify(list.slice(0, 60)));
+    } catch (_) {}
+  }
+
+  function refreshReportButtonState(userKey) {
+    const reportBtn = document.getElementById("btnReportUser");
+    if (!reportBtn) return;
+    reportBtn.style.display = userKey === "currentUser" ? "none" : "inline-flex";
+  }
+
+  function reportActiveUser() {
+    if (!activeModalUserKey || activeModalUserKey === "currentUser") return;
+
+    const now = Date.now();
+    const u = getUserProfileData(activeModalUserKey);
+    const map = getReportsMap();
+    const current = map[activeModalUserKey] || {
+      reports: [],
+      count: 0,
+      username: u.username,
+      fullname: u.fullname,
+      lastReportAt: null,
+      pendingStaffReview: false,
+      thresholdNotified: false
+    };
+
+    const activeReports = Array.isArray(current.reports)
+      ? current.reports.filter(ts => typeof ts === "number" && (now - ts) < ONE_MONTH_MS)
+      : [];
+
+    activeReports.push(now);
+
+    current.reports = activeReports;
+    current.count = activeReports.length;
+    current.username = u.username;
+    current.fullname = u.fullname;
+    current.lastReportAt = new Date(now).toISOString();
+
+    if (current.count >= REPORT_THRESHOLD) {
+      current.pendingStaffReview = true;
+      if (!current.thresholdNotified) {
+        current.thresholdNotified = true;
+        pushSettingsNotification({
+          type: "moderation_warning",
+          title: t("chat.mod_notif_title"),
+          message: t("chat.mod_notif_msg")
+            .replace("{fullname}", u.fullname)
+            .replace("{username}", u.username),
+          targetUserKey: activeModalUserKey,
+          targetUsername: u.username
+        });
+      }
+    }
+
+    map[activeModalUserKey] = current;
+    saveReportsMap(map);
+    updateModerationUI(t("chat.report_sent"));
+  }
+
+  function getDirectoryUsers() {
+    const directory = new Map();
+    const demoProfiles = getDemoProfiles();
+
+    Object.entries(demoProfiles).forEach(([key, prof]) => {
+      directory.set(key, { userKey: key, ...prof });
+    });
+
+    const current = getUserProfileData("currentUser");
+    const currentHandleKey = normalizeHandle(current.username);
+    if (currentHandleKey && !directory.has(currentHandleKey)) {
+      directory.set(currentHandleKey, { userKey: "currentUser", ...current });
+    }
+
+    getStoredGlobalMessages().forEach(m => {
+      const k = m.userKey || normalizeHandle(m.username);
+      if (!k || k === "currentUser") return;
+      if (!directory.has(k)) {
+        directory.set(k, {
+          userKey: k,
+          fullname: m.fullname || m.username || t("chat.default_user"),
+          username: m.username || k,
+          avatar: m.avatar || "img/Logo.png",
+          banner: m.avatar || "img/Logo.png",
+          bio: t("chat.default_member_bio"),
+          tags: [t("chat.tag_anime")]
+        });
+      }
+    });
+
+    return Array.from(directory.values());
+  }
+
+  function renderUserSearchResults() {
+    const input = document.getElementById("chatUserSearchInput");
+    const clearBtn = document.getElementById("clearUserSearchBtn");
+    const resultsEl = document.getElementById("chatUserSearchResults");
+    if (!input || !resultsEl) return;
+
+    const query = normalizeHandle(input.value);
+    if (clearBtn) {
+      clearBtn.style.display = query ? "inline-flex" : "none";
+    }
+
+    if (!query) {
+      resultsEl.innerHTML = "";
+      resultsEl.classList.remove("show");
+      return;
+    }
+
+    const matches = getDirectoryUsers().filter(u => {
+      const handle = normalizeHandle(u.username);
+      const name = normalizeHandle(u.fullname);
+      return handle.includes(query) || name.includes(query);
+    });
+
+    resultsEl.classList.add("show");
+
+    if (!matches.length) {
+      resultsEl.innerHTML = `<div class="user-search-empty">${escapeHTML(t("chat.user_not_found").replace("{query}", query))}</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = matches.slice(0, 6).map(u => `
+      <div class="user-search-row">
+        <div class="user-search-info" onclick="openUserCard('${escapeHTML(u.userKey)}')">
+          <img src="${escapeHTML(u.avatar)}" alt="${escapeHTML(u.fullname)}">
+          <div class="user-search-names">
+            <div class="user-search-name">${escapeHTML(u.fullname)}</div>
+            <div class="user-search-handle">@${escapeHTML(u.username)}</div>
+          </div>
+        </div>
+        <button type="button" class="user-search-dm-btn" onclick="openPrivateChatWith('${escapeHTML(u.userKey)}')">
+          ${escapeHTML(t("chat.search_dm_btn"))}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function clearUserSearch() {
+    const input = document.getElementById("chatUserSearchInput");
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
+    renderUserSearchResults();
+  }
+
+  function renderWaPickerContent() {
+    const grid = document.getElementById("waPickerGrid");
+    const tabEmojis = document.getElementById("tabEmojisBtn");
+    const tabStickers = document.getElementById("tabStickersBtn");
+    const tabGifs = document.getElementById("tabGifsBtn");
+
+    tabEmojis.classList.toggle("active", activePickerTab === "emojis");
+    tabStickers.classList.toggle("active", activePickerTab === "stickers");
+    tabGifs.classList.toggle("active", activePickerTab === "gifs");
+    grid.classList.toggle("gifs-mode", activePickerTab === "gifs" && Boolean(activePrivateUserKey));
+
+    if (activePickerTab === "stickers") {
+      if (!activePrivateUserKey) {
+        grid.innerHTML = `<div class="wa-locked-note">${escapeHTML(t("chat.stickers_private_only"))}</div>`;
+        return;
+      }
+      grid.innerHTML = PRIVATE_STICKERS.map(st => `
+        <button type="button" class="wa-item-btn wa-sticker-item" onclick="sendPrivateSticker('${st}')">${st}</button>
+      `).join('');
+      return;
+    }
+
+    if (activePickerTab === "gifs") {
+      if (!activePrivateUserKey) {
+        grid.innerHTML = `<div class="wa-locked-note">${escapeHTML(t("chat.gifs_private_only"))}</div>`;
+        return;
+      }
+      const gifs = getPrivateGifs();
+      grid.innerHTML = gifs.map(g => `
+        <button type="button" class="wa-gif-btn" onclick="sendPrivateGif('${g.id}')">
+          <img src="${g.url}" alt="${escapeHTML(g.label)}" loading="lazy">
+          <span>${escapeHTML(g.label)}</span>
+        </button>
+      `).join('');
+      return;
+    }
+
+    grid.innerHTML = QUICK_EMOJIS.map(em => `
+      <button type="button" class="wa-item-btn" onclick="addEmoji('${em}')">${em}</button>
+    `).join('');
+  }
+
+  function toggleWaPicker() {
+    const mod = getModerationState();
+    if (!activePrivateUserKey && mod.mutedUntil && Date.now() < mod.mutedUntil) return;
+
+    isPickerOpen = !isPickerOpen;
+    const popover = document.getElementById("waPickerPopover");
+    const toggleBtn = document.getElementById("waPickerToggleBtn");
+    popover.classList.toggle("show", isPickerOpen);
+    toggleBtn.classList.toggle("active", isPickerOpen);
+    if (isPickerOpen) {
+      renderWaPickerContent();
+    }
+  }
+
+  function closeWaPicker() {
+    isPickerOpen = false;
+    document.getElementById("waPickerPopover").classList.remove("show");
+    document.getElementById("waPickerToggleBtn").classList.remove("active");
+  }
+
+  function switchPickerTab(tabName) {
+    activePickerTab = tabName;
+    renderWaPickerContent();
+  }
+
+  function getCurrentTimeStr() {
+    const now = new Date();
+    const locale = window.HikariI18n ? window.HikariI18n.getDateLocale() : "es-ES";
+    return now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false });
+  }
+
+  function getStoredGlobalMessages() {
+    const saved = localStorage.getItem("hikariGlobalChat");
+    return saved ? JSON.parse(saved) : getDefaultMessages();
+  }
+
+  function getStoredPrivateMessages(userKey) {
+    const allDMs = JSON.parse(localStorage.getItem("hikariPrivateChats") || "{}");
+    return allDMs[userKey] || [];
+  }
+
+  function savePrivateMessage(userKey, msg) {
+    const allDMs = JSON.parse(localStorage.getItem("hikariPrivateChats") || "{}");
+    if (!allDMs[userKey]) allDMs[userKey] = [];
+    allDMs[userKey].push(msg);
+    localStorage.setItem("hikariPrivateChats", JSON.stringify(allDMs));
+  }
+
+  function getUserProfileData(userKey) {
+    const demoProfiles = getDemoProfiles();
+    if (demoProfiles[userKey]) {
+      return demoProfiles[userKey];
+    }
+    let parsedTags = [t("chat.tag_anime")];
+    try {
+      const rawLikes = JSON.parse(localStorage.getItem("hikariLikes") || "[]");
+      if (Array.isArray(rawLikes) && rawLikes.length) parsedTags = rawLikes;
+    } catch (_) {}
+
+    return {
+      fullname: localStorage.getItem("hikariFullname") || t("chat.default_hikari_user"),
+      username: localStorage.getItem("hikariUsername") || "usuario",
+      avatar: localStorage.getItem("hikariAvatar") || "img/Logo.png",
+      banner: localStorage.getItem("hikariBanner") || localStorage.getItem("hikariAvatar") || "img/Logo.png",
+      bio: localStorage.getItem("hikariBio") || t("chat.default_exploring_bio"),
+      tags: parsedTags
+    };
+  }
+
+  function renderFriendsBar() {
+    const bar = document.getElementById("friendsBar");
+    const friends = JSON.parse(localStorage.getItem("hikariFriendUsers") || "[]");
+
+    if (!friends.length) {
+      bar.innerHTML = `<span class="friends-empty-hint">${escapeHTML(t("chat.friends_empty_hint"))}</span>`;
+      return;
+    }
+
+    bar.innerHTML = friends.map(userKey => {
+      const u = getUserProfileData(userKey);
+      const isSelected = activePrivateUserKey === userKey;
+      return `
+        <button type="button" class="friend-chip ${isSelected ? 'active-dm' : ''}" onclick="openPrivateChatWith('${escapeHTML(userKey)}')">
+          <img src="${escapeHTML(u.avatar)}" alt="${escapeHTML(u.fullname)}">
+          <span>${escapeHTML(u.fullname)}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function updateRoomHeader() {
+    const titleEl = document.getElementById("roomTitleText");
+    const iconEl = document.getElementById("roomIcon");
+    const backBtn = document.getElementById("backToGlobalBtn");
+    const inputEl = document.getElementById("chatInput");
+    const photoBtn = document.getElementById("privatePhotoBtn");
+
+    if (activePrivateUserKey) {
+      const peer = getUserProfileData(activePrivateUserKey);
+      titleEl.textContent = t("chat.private_room_prefix").replace("{name}", peer.fullname);
+      iconEl.className = "fas fa-paper-plane";
+      backBtn.style.display = "inline-flex";
+      inputEl.placeholder = t("chat.private_input_placeholder").replace("{name}", peer.fullname);
+      photoBtn.classList.add("show");
+    } else {
+      titleEl.textContent = t("chat.global_room");
+      iconEl.className = "fas fa-comments";
+      backBtn.style.display = "none";
+      inputEl.placeholder = t("chat.input_placeholder");
+      photoBtn.classList.remove("show");
+      if (activePickerTab === "stickers" || activePickerTab === "gifs") {
+        activePickerTab = "emojis";
+      }
+    }
+
+    if (isPickerOpen) {
+      renderWaPickerContent();
+    }
+  }
+
+  function renderMessageContent(m) {
+    if (m.type === "photo" && m.photoData) {
+      return `<img src="${m.photoData}" class="msg-photo" alt="${escapeHTML(t("chat.sent_photo_alt"))}">`;
+    }
+    if (m.type === "sticker" && m.sticker) {
+      return `<span class="msg-sticker">${escapeHTML(m.sticker)}</span>`;
+    }
+    if (m.type === "gif" && m.gifId) {
+      const gifObj = getPrivateGifs().find(item => item.id === m.gifId);
+      if (gifObj) {
+        return `<img src="${gifObj.url}" class="msg-gif" alt="${escapeHTML(gifObj.label)}">`;
+      }
+    }
+    return `<div class="msg-text">${escapeHTML(m.text || "")}</div>`;
+  }
+
+  function renderMessages() {
+    const area = document.getElementById("messagesArea");
+    updateRoomHeader();
+    renderFriendsBar();
+    updateModerationUI();
+
+    const list = activePrivateUserKey
+      ? getStoredPrivateMessages(activePrivateUserKey)
+      : getStoredGlobalMessages();
+
+    area.innerHTML = list.map(m => `
+      <div class="msg-row ${m.isOwn ? 'own' : ''}">
+        <img src="${escapeHTML(m.avatar)}" class="msg-avatar" alt="Avatar" onclick="openUserCard('${escapeHTML(m.userKey)}')">
+        <div class="msg-bubble">
+          <div class="msg-meta">
+            <span class="msg-author" onclick="mentionUser('${escapeHTML(m.username)}')">${escapeHTML(m.fullname)}</span>
+            <span class="msg-time">${m.time}</span>
+          </div>
+          ${renderMessageContent(m)}
+        </div>
+      </div>
+    `).join('');
+
+    area.scrollTop = area.scrollHeight;
+  }
+
+  function mentionUser(username) {
+    const input = document.getElementById("chatInput");
+    if (input.disabled) return;
+    const mentionText = `@${username} `;
+    if (!input.value.includes(mentionText)) {
+      input.value = input.value ? `${input.value.trimEnd()} ${mentionText}` : mentionText;
+    }
+    input.focus();
+  }
+
+  function addEmoji(emoji) {
+    const input = document.getElementById("chatInput");
+    if (input.disabled) return;
+    input.value += emoji;
+    input.focus();
+  }
+
+  function buildOwnBaseMsg() {
+    return {
+      id: Date.now(),
+      userKey: "currentUser",
+      fullname: localStorage.getItem("hikariFullname") || t("chat.default_hikari_user"),
+      username: localStorage.getItem("hikariUsername") || "usuario",
+      avatar: localStorage.getItem("hikariAvatar") || "img/Logo.png",
+      time: getCurrentTimeStr(),
+      isOwn: true
+    };
+  }
+
+  function sendMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById("chatInput");
+    if (input.disabled) return;
+
+    const rawText = input.value.trim();
+    if (!rawText) return;
+
+    if (containsURL(rawText)) {
+      registerUrlViolation();
+      return;
+    }
+
+    const newMsg = {
+      ...buildOwnBaseMsg(),
+      type: "text",
+      text: rawText
+    };
+
+    if (activePrivateUserKey) {
+      savePrivateMessage(activePrivateUserKey, newMsg);
+    } else {
+      const messages = getStoredGlobalMessages();
+      messages.push(newMsg);
+      localStorage.setItem("hikariGlobalChat", JSON.stringify(messages));
+    }
+
+    input.value = "";
+    closeWaPicker();
+    updateModerationUI();
+    renderMessages();
+  }
+
+  function sendPrivateSticker(sticker) {
+    if (!activePrivateUserKey) return;
+    savePrivateMessage(activePrivateUserKey, {
+      ...buildOwnBaseMsg(),
+      type: "sticker",
+      sticker
+    });
+    closeWaPicker();
+    renderMessages();
+  }
+
+  function sendPrivateGif(gifId) {
+    if (!activePrivateUserKey) return;
+    const gifObj = getPrivateGifs().find(item => item.id === gifId);
+    if (!gifObj) return;
+
+    savePrivateMessage(activePrivateUserKey, {
+      ...buildOwnBaseMsg(),
+      type: "gif",
+      gifId: gifObj.id
+    });
+    closeWaPicker();
+    renderMessages();
+  }
+
+  function handlePrivatePhoto(e) {
+    if (!activePrivateUserKey) return;
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      updateModerationUI(t("chat.private_image_only"));
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      savePrivateMessage(activePrivateUserKey, {
+        ...buildOwnBaseMsg(),
+        type: "photo",
+        photoData: ev.target.result
+      });
+      e.target.value = "";
+      closeWaPicker();
+      renderMessages();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openPrivateChatWith(userKey) {
+    activePrivateUserKey = userKey;
+    renderMessages();
+    if (!document.getElementById("chatInput").disabled) {
+      document.getElementById("chatInput").focus();
+    }
+  }
+
+  function openGlobalChat() {
+    activePrivateUserKey = null;
+    renderMessages();
+  }
+
+  function refreshActionButtonsState(userKey) {
+    const likes = JSON.parse(localStorage.getItem("hikariLikedUsers") || "[]");
+    const friends = JSON.parse(localStorage.getItem("hikariFriendUsers") || "[]");
+
+    const isLiked = likes.includes(userKey);
+    const isFriend = friends.includes(userKey);
+
+    const btnLike = document.getElementById("btnLikeUser");
+    const labelLike = document.getElementById("labelLikeUser");
+    btnLike.classList.toggle("active-like", isLiked);
+    labelLike.textContent = isLiked ? t("chat.liked_btn") : t("chat.like_btn");
+
+    const btnFriend = document.getElementById("btnFriendUser");
+    const labelFriend = document.getElementById("labelFriendUser");
+    btnFriend.classList.toggle("active-friend", isFriend);
+    labelFriend.textContent = isFriend ? t("chat.friend_btn") : t("chat.add_friend_btn");
+  }
+
+  function openUserCard(userKey) {
+    activeModalUserKey = userKey;
+    const u = getUserProfileData(userKey);
+
+    document.getElementById("miniName").textContent = u.fullname;
+    document.getElementById("miniUser").textContent = "@" + u.username;
+    document.getElementById("miniAvatar").src = u.avatar;
+    document.getElementById("miniBannerImg").src = u.banner || u.avatar;
+    document.getElementById("miniBio").textContent = u.bio;
+    document.getElementById("miniProfileLink").href =
+      userKey === "currentUser"
+        ? "perfil.html"
+        : `perfil.html?user=${encodeURIComponent(u.username)}`;
+
+    const tagsEl = document.getElementById("miniTags");
+    tagsEl.innerHTML = u.tags.length
+      ? u.tags.map(tag => `<span class="mini-tag">${escapeHTML(tag)}</span>`).join('')
+      : `<span class="mini-tag">Hikari Play</span>`;
+
+    refreshActionButtonsState(userKey);
+    refreshReportButtonState(userKey);
+    document.getElementById("miniProfileModal").classList.add("show");
+  }
+
+  function toggleLikeUser() {
+    if (!activeModalUserKey) return;
+    let likes = JSON.parse(localStorage.getItem("hikariLikedUsers") || "[]");
+    if (likes.includes(activeModalUserKey)) {
+      likes = likes.filter(k => k !== activeModalUserKey);
+    } else {
+      likes.push(activeModalUserKey);
+    }
+    localStorage.setItem("hikariLikedUsers", JSON.stringify(likes));
+    refreshActionButtonsState(activeModalUserKey);
+  }
+
+  function toggleFriendUser() {
+    if (!activeModalUserKey) return;
+    let friends = JSON.parse(localStorage.getItem("hikariFriendUsers") || "[]");
+    if (friends.includes(activeModalUserKey)) {
+      friends = friends.filter(k => k !== activeModalUserKey);
+      if (activePrivateUserKey === activeModalUserKey) {
+        activePrivateUserKey = null;
+      }
+    } else {
+      friends.push(activeModalUserKey);
+    }
+    localStorage.setItem("hikariFriendUsers", JSON.stringify(friends));
+    refreshActionButtonsState(activeModalUserKey);
+    renderFriendsBar();
+    if (!activePrivateUserKey) renderMessages();
+  }
+
+  function startPrivateChat() {
+    if (!activeModalUserKey) return;
+    let friends = JSON.parse(localStorage.getItem("hikariFriendUsers") || "[]");
+    if (!friends.includes(activeModalUserKey)) {
+      friends.push(activeModalUserKey);
+      localStorage.setItem("hikariFriendUsers", JSON.stringify(friends));
+    }
+    const targetKey = activeModalUserKey;
+    closeMiniProfile();
+    openPrivateChatWith(targetKey);
+  }
+
+  function closeMiniProfile(e) {
+    if (!e || e.target.id === "miniProfileModal") {
+      document.getElementById("miniProfileModal").classList.remove("show");
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const popover = document.getElementById("waPickerPopover");
+    const toggleBtn = document.getElementById("waPickerToggleBtn");
+    if (isPickerOpen && !popover.contains(e.target) && !toggleBtn.contains(e.target)) {
+      closeWaPicker();
+    }
+  });
+
+  window.addEventListener("hikari:lang-changed", () => {
+    if (window.HikariI18n) window.HikariI18n.apply();
+    renderMessages();
+    renderUserSearchResults();
+    if (activeModalUserKey) openUserCard(activeModalUserKey);
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "hikariAppLang") {
+      if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+      renderMessages();
+      renderUserSearchResults();
+      if (activeModalUserKey) openUserCard(activeModalUserKey);
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.HikariI18n) window.HikariI18n.apply();
+    getReportsMap();
+    renderMessages();
+    moderationInterval = setInterval(() => {
+      updateModerationUI();
+    }, 1000);
+  });
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./js/sw.js')
+        .then((reg) => console.log('Service Worker registrado con éxito:', reg.scope))
+        .catch((err) => console.log('Error al registrar el Service Worker:', err));
+    });
+  }
+</script>
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
+</body>
+</html>

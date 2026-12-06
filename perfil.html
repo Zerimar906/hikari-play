@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html dir='ltr' lang='es'>
+<head>
+<meta name="google" content="notranslate">
+<meta charset='UTF-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover' />
+<title data-i18n="profile.page_title">Perfil - Hikari Play</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/Logo.png">
+<link rel="stylesheet" href="./css/perfil.css">
+<!--<link rel="stylesheet" href="./css/guia.css"> -->
+<meta name="theme-color" content="#0b0c10">
+</head>
+<body>
+
+<div class="social-card">
+  <a href="index.html" class="btn-back" data-i18n-title="profile.back_home" data-i18n-aria-label="profile.back_home" title="Volver al inicio" aria-label="Volver al inicio">
+    <i class="fas fa-arrow-left"></i>
+  </a>
+  <a href="ajustes.html" class="btn-top-settings" data-i18n-title="profile.settings_title" title="Ajustes y cuenta">
+    <i class="fas fa-cog"></i> <span data-i18n="profile.settings">Ajustes</span>
+  </a>
+  <a href="editar-perfil.html" class="btn-top-edit">
+    <i class="fas fa-pen"></i> <span data-i18n="profile.edit">Editar</span>
+  </a>
+
+  <div id="viewBanner" class="card-banner"></div>
+
+  <div class="card-content">
+    <div class="header-row">
+      <div class="avatar-box">
+        <img id="viewAvatar" class="avatar-img" src="img/Logo.png" alt="Avatar">
+        <span class="online-dot" data-i18n-title="profile.online" title="En línea"></span>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button" id="btnFriend" class="action-btn" data-i18n-title="profile.add_friend" data-i18n-aria-label="profile.add_friend" title="Añadir amigo" aria-label="Añadir amigo" onclick="toggleFriend()">
+          <i class="fas fa-user-plus"></i>
+        </button>
+        <button type="button" id="btnLike" class="action-btn" data-i18n-title="profile.like" data-i18n-aria-label="profile.like" title="Me gusta" aria-label="Me gusta" onclick="toggleLike()">
+          <i class="fas fa-heart"></i>
+        </button>
+        <button type="button" class="action-btn" data-i18n-title="profile.private_chat" data-i18n-aria-label="profile.private_chat" title="Mensaje privado" aria-label="Mensaje privado" onclick="openPrivateChat()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <h1 id="viewFullname" class="user-title">-</h1>
+    <div id="viewUsername" class="user-handle">@-</div>
+    <p id="viewBio" class="user-bio"></p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div id="likesCount" class="stat-num">0</div>
+        <div class="stat-label" data-i18n="profile.stat_likes">Me gusta</div>
+      </div>
+      <div class="stat-box">
+        <div id="friendsCount" class="stat-num">0</div>
+        <div class="stat-label" data-i18n="profile.stat_friends">Amigos</div>
+      </div>
+      <div class="stat-box">
+        <div id="viewAgeStat" class="stat-num">-</div>
+        <div class="stat-label" data-i18n="profile.stat_age">Edad</div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-label" data-i18n="profile.interests">Intereses y Gustos</div>
+      <div id="viewLikes" class="tags-wrap"></div>
+    </div>
+
+    <div class="meta-footer">
+      <span><i class="far fa-calendar-alt"></i> <span data-i18n="profile.member_since">Miembro desde:</span> <strong id="viewJoinDate" style="color:#c5c6c7;">-</strong></span>
+    </div>
+
+    <button type="button" onclick="logout()" class="btn-logout" data-i18n="profile.logout">Cerrar Sesión</button>
+  </div>
+</div>
+
+<script type="module" src="./js/cloud-profile.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/no-zoom.js"></script>
+<script src="./js/settings-sync.js"></script>
+<script src="./js/i18n.js"></script>
+<script>
+const nowProfileTs = Date.now();
+const lastProfileLoad = parseInt(sessionStorage.getItem("hikariProfileLastLoad") || "0");
+sessionStorage.setItem("hikariProfileLastLoad", nowProfileTs.toString());
+
+function t(key) {
+  return window.HikariI18n ? window.HikariI18n.t(key) : key;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function waitForHikariCloud(timeoutMs = 2000) {
+  if (window.HikariCloud && typeof window.HikariCloud.loadProfile === "function") {
+    return window.HikariCloud;
+  }
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 50));
+    if (window.HikariCloud && typeof window.HikariCloud.loadProfile === "function") {
+      return window.HikariCloud;
+    }
+  }
+  return null;
+}
+
+function renderProfileFromStorage() {
+  document.getElementById("viewFullname").textContent = localStorage.getItem("hikariFullname") || t("profile.default_name");
+  document.getElementById("viewUsername").textContent = "@" + (localStorage.getItem("hikariUsername") || "usuario");
+  document.getElementById("viewBio").textContent = localStorage.getItem("hikariBio") || t("profile.default_bio");
+  document.getElementById("viewAvatar").src = localStorage.getItem("hikariAvatar") || "img/Logo.png";
+  document.getElementById("viewJoinDate").textContent = localStorage.getItem("hikariJoinDate") || t("profile.default_join_date");
+
+  const banner = localStorage.getItem("hikariBanner");
+  if (banner) {
+    document.getElementById("viewBanner").style.backgroundImage = `url(${banner})`;
+  }
+
+  const hideAge = localStorage.getItem("hikariHideAge") === "true";
+  document.getElementById("viewAgeStat").textContent = hideAge ? t("profile.age_hidden") : (localStorage.getItem("hikariAge") || "18");
+
+  const likes = JSON.parse(localStorage.getItem("hikariLikes") || "[]");
+  const likesContainer = document.getElementById("viewLikes");
+  likesContainer.innerHTML = likes.length
+    ? likes.map(l => `<span class="tag-pill">${escapeHtml(l)}</span>`).join('')
+    : `<span style="color:#7d8597; font-size:0.85rem;">${escapeHtml(t("profile.no_likes"))}</span>`;
+
+  updateInteractionUI();
+}
+
+async function syncCloudProfileIntoView() {
+  const email = (localStorage.getItem("hikariCurrentEmail") || "").trim().toLowerCase();
+  if (!email) return;
+
+  const cloud = await waitForHikariCloud();
+  if (!cloud) return;
+
+  try {
+    const cloudData = await cloud.loadProfile(email);
+    if (!cloudData) return;
+
+    if (cloudData.username) localStorage.setItem("hikariUsername", cloudData.username);
+    if (cloudData.fullname) localStorage.setItem("hikariFullname", cloudData.fullname);
+    if (cloudData.bio !== undefined) localStorage.setItem("hikariBio", cloudData.bio);
+    if (cloudData.avatar) localStorage.setItem("hikariAvatar", cloudData.avatar);
+    if (cloudData.banner) localStorage.setItem("hikariBanner", cloudData.banner);
+    if (cloudData.age !== undefined) localStorage.setItem("hikariAge", cloudData.age);
+    if (cloudData.hideAge !== undefined) localStorage.setItem("hikariHideAge", String(cloudData.hideAge));
+    if (cloudData.joinDate) localStorage.setItem("hikariJoinDate", cloudData.joinDate);
+    if (Array.isArray(cloudData.likes)) localStorage.setItem("hikariLikes", JSON.stringify(cloudData.likes));
+
+    const usersDb = JSON.parse(localStorage.getItem("hikariUsersDatabase") || "{}");
+    usersDb[email] = { ...(usersDb[email] || {}), ...cloudData, email };
+    localStorage.setItem("hikariUsersDatabase", JSON.stringify(usersDb));
+
+    renderProfileFromStorage();
+  } catch (err) {
+    console.warn("No se pudo actualizar perfil desde Firestore:", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  if (localStorage.getItem("hikariUserLoggedIn") !== "true") {
+    if (nowProfileTs - lastProfileLoad < 1500) {
+      console.warn("Redirección detenida en perfil.html para evitar bucle.");
+      return;
+    }
+    window.location.href = "login.html";
+    return;
+  }
+
+  if (window.HikariI18n) {
+    window.HikariI18n.apply();
+  }
+  renderProfileFromStorage();
+  await syncCloudProfileIntoView();
+});
+
+window.addEventListener("hikari:lang-changed", () => {
+  if (window.HikariI18n) window.HikariI18n.apply();
+  renderProfileFromStorage();
+});
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "hikariAppLang") {
+    if (window.HikariI18n) window.HikariI18n.apply(e.newValue);
+    renderProfileFromStorage();
+  }
+});
+
+function toggleLike() {
+  const current = localStorage.getItem("hikariIsLiked") === "true";
+  localStorage.setItem("hikariIsLiked", (!current).toString());
+  updateInteractionUI();
+}
+
+function toggleFriend() {
+  const current = localStorage.getItem("hikariIsFriend") === "true";
+  localStorage.setItem("hikariIsFriend", (!current).toString());
+  updateInteractionUI();
+}
+
+function updateInteractionUI() {
+  const isLiked = localStorage.getItem("hikariIsLiked") === "true";
+  const isFriended = localStorage.getItem("hikariIsFriend") === "true";
+
+  const btnLike = document.getElementById("btnLike");
+  const btnFriend = document.getElementById("btnFriend");
+
+  btnLike.classList.toggle("liked", isLiked);
+  btnFriend.classList.toggle("friended", isFriended);
+
+  document.getElementById("likesCount").textContent = isLiked ? "1" : "0";
+  document.getElementById("friendsCount").textContent = isFriended ? "1" : "0";
+}
+
+function openPrivateChat() {
+  alert(t("profile.opening_chat"));
+}
+
+function logout() {
+  localStorage.removeItem("hikariUserLoggedIn");
+  localStorage.removeItem("hikariCurrentEmail");
+  localStorage.removeItem("hikariHasEnteredApp");
+  sessionStorage.removeItem("hikariFirstLoginTs");
+  window.location.replace("login.html?mode=login");
+}
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./js/sw.js')
+        .then((reg) => console.log('Service Worker registrado con éxito:', reg.scope))
+        .catch((err) => console.log('Error al registrar el Service Worker:', err));
+    });
+  }
+</script>
+</body>
+</html>
