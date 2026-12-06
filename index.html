@@ -21,12 +21,27 @@
 </head>
 <body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
 <script>
-(function checkFirstVisitLogin() {
+(function setupAppCloseIntro() {
+  function markIntroOnExit() {
+    localStorage.setItem("hikariNeedsIntro", "1");
+  }
+
+  window.addEventListener("pagehide", markIntroOnExit);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      markIntroOnExit();
+    }
+  });
+
   const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
   const hasSessionEmail = Boolean((localStorage.getItem("hikariCurrentEmail") || "").trim());
+  const needsIntro = localStorage.getItem("hikariNeedsIntro") === "1";
 
   if (!isLoggedIn && !hasSessionEmail) {
     localStorage.removeItem("hikariHasEnteredApp");
+  }
+
+  if (needsIntro || (!isLoggedIn && !hasSessionEmail)) {
     const now = Date.now();
     const lastRedirect = parseInt(sessionStorage.getItem("hikariFirstLoginTs") || "0", 10);
 

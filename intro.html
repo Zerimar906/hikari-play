@@ -176,6 +176,7 @@
         setTimeout(() => {
           intro.classList.add("is-out");
           setTimeout(() => {
+            localStorage.removeItem("hikariNeedsIntro");
             window.location.replace(targetUrl);
           }, FADE_OUT_MS);
         }, INTRO_DURATION_MS);
