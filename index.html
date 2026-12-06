@@ -22,16 +22,17 @@
 <body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
 <script>
 (function setupAppCloseIntro() {
-  function markIntroOnExit() {
-    localStorage.setItem("hikariNeedsIntro", "1");
-  }
-
-  window.addEventListener("pagehide", markIntroOnExit);
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") {
-      markIntroOnExit();
+  window.addEventListener("pagehide", function (event) {
+    if (!event.persisted) {
+      localStorage.setItem("hikariNeedsIntro", "1");
     }
   });
+
+  if (sessionStorage.getItem("hikariIntroDone") === "1") {
+    sessionStorage.removeItem("hikariIntroDone");
+    localStorage.removeItem("hikariNeedsIntro");
+    return;
+  }
 
   const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
   const hasSessionEmail = Boolean((localStorage.getItem("hikariCurrentEmail") || "").trim());
@@ -42,13 +43,9 @@
   }
 
   if (needsIntro || (!isLoggedIn && !hasSessionEmail)) {
-    const now = Date.now();
-    const lastRedirect = parseInt(sessionStorage.getItem("hikariFirstLoginTs") || "0", 10);
-
-    if (now - lastRedirect > 1500) {
-      sessionStorage.setItem("hikariFirstLoginTs", String(now));
-      window.location.replace("intro.html");
-    }
+    localStorage.removeItem("hikariNeedsIntro");
+    sessionStorage.setItem("hikariIntroDone", "1");
+    window.location.replace("intro.html");
   }
 })();
 </script>
