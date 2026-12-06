@@ -105,6 +105,7 @@
 <script>
 const REDIRECT_BASE_URL = "https://zerimar906.github.io/hikari-play/login.html";
 const DEFAULT_AVATAR = "img/Logo.png";
+const INTRO_NEEDS_PLAY_KEY = "hikariIntroNeedsPlay";
 
 const EMAILJS_CONFIG = {
   publicKey: "FS0bgMDeemgaOliNd",
@@ -125,6 +126,15 @@ function getDateLocale() {
   if (lang === "English") return "en-US";
   if (lang === "日本語") return "ja-JP";
   return "es-ES";
+}
+
+function navigateViaIntro(targetPage) {
+  try {
+    localStorage.setItem(INTRO_NEEDS_PLAY_KEY, "1");
+    window.location.replace(`intro.html?next=${encodeURIComponent(targetPage)}`);
+  } catch (err) {
+    window.location.replace(targetPage);
+  }
 }
 
 // Inicia en modo Registro por defecto
@@ -382,7 +392,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   if (localStorage.getItem("hikariUserLoggedIn") === "true") {
-    window.location.replace("index.html");
+    navigateViaIntro("index.html");
     return;
   }
 
@@ -396,6 +406,12 @@ window.addEventListener("DOMContentLoaded", () => {
   } else {
     syncModeTexts();
   }
+});
+
+window.addEventListener("pagehide", () => {
+  try {
+    localStorage.setItem(INTRO_NEEDS_PLAY_KEY, "1");
+  } catch (err) {}
 });
 
 window.addEventListener("hikari:lang-changed", () => {
@@ -452,7 +468,7 @@ document.getElementById("authForm").addEventListener("submit", async function(e)
       applyProfileToLocalStorage(emailInput, newUser);
       await safeSaveCloudProfile(emailInput, newUser);
 
-      window.location.replace("editar-perfil.html");
+      navigateViaIntro("editar-perfil.html");
     } else {
       const cloudUser = await safeLoadCloudProfile(emailInput);
       const userData = cloudUser || usersDb[emailInput];
@@ -468,7 +484,7 @@ document.getElementById("authForm").addEventListener("submit", async function(e)
       }
 
       applyProfileToLocalStorage(emailInput, userData);
-      window.location.replace("index.html");
+      navigateViaIntro("index.html");
     }
   } finally {
     if (submitBtn) submitBtn.disabled = false;
