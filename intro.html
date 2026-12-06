@@ -5,56 +5,205 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Hikari Play</title>
+  <title>Inicio - Hikari Play</title>
   <meta name="theme-color" content="#0f0f0f">
   <link rel="apple-touch-icon" href="img/Logo.png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="./css/intro.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #0b0e14;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .hp-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, #1c2842 0%, #0d121d 45%, #0b0e14 80%);
+      opacity: 1;
+      transition: opacity 580ms ease;
+    }
+
+    .hp-intro.is-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hp-intro-logo {
+      width: min(190px, 48vw);
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+      animation: hpLogoIn 550ms ease-out both;
+    }
+
+    .hp-intro-title {
+      margin-top: 18px;
+      font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      animation: hpTextIn 550ms ease-out 100ms both;
+    }
+
+    .hp-intro-subtitle {
+      margin-top: 4px;
+      font-size: clamp(0.85rem, 3.2vw, 0.98rem);
+      font-weight: 600;
+      color: rgba(220, 230, 255, 0.78);
+      animation: hpTextIn 550ms ease-out 160ms both;
+    }
+
+    .hp-intro-version {
+      position: absolute;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: rgba(160, 185, 240, 0.65);
+      animation: hpTextIn 550ms ease-out 200ms both;
+    }
+
+    @keyframes hpLogoIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hpTextIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
 </head>
 <body>
   <div id="hpIntro" class="hp-intro" aria-hidden="true">
     <img src="./img/Logo3.png" alt="Hikari Play" class="hp-intro-logo" decoding="sync">
-    <div class="hp-intro-line"></div>
+    <div id="hpTitle" class="hp-intro-title">Hikari Play</div>
+    <div id="hpSubtitle" class="hp-intro-subtitle">Preparando tu catálogo...</div>
+    <div id="hpVersion" class="hp-intro-version">v1.0.0</div>
   </div>
 
   <script>
     (function () {
-      const INTRO_DURATION_MS = 3200;
-      const FADE_OUT_MS = 580;
+      const APP_VERSION = "v1.0.0";
+      const INTRO_NEEDS_PLAY_KEY = "hikariIntroNeedsPlay";
+      const INTRO_DURATION_MS = 2600;
+      const FADE_OUT_MS = 500;
       const DEFAULT_NEXT = "login.html";
 
       function getNextPage() {
-        const params = new URLSearchParams(window.location.search);
-        const nextParam = (params.get("next") || "").trim();
-        if (!nextParam) return DEFAULT_NEXT;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const nextParam = (params.get("next") || "").trim();
+          if (!nextParam) return DEFAULT_NEXT;
 
-        // Evita rutas externas o protocolos peligrosos; solo permite archivos HTML relativos locales
-        if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(nextParam) || nextParam.startsWith("//")) {
+          if (/^(javascript|data|vbscript):/i.test(nextParam) || nextParam.startsWith("//")) {
+            return DEFAULT_NEXT;
+          }
+
+          return nextParam;
+        } catch (err) {
           return DEFAULT_NEXT;
         }
-        return nextParam;
       }
 
-      const introEl = document.getElementById("hpIntro");
-      const targetUrl = getNextPage();
-      let finished = false;
+      function armIntroForNextCycle() {
+        try {
+          localStorage.setItem(INTRO_NEEDS_PLAY_KEY, "1");
+        } catch (err) {}
+      }
 
-      function goNext() {
-        if (finished) return;
-        finished = true;
-        if (introEl) {
-          introEl.classList.add("is-out");
+      function consumeIntroFlag() {
+        try {
+          localStorage.setItem(INTRO_NEEDS_PLAY_KEY, "0");
+        } catch (err) {}
+      }
+
+      function goToTarget(url) {
+        try {
+          window.location.replace(url);
+        } catch (err) {
+          window.location.href = url;
         }
-        setTimeout(() => {
-          window.location.replace(targetUrl);
-        }, FADE_OUT_MS);
       }
 
-      setTimeout(goNext, INTRO_DURATION_MS);
+      function mountAndRunIntro() {
+        const intro = document.getElementById("hpIntro");
+        const versionEl = document.getElementById("hpVersion");
+        if (!intro) return;
+
+        if (versionEl) {
+          versionEl.textContent = APP_VERSION;
+        }
+
+        consumeIntroFlag();
+
+        const targetUrl = getNextPage();
+        let finished = false;
+
+        function finishIntro() {
+          if (finished) return;
+          finished = true;
+
+          intro.classList.add("is-out");
+
+          setTimeout(() => {
+            goToTarget(targetUrl);
+          }, FADE_OUT_MS);
+
+          // Respaldo por si el fade tarda más en algún dispositivo
+          setTimeout(() => {
+            goToTarget(targetUrl);
+          }, FADE_OUT_MS + 900);
+        }
+
+        setTimeout(finishIntro, INTRO_DURATION_MS);
+      }
+
+      window.addEventListener("pagehide", armIntroForNextCycle);
+
+      window.HikariIntro = {
+        armForNextCycle,
+        play: mountAndRunIntro
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", mountAndRunIntro);
+      } else {
+        mountAndRunIntro();
+      }
     })();
   </script>
   <script src="./js/auth.js"></script>
   <script src="./js/no-zoom.js"></script>
+  <script src="./js/i18n.js"></script>
 </body>
 </html>
