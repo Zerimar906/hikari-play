@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+  <meta name="google" content="notranslate">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Hikari Play</title>
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="apple-touch-icon" href="img/Logo.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="./css/intro.css">
+
+</head>
+<body>
+  <div id="hpIntro" class="hp-intro" aria-hidden="true">
+    <img src="./img/Logo3.png" alt="Hikari Play" class="hp-intro-logo" decoding="sync">
+    <div class="hp-intro-line"></div>
+  </div>
+
+  <script>
+    (function () {
+      const INTRO_DURATION_MS = 3200;
+      const FADE_OUT_MS = 580;
+      const DEFAULT_NEXT = "login.html";
+
+      function getNextPage() {
+        const params = new URLSearchParams(window.location.search);
+        const nextParam = (params.get("next") || "").trim();
+        if (!nextParam) return DEFAULT_NEXT;
+
+        // Evita rutas externas o protocolos peligrosos; solo permite archivos HTML relativos locales
+        if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(nextParam) || nextParam.startsWith("//")) {
+          return DEFAULT_NEXT;
+        }
+        return nextParam;
+      }
+
+      const introEl = document.getElementById("hpIntro");
+      const targetUrl = getNextPage();
+      let finished = false;
+
+      function goNext() {
+        if (finished) return;
+        finished = true;
+        if (introEl) {
+          introEl.classList.add("is-out");
+        }
+        setTimeout(() => {
+          window.location.replace(targetUrl);
+        }, FADE_OUT_MS);
+      }
+
+      setTimeout(goNext, INTRO_DURATION_MS);
+    })();
+  </script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/no-zoom.js"></script>
+</body>
+</html>
