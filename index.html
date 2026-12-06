@@ -28,23 +28,24 @@
     }
   });
 
-  if (sessionStorage.getItem("hikariIntroDone") === "1") {
-    sessionStorage.removeItem("hikariIntroDone");
-    localStorage.removeItem("hikariNeedsIntro");
-    return;
-  }
-
   const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
   const hasSessionEmail = Boolean((localStorage.getItem("hikariCurrentEmail") || "").trim());
+  const hasActiveSession = sessionStorage.getItem("hikariActiveSession") === "1";
   const needsIntro = localStorage.getItem("hikariNeedsIntro") === "1";
 
   if (!isLoggedIn && !hasSessionEmail) {
     localStorage.removeItem("hikariHasEnteredApp");
   }
 
+  if (hasActiveSession) {
+    localStorage.removeItem("hikariNeedsIntro");
+    if (isLoggedIn || hasSessionEmail) {
+      return;
+    }
+  }
+
   if (needsIntro || (!isLoggedIn && !hasSessionEmail)) {
     localStorage.removeItem("hikariNeedsIntro");
-    sessionStorage.setItem("hikariIntroDone", "1");
     window.location.replace("intro.html");
   }
 })();
