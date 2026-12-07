@@ -1,4 +1,4 @@
-const CACHE_NAME = "hikari-play-v2.0.0";
+const CACHE_NAME = "hikari-play-v3.0.0";
 const ASSETS_TO_CACHE = [
   "./",
   "./login.html",
