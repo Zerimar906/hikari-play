@@ -21,70 +21,14 @@
 </head>
 <body class='oneGrd MN-2 mobS hdMn bD onIndx onHm drK' id='mainCont'>
 <script>
-(function setupAppCloseIntro() {
-  const BACKGROUND_THRESHOLD_MS = 15000;
-
-  function markPotentialClose() {
-    localStorage.setItem("hikariHiddenAt", String(Date.now()));
-  }
-
-  window.addEventListener("pagehide", function (event) {
-    if (!event.persisted) {
-      localStorage.setItem("hikariNeedsIntro", "1");
-    }
-    markPotentialClose();
-  });
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") {
-      markPotentialClose();
-    } else if (document.visibilityState === "visible") {
-      const hiddenAt = parseInt(localStorage.getItem("hikariHiddenAt") || "0", 10);
-      if (hiddenAt && Date.now() - hiddenAt >= BACKGROUND_THRESHOLD_MS) {
-        localStorage.setItem("hikariNeedsIntro", "1");
-      }
-      localStorage.removeItem("hikariHiddenAt");
-    }
-  });
-
-  window.addEventListener("pageshow", function (event) {
-    if (event.persisted) {
-      localStorage.removeItem("hikariNeedsIntro");
-      localStorage.removeItem("hikariHiddenAt");
-    }
-  });
-
+(function checkAuth() {
   const isLoggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
   const hasSessionEmail = Boolean((localStorage.getItem("hikariCurrentEmail") || "").trim());
-  const hasActiveSession =
-    sessionStorage.getItem("hikariActiveSession") === "1" ||
-    localStorage.getItem("hikariSessionAlive") === "1";
-  const needsIntro = localStorage.getItem("hikariNeedsIntro") === "1";
 
   if (!isLoggedIn && !hasSessionEmail) {
     localStorage.removeItem("hikariHasEnteredApp");
-    localStorage.removeItem("hikariSessionAlive");
+    window.location.replace("login.html");
   }
-
-  if (needsIntro) {
-    localStorage.removeItem("hikariNeedsIntro");
-    localStorage.removeItem("hikariSessionAlive");
-    sessionStorage.removeItem("hikariActiveSession");
-    window.location.replace("intro.html");
-    return;
-  }
-
-  if (!isLoggedIn && !hasSessionEmail) {
-    window.location.replace("intro.html");
-    return;
-  }
-
-  if (hasActiveSession) {
-    localStorage.removeItem("hikariNeedsIntro");
-    return;
-  }
-
-  window.location.replace("intro.html");
 })();
 </script>
 <script>/*<![CDATA[*/ localStorage.setItem('mode', 'darkmode'); /*]]>*/</script>
