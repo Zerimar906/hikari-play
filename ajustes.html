@@ -191,6 +191,7 @@
         <a
           id="supportMailLink"
           href="mailto:hikariplay038@gmail.com?subject=Soporte%20Hikari%20Play"
+          onclick="openSupportEmail(event)"
           class="setting-row"
           style="text-decoration:none; color:inherit;"
         >
@@ -249,10 +250,49 @@
     renderFavoritesRail();
   }
 
+  function buildSupportEmailParams() {
+    const userId = localStorage.getItem("hikariUserId") || "00000000";
+    const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername") || "";
+    const email = localStorage.getItem("hikariCurrentEmail") || "";
+
+    const subject = "Soporte Hikari Play";
+    const body = [
+      "Hola, necesito ayuda con mi cuenta en Hikari Play.",
+      "",
+      "ID de usuario: " + userId,
+      name ? "Usuario: " + name : "",
+      email ? "Correo: " + email : "",
+      "",
+      "Describe tu consulta aquí:"
+    ].filter(Boolean).join("\n");
+
+    return { subject, body };
+  }
+
+  function openSupportEmail(e) {
+    if (e) e.preventDefault();
+
+    const { subject, body } = buildSupportEmailParams();
+    const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SUPPORT_EMAIL).catch(() => {});
+    }
+
+    showToast("Abriendo correo: " + SUPPORT_EMAIL);
+    window.location.href = mailtoUrl;
+
+    setTimeout(() => {
+      if (document.visibilityState === "visible") {
+        const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
+      }
+    }, 1200);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const loggedIn = localStorage.getItem("hikariUserLoggedIn") === "true";
     const name = localStorage.getItem("hikariFullname") || localStorage.getItem("hikariUsername");
-    const email = localStorage.getItem("hikariCurrentEmail") || "";
     const avatar = localStorage.getItem("hikariAvatar");
 
     if (avatar) {
@@ -268,18 +308,8 @@
 
     const supportLink = document.getElementById("supportMailLink");
     if (supportLink) {
-      const subject = encodeURIComponent("Soporte Hikari Play");
-      const bodyLines = [
-        "Hola, necesito ayuda con mi cuenta en Hikari Play.",
-        "",
-        "ID de usuario: " + userId,
-        name ? "Usuario: " + name : "",
-        email ? "Correo: " + email : "",
-        "",
-        "Describe tu consulta aquí:"
-      ].filter(Boolean).join("\n");
-
-      supportLink.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+      const { subject, body } = buildSupportEmailParams();
+      supportLink.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
     const savedAppLang = localStorage.getItem("hikariAppLang") || "Español";
