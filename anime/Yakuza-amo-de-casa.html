@@ -36,11 +36,11 @@
           <span class="movie-section-title">Yakuza: Amo de Casa</span>
 
           <div class="movie-action-row">
-              <button type="button" id="btnMovieLike" class="like-counter-btn" onclick="toggleMovieLike()">
+              <button type="button" id="btnMovieLike" class="like-counter-btn" onclick="toggleMovieLike()" aria-label="Me gusta">
                   <i class="bi bi-hand-thumbs-up"></i>
                   <span id="movieLikeCount" class="like-count">0</span>
               </button>
-              <button type="button" id="btnMovieSail" class="sail-save-btn" onclick="toggleMovieFavorite()">
+              <button type="button" id="btnMovieSail" class="sail-save-btn" onclick="toggleMovieFavorite()" aria-label="Favoritos">
                   <i class="bi bi-bookmark"></i>
                   <span class="sail-label">Favoritos</span>
               </button>
@@ -50,17 +50,13 @@
 
   <div class="info-details">
       <div class="meta-grid">
-          <div class="meta-item"><span class="meta-label" data-i18n="card.year_label">Año:</span> <span>2004</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="card.status_label">Estado:</span> <span id="statusValue" class="status-badge">Finalizado</span></div>
-          <div class="meta-item"><span class="meta-label" data-i18n="card.genres_label">Géneros:</span> <span id="genresValue">Acción • Gore</span></div>
+          <div class="meta-item"><span id="yearLabel" class="meta-label" data-i18n="card.year_label">Año:</span> <span>2021</span></div>
+          <div class="meta-item"><span id="statusLabel" class="meta-label" data-i18n="card.status_label">Estado:</span> <span id="statusValue" class="status-badge">Finalizado</span></div>
+          <div class="meta-item"><span id="genresLabel" class="meta-label" data-i18n="card.genres_label">Géneros:</span> <span id="genresValue">Comedia • Recuentos de la vida</span></div>
       </div>
 
       <div id="synopsisWrap" class="synopsis-wrap collapsed">
-        <p id="synopsisText" class="synopsis-text"><b id="synopsisLabel" style="color: #ff4554;">Sinopsis:</b> <span id="synopsisBody">Los diclonius (humanos con dos pequeños cuernos) son unos mutantes 
-          creados por el hombre con un don que se le podría denominar como un sexto sentido. Estos seres tienen el poder necesario como para 
-          eliminar toda la humanidad. La humanidad está preocupada, y comienza a estudiarlos para buscar un remedio. Lucy, uno de los diclonius, 
-          se escapa de su cámara de contención, matando a todo aquél que se interpone en su camino, hasta caer al mar... Al día siguiente acaba en 
-          una playa, donde Kouta y Yuka la encuentran y la alojan en su finca con el nombre de Nyu...</span></p>
+        <p id="synopsisText" class="synopsis-text"><b id="synopsisLabel" style="color: #ff4554;">Sinopsis:</b> <span id="synopsisBody">Tatsu, conocido como el temible "Dragón Inmortal" del bajo mundo, deja atrás su vida como yakuza para dedicarse por completo a ser un amo de casa ejemplar. Entre compras en el supermercado, ofertas, recetas y tareas del hogar, enfrenta cada día con la misma seriedad e intensidad que antes.</span></p>
 
         <button type="button" id="btnSynopsisToggle" class="synopsis-toggle-btn" onclick="toggleSynopsis()" aria-expanded="false">
           <span id="synopsisToggleLabel">Leer más</span>
@@ -77,20 +73,16 @@
             <i class="fa fa-chevron-down"></i>
           </div>
           <ul class="submenu">
-              <li><a href="../reproductor.html" data-ep="1">Capítulo 1</a></li>
-              <li><a href="#" data-ep="2">Capítulo 2</a></li>
-              <li><a href="https://a4.mp4upload.com/files/0/9bndybomu1fepy/video.mp4" data-ep="3">Capítulo 3</a></li>
-              <li><a href="https://a1.mp4upload.com/files/3/3resr9wh8q5bl6/video.mp4" data-ep="4">Capítulo 4</a></li>
-              <li><a href="https://a4.mp4upload.com/files/1/tk2to6hr0lxuld/video.mp4" data-ep="5">Capítulo 5</a></li>
-              <li><a href="https://a1.mp4upload.com/files/8/f89dt4hu51tz32/video.mp4" data-ep="6">Capítulo 6</a></li>
-              <li><a href="https://a4.mp4upload.com/files/2/8r95ndua00tdao/video.mp4" data-ep="7">Capítulo 7</a></li>
-              <li><a href="https://a1.mp4upload.com/files/0/xv9scldv6yn0as/video.mp4" data-ep="8">Capítulo 8</a></li>
-              <li><a href="https://a4.mp4upload.com/files/1/6h9rbpi3kpmkv5/video.mp4" data-ep="9">Capítulo 9</a></li>
-              <li><a href="https://a4.mp4upload.com/files/2/17l0466t1o0li7/video.mp4" data-ep="10">Capítulo 10</a></li>
-              <li><a href="#" data-ep="11">Capítulo 11</a></li>
-              <li><a href="https://ok.ru/videoembed/1619650022115" data-ep="12">Capítulo 12</a></li>
-              <li><a href="https://a1.mp4upload.com/files/2/miq1eddljvz2od/video.mp4" data-ep="13">Capítulo 13</a></li>
-              <li><a href="https://m20.uqload.co/3rfk22axjvw2q4drdllpn55hafhm2tfuaqcpbxv3jz4be326mlm2scwsrh4a/v.mp4" data-ep="ova">OVA</a></li>
+              <li><a href="../reproductor.html" data-ep="1" data-src="">Capítulo 1</a></li>
+              <li><a href="../reproductor.html" data-ep="2" data-src="">Capítulo 2</a></li>
+              <li><a href="../reproductor.html" data-ep="3" data-src="">Capítulo 3</a></li>
+              <li><a href="../reproductor.html" data-ep="4" data-src="">Capítulo 4</a></li>
+              <li><a href="../reproductor.html" data-ep="5" data-src="">Capítulo 5</a></li>
+              <li><a href="../reproductor.html" data-ep="6" data-src="">Capítulo 6</a></li>
+              <li><a href="../reproductor.html" data-ep="7" data-src="">Capítulo 7</a></li>
+              <li><a href="../reproductor.html" data-ep="8" data-src="">Capítulo 8</a></li>
+              <li><a href="../reproductor.html" data-ep="9" data-src="">Capítulo 9</a></li>
+              <li><a href="../reproductor.html" data-ep="10" data-src="">Capítulo 10</a></li>
           </ul>
       </li>
   </ul>
@@ -105,21 +97,21 @@
 const MOVIE_DATA = {
     id: "yakuza-amo-de-casa",
     title: "Yakuza: Amo de Casa",
+    playerSeriesTitle: "De Yakuza a Amo de Casa",
     type: "Anime",
     poster: "../img/Yakuza-amo-de-casa.jpg",
     url: window.location.pathname
 };
 
-// Traducciones propias de esta ficha (no hace falta meterlas en i18n.js)
 const CARD_I18N = {
     "Español": {
         yearLabel: "Año:",
         statusLabel: "Estado:",
         genresLabel: "Géneros:",
         status: "Finalizado",
-        genres: "Acción • Gore",
+        genres: "Comedia • Recuentos de la vida",
         synopsisLabel: "Sinopsis:",
-        synopsis: "Los diclonius (humanos con dos pequeños cuernos) son unos mutantes creados por el hombre con un don que se le podría denominar como un sexto sentido. Estos seres tienen el poder necesario como para eliminar toda la humanidad. La humanidad está preocupada, y comienza a estudiarlos para buscar un remedio. Lucy, uno de los diclonius, se escapa de su cámara de contención, matando a todo aquél que se interpone en su camino, hasta caer al mar... Al día siguiente acaba en una playa, donde Kouta y Yuka la encuentran y la alojan en su finca con el nombre de Nyu...",
+        synopsis: "Tatsu, conocido como el temible \"Dragón Inmortal\" del bajo mundo, deja atrás su vida como yakuza para dedicarse por completo a ser un amo de casa ejemplar. Entre compras en el supermercado, ofertas, recetas y tareas del hogar, enfrenta cada día con la misma seriedad e intensidad que antes.",
         readMore: "Leer más",
         readLess: "Leer menos",
         season: "Temporada 1",
@@ -132,9 +124,9 @@ const CARD_I18N = {
         statusLabel: "Status:",
         genresLabel: "Genres:",
         status: "Finished",
-        genres: "Action • Gore",
+        genres: "Comedy • Slice of Life",
         synopsisLabel: "Synopsis:",
-        synopsis: "Diclonius (humans with two small horns) are mutants created by humanity with a gift akin to a sixth sense. These beings possess enough power to wipe out all of mankind. Concerned, humanity begins studying them to find a cure. Lucy, one of the Diclonius, escapes her containment chamber, killing everyone in her path until she falls into the sea... The next day she washes up on a beach, where Kouta and Yuka find her and take her into their home under the name Nyu...",
+        synopsis: "Tatsu, once known as the legendary \"Immortal Dragon\" of the underworld, retires from his yakuza life to become a devoted househusband. From grocery runs and bargain hunting to cooking and chores, he treats everyday domestic life with deadpan intensity.",
         readMore: "Read more",
         readLess: "Read less",
         season: "Season 1",
@@ -147,9 +139,9 @@ const CARD_I18N = {
         statusLabel: "状態：",
         genresLabel: "ジャンル：",
         status: "完結",
-        genres: "アクション • ゴア",
+        genres: "コメディ • 日常",
         synopsisLabel: "あらすじ：",
-        synopsis: "小さな角を持つミュータント「ディクロニウス」は、第6感とも呼べる能力と人類を滅ぼすほどの力を持つ存在。人類はその治療法を探るため研究を進める。ディクロニウスの1人ルーシーは収容施設から脱走し、行く手を阻む者を倒しながら海へと転落する……翌日、浜辺に打ち上げられた彼女をコウタとユカが保護し、「にゅう」と名付けて迎える。",
+        synopsis: "「不死身の龍」と恐れられた元極道の龍が、専業主夫となって家事に全力投球するコメディ。特売や料理、日々の家事にも極道さながらの真剣さと迫力で向き合う。",
         readMore: "続きを読む",
         readLess: "閉じる",
         season: "シーズン 1",
@@ -170,6 +162,9 @@ function applyCardTranslations() {
     const pack = CARD_I18N[lang];
     document.documentElement.lang = lang === "English" ? "en" : (lang === "日本語" ? "ja" : "es");
 
+    document.getElementById("yearLabel").textContent = pack.yearLabel;
+    document.getElementById("statusLabel").textContent = pack.statusLabel;
+    document.getElementById("genresLabel").textContent = pack.genresLabel;
     document.getElementById("statusValue").textContent = pack.status;
     document.getElementById("genresValue").textContent = pack.genres;
     document.getElementById("synopsisLabel").textContent = pack.synopsisLabel;
@@ -178,7 +173,10 @@ function applyCardTranslations() {
 
     const wrap = document.getElementById("synopsisWrap");
     const isCollapsed = wrap && wrap.classList.contains("collapsed");
-    document.getElementById("synopsisToggleLabel").textContent = isCollapsed ? pack.readMore : pack.readLess;
+    const toggleLabel = isCollapsed ? pack.readMore : pack.readLess;
+    document.getElementById("synopsisToggleLabel").textContent = toggleLabel;
+    const toggleBtn = document.getElementById("btnSynopsisToggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-label", toggleLabel);
 
     document.querySelectorAll("#accordion .submenu a[data-ep]").forEach((link) => {
         const ep = link.getAttribute("data-ep");
@@ -225,9 +223,11 @@ function syncMovieActionsUI() {
     const btnSail = document.getElementById("btnMovieSail");
     if (btnSail) {
         btnSail.classList.toggle("saved", isSaved);
+        const favText = isSaved ? pack.saved : pack.fav;
+        btnSail.setAttribute("aria-label", favText);
         const label = btnSail.querySelector(".sail-label");
         if (label) {
-            label.textContent = isSaved ? pack.saved : pack.fav;
+            label.textContent = favText;
         }
     }
 }
@@ -282,8 +282,10 @@ function toggleSynopsis() {
     if (!wrap || !btn || !label) return;
 
     const isCollapsed = wrap.classList.toggle("collapsed");
+    const nextText = isCollapsed ? pack.readMore : pack.readLess;
     btn.setAttribute("aria-expanded", String(!isCollapsed));
-    label.textContent = isCollapsed ? pack.readMore : pack.readLess;
+    btn.setAttribute("aria-label", nextText);
+    label.textContent = nextText;
 }
 
 function initSynopsisToggle() {
@@ -298,9 +300,35 @@ function initSynopsisToggle() {
     }
 }
 
+function initEpisodePlayerLinks() {
+    document.querySelectorAll("#accordion .submenu a[data-ep]").forEach((link) => {
+        const ep = link.getAttribute("data-ep");
+        const epSrc = (link.getAttribute("data-src") || "").trim();
+        const epLabel = ep === "ova" ? "OVA" : `T1 E${ep}`;
+        const fullTitle = `${MOVIE_DATA.playerSeriesTitle} ${epLabel}`;
+
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            try {
+                localStorage.setItem("hikariCurrentEpisode", JSON.stringify({
+                    showTitle: MOVIE_DATA.playerSeriesTitle,
+                    epCode: ep,
+                    title: fullTitle,
+                    src: epSrc
+                }));
+            } catch {}
+
+            const params = new URLSearchParams({ title: fullTitle });
+            if (epSrc) params.set("src", epSrc);
+            window.location.href = `../reproductor.html?${params.toString()}`;
+        });
+    });
+}
+
 $(function() {
     applyCardTranslations();
     initSynopsisToggle();
+    initEpisodePlayerLinks();
 
     var Accordion = function(el, multiple) {
         this.el = el || {};
