@@ -8,7 +8,7 @@ window.HIKARI_CATALOG = {
       {
         ep: "1",
         title: "De Yakuza a Amo de Casa T1 E1",
-        src: "https://dn800300.us.archive.org/0/items/de-yakuza-a-amo-de-casa-temp-1/100%20De%20yakuza%20a%20amo%20de%20casa%20cap%201.mp4?cnt=0",
+        src: "https://streamtape.com/v/a2MQyY1BbAfQDQ/gokushu01.mp4",
         subtitles: {
           es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E1.vtt",
           en: ""
