@@ -8,7 +8,7 @@ window.HIKARI_CATALOG = {
       {
         ep: "1",
         title: "De Yakuza a Amo de Casa T1 E1",
-        src: "https://streamtape.com/v/a2MQyY1BbAfQDQ/",
+        src: "https://streamtape.com/v/a2MQyY1BbAfQDQ",
         subtitles: {
           es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E1.vtt",
           en: ""
