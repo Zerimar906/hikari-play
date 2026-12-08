@@ -8,9 +8,9 @@ window.HIKARI_CATALOG = {
       {
         ep: "1",
         title: "De Yakuza a Amo de Casa T1 E1",
-        src: "",
+        src: "https://dn800300.us.archive.org/0/items/de-yakuza-a-amo-de-casa-temp-1/100%20De%20yakuza%20a%20amo%20de%20casa%20cap%201.mp4?cnt=0",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E1.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E1.vtt",
           en: ""
         }
       },
@@ -19,7 +19,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E2",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E2.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E2.vtt",
           en: ""
         }
       },
@@ -28,7 +28,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E3",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E3.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E3.vtt",
           en: ""
         }
       },
@@ -37,7 +37,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E4",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E4.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E4.vtt",
           en: ""
         }
       },
@@ -46,7 +46,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E5",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E5.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E5.vtt",
           en: ""
         }
       },
@@ -55,7 +55,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E6",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E6.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E6.vtt",
           en: ""
         }
       },
@@ -64,7 +64,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E7",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E7.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E7.vtt",
           en: ""
         }
       },
@@ -73,7 +73,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E8",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E8.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E8.vtt",
           en: ""
         }
       },
@@ -82,7 +82,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E9",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E9.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E9.vtt",
           en: ""
         }
       },
@@ -91,7 +91,7 @@ window.HIKARI_CATALOG = {
         title: "De Yakuza a Amo de Casa T1 E10",
         src: "",
         subtitles: {
-          es: "./anime/sustitulos/De Yakuza a Amo de Casa T1 E10.vtt",
+          es: "./anime/sustitulos/De-Yakuza-a-Amo-de-Casa-T1-E10.vtt",
           en: ""
         }
       }
